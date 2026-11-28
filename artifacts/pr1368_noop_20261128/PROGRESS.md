@@ -23,8 +23,10 @@
 - [verified] Live head CI: e2e-grep, footprint, prettier, security-scan, unit-integration pass; e2e-full skipped by configuration.
   -> status: current external verification; no local tests or services run for this docs-only NO-OP artifact.
   -> files touched: none (gh pr checks only)
-- [verified] Work isolated on review/pr1368-noop-kimi-20261128; pre-existing dirty files belong to other work.
-  -> status: stage only this task's artifacts and root REPORT.md/PROGRESS.md.
-  -> files touched: artifacts/pr1368_noop_20261128/{raw/preflight.json,PROGRESS.md,update_gate_state.py}; root REPORT.md/PROGRESS.md pending commit
+- [verified] Work first isolated on review/pr1368-noop-kimi-20261128; pre-existing dirty files belong to other work.
+  -> status: another worker advanced that shared-checkout branch with PR #1369 commits; moved only this task's files to /home/c03rad0r/worktrees/pr1368-evidence-kimi on review/pr1368-evidence-kimi-20261128.
+  -> files touched: artifacts/pr1368_noop_20261128/{raw/preflight.json,PROGRESS.md,update_gate_state.py}; isolated root REPORT.md/PROGRESS.md
 - [verified] Scoped Prettier check and git diff --check passed; manager state refreshed with backup and atomic replace -> report ready for scoped commit/push -> REPORT.md, PROGRESS.md, artifacts/pr1368_noop_20261128/
-- [in progress] Commit and push review/pr1368-evidence-kimi-20261128 from isolated worktree /home/c03rad0r/worktrees/pr1368-evidence-kimi; original shared-checkout branch name was advanced by another worker -> only five scoped PR #1368 evidence files, other worker's changes excluded -> evidence commit pending
+- [verified] Evidence commit 330e23daee300fc4007be2927373f3cf17651994 created and pushed to fork/review/pr1368-evidence-kimi-20261128; git ls-remote returned the exact full SHA at 2026-11-28T16:13:38Z -> five scoped files only; other worker's changes excluded -> all authored evidence files
+- [verified] Final GitHub read-back confirms review 5259190225 is COMMENTED at the pinned head, body contains APPROVED and glm-5.3; PR remains MERGED -> no new PR write required -> raw/preflight.json plus live API read-back
+- [in progress] Commit and push this close-out edit, then verify the final remote SHA -> no substantive work remains -> REPORT.md, PROGRESS.md, artifacts/pr1368_noop_20261128/PROGRESS.md

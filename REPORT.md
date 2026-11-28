@@ -47,9 +47,10 @@ The checkout began dirty with unrelated files and another worker later switched 
 
 - Scoped Prettier write/check passed for root `REPORT.md`, `PROGRESS.md`, and `artifacts/pr1368_noop_20261128/PROGRESS.md`.
 - `git diff --check` passed for the authored paths.
-- Evidence commit and push are recorded below only after their observed command output.
+- First evidence commit `330e23daee300fc4007be2927373f3cf17651994` was created from exactly five scoped paths and pushed to `fork/review/pr1368-evidence-kimi-20261128`. `git ls-remote` returned that exact full SHA on 2026-11-28T16:13:38Z; local and remote branch matched.
+- Final live read-back: PR #1368 remains MERGED at the pinned head; review 5259190225 remains COMMENTED at that head and its body contains both `**APPROVED**` and `glm-5.3`. Manager gate state still has the matching SHA.
+- The first `bunx prettier` invocation in this fresh worktree resolved/downloaded a missing dependency and wrote the worktree-local lockfile. That generated lockfile was deliberately excluded; only the five authored evidence files are committed.
 
 ## Remaining
 
-1. Commit and push the scoped evidence on `review/pr1368-evidence-kimi-20261128` from `/home/c03rad0r/worktrees/pr1368-evidence-kimi`.
-2. Final read-back of the commit, remote branch, live review, and gate state; then close this report.
+1. Commit and push this close-out edit; verify the second remote SHA. No review, code, test, or detector work remains.
