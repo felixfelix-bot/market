@@ -7,6 +7,8 @@ finding -> status -> files touched
 - Live head has felixfelix-bot review 5340074258 (COMMENTED, no change requests, fresh Gate 2.5 failed 401 as disclosed) and Franchovy review 5318468385 (APPROVED) -> no second lane review; no retroactive audit claim -> raw/reviews.json
 - Pre-rebase vs rebased behavior commits differ only in three e2e files; nine live-head PR blobs match the merge commit -> fix verified landed; no phantom/missing subject -> artifacts/pr1369_noop_20261128/REPORT.md
 - Gate 2.5 guards a new publication; this run has no draft and publishes nothing -> not dispatched; no new verdict claimed -> artifacts/pr1369_noop_20261128/REPORT.md
-- `prs.1369` absent from manager gate state -> pending atomic state write and read-back -> artifacts/pr1369_noop_20261128/update_gate_state.py
-- Root PROGRESS.md belongs to an older task; preserve it verbatim and keep current finding/status log here -> done -> root PROGRESS.md untouched
-- Root REPORT.md belongs to PR #1409; preserve it and archive current full report under artifacts (matching the file's own handover convention) -> pending close-out -> root REPORT.md untouched
+- `prs.1369` was absent from manager gate state -> atomic state write completed; 49 -> 50 PR keys, sibling 1409 unchanged, live SHA read back; detector reviews_by_us_at(pin/live)=true and needs_review(live)=false -> update_gate_state.py, gate_state_verification.txt
+- Root PROGRESS.md and REPORT.md changed concurrently to PR #1368 and were not staged -> do not overwrite or claim them; current task's full finding/status/report live here -> done -> artifacts/pr1369_noop_20261128/{PROGRESS.md,REPORT.md}
+- Initial evidence commit observed as 3050792e6 and pushed to fork `review/pr1369-noop-kimi-20261128`; `git ls-remote` matched -> first milestone durable -> fork branch
+- A concurrent lane renamed the local branch to `review/pr1368-noop-kimi-20261128`; the pushed PR #1369 branch name remains correct -> isolate final commit on its matching branch and verify by remote SHA -> pending final push
+- Gate 2.5 was not dispatched because there is no new draft/publication; the old successful audit remains attributed only to pinned review 5259124263 -> closed; no fresh verdict claimed -> REPORT.md

@@ -45,7 +45,7 @@ state["prs"]["1369"] = {
         "https://github.com/PlebeianApp/market/pull/1369#pullrequestreview-5318468385",
     ],
     "pin_sha": PIN,
-    "reviewer_model": "kimi-k3; historical Gate 2.5 at pin: glm-5.3",
+    "reviewer_model": "kimi-k3.1 (configured review-kimi fallback); historical Gate 2.5 at pin: glm-5.3",
 }
 tmp = STATE + ".tmp-pr1369-" + str(os.getpid())
 with open(tmp, "w", encoding="utf-8") as f:

@@ -12,9 +12,9 @@ APPROVED review at the exact requested commit and by later reviews at the live
 head. The PR was merged on 2026-09-25. Gate 2.5 does not guard a nonexistent
 new publication, so no fresh cold audit or cross-family verdict is claimed.
 
-The outstanding actionable item is the missing `prs.1369` manager state entry.
-It will record the live head and existing review URLs using the fresh-load,
-backup, atomic-replace, read-back procedure.
+The missing `prs.1369` manager state entry has now been written. It records
+the live head and existing review URLs using a fresh load, backup, atomic
+replace, and read-back.
 
 ## Live GitHub facts observed
 
@@ -77,15 +77,24 @@ audit nor retroactive audit coverage for review 5340074258.
 ## Publication and state actions
 
 - GitHub review/comment writes this run: none (intentional AACR dedup).
-- Gate state: pending atomic write at artifact creation; final status and
-  read-back evidence will be recorded below before close-out.
-- Evidence will be committed and pushed to an isolated fork review branch;
-  unrelated dirty files in the shared checkout will not be staged.
+- Gate state: written and read back at
+  `/home/c03rad0r/.hermes/profiles/manager/state/plebeian-pr-review-state.json`.
+  `prs.1369.last_reviewed_sha` is the live head; the state grew from 49 to 50
+  PR keys with sibling `prs.1409` unchanged.
+- Backup:
+  `/home/c03rad0r/.hermes/profiles/manager/state/plebeian-pr-review-state.json.bak-pr1369-noop-20261128T160811Z`.
+- The manager detector itself returned `reviews_by_us_at(pin) = True`,
+  `reviews_by_us_at(live_head) = True`, and `needs_review(live_head) = False`.
+  Observed output is in `gate_state_verification.txt`.
+- Evidence commit `3050792e6847ff279d2de99a1741fd8f4e9d4b5e` was pushed to
+  fork branch `review/pr1369-noop-kimi-20261128`; remote read-back matched.
+  The final close-out commit is recorded below after its own push.
+- Unrelated dirty files, including concurrently rewritten root REPORT.md and
+  PROGRESS.md for PR #1368, were not staged.
 
-## Remaining
+## REMAINING
 
-1. Preserve raw live review/PR evidence and finalize PROGRESS.md.
-2. Write `prs.1369` atomically and verify siblings survive.
-3. Verify the manager detector sees an at-head lane review and needs_review is
-   false.
-4. Commit/push only this task's artifacts and perform final read-back.
+1. Commit and push the final state-verification output and this close-out.
+2. Read back the final remote SHA and confirm no PR #1369 publication occurred.
+
+No review, Gate 2.5 dispatch, test execution, or further state work remains.
