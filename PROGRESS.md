@@ -1,6 +1,23 @@
 # PROGRESS.md — session task log (evidence branch review/pr1368-noop-kimi-20261128)
 
-## PR #1288 Review Re-fire NO-OP — 2026-11-28 (current task)
+## PR #1247 Review at Merged Head — 2026-11-28 (current task)
+
+Finding: card premise stale — live head unchanged `3731b310`, PR #1247 MERGED
+2026-09-13T14:11:08Z, our c03rad0r APPROVED 5190703940 already stands at that
+exact head → Status: full verification pass over the PR delta (merge-base ==
+base, so exactly the PR's 11 commits) + ONE COMMENT review posted in-thread
+answering maximotodev's two post-merge P1s with reproduced evidence (P1-a
+mute-filter: inherited from base 50199dce, contradicts #1288's §7.2 which merged
+24 s later, corrective PR belongs to #1288 remediation; P1-b missing
+signature-admission on raw applesauce reads: real trust-posture regression vs
+NDK default ratio-1 sync verification, mitigated by the quorum gate in
+classifyBid, fix = verify-on-admit in the io seam) → Files touched:
+`artifacts/pr1247_review_20261128/{PROGRESS.md,REPORT.md,review-body.md}`,
+`artifacts/pr1247_review_20261128/raw/*.json`, `PROGRESS.md`, `REPORT.md`.
+Focused tests at exact head in isolated worktree: 56/56 pass. Reviewed head
+for the next sweep: `3731b31044989b5db74594101e52ae5f3da3c57b`.
+
+## PR #1288 Review Re-fire NO-OP — 2026-11-28 (prior task)
 
 Finding: re-fired card t_02d25773 (already done since 2026-10-01 — this
 lane's own NO-OP close, pin fb0b6203) → Status: NO-OP dedup close, second

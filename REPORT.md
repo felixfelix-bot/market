@@ -1,3 +1,20 @@
+# REPORT — PR #1247 review at merged head 3731b310 (2026-11-28)
+
+Full report: `artifacts/pr1247_review_20261128/REPORT.md`.
+
+Card: "Review PR #1247: Your Auctions & Previously Bid grids (maxime-tt, base
+auctions)" — worker-reviewer-kimi lane. The card's premise (no review of ours
+at head 3731b310) was stale: the PR is MERGED and c03rad0r's APPROVED
+5190703940 stands at that exact head. This run verified the delta at the exact
+head (56/56 focused tests pass), adjudicated maximotodev's two post-merge P1s
+with reproduced evidence, and posted ONE COMMENT review in-thread with the
+verification record plus new findings (e2e spec never runs in CI; placehold.co
+not intercepted; AuctionSectionGrid ref; fetchEvents reject-vs-invariant-3
+doc/adapter disagreement). Reviewed head for the next sweep:
+`3731b31044989b5db74594101e52ae5f3da3c57b`.
+
+---
+
 # REPORT — PR #1288 review re-fire at fb0b6203 — NO-OP dedup close (2026-11-28)
 
 Full report: `artifacts/pr1288_refire_20261128/REPORT.md`.
