@@ -1,24 +1,35 @@
 # PROGRESS.md — PR #1412 CI Unblock
 
 ## Finding
-PR #1412 (hkarani) — "feat: sdk port" has 4 failing checks at head 9172219ef2c59e21a79fb5fc9a81706ef36b3f52:
-- unit-integration (fail)
-- e2e-grep (fail)
-- footprint (fail)
-- prettier (fail)
+
+PR #1412 (`feat: sdk port`, author hkarani) has failing `unit-integration`, `e2e-grep`, `footprint`, and `prettier` checks at unchanged head `9172219ef2c59e21a79fb5fc9a81706ef36b3f52` on `PlebeianApp:feat/architecutre`.
 
 ## Status
-Diagnostic comment posted on PR #1412. Prettier failure is mechanical (99 files need --write). The other 3 failures are non-mechanical:
-- unit-integration + e2e-grep: missing npm package `applesauce-loaders` (imported in sdk/core/event-access/ts/composition.ts but not in package.json)
-- footprint: 2 new files import @nostr-dev-kit (src/lib/nostr/ndkEncryptingSigner.ts, src/lib/orders/nip17OrderTransport.ts), raising count from 147→148
+
+Complete: a prior session already delivered the requested diagnostic comment and fork patch PR. This session re-read the live PR head, failing job logs, comments, patch branch, and committed verification artifacts. It created no duplicate comment or PR and did not push to the author's branch.
+
+- [x] Read `unit-integration` log for run 38737121515 / job 116429137515: module loading fails on undeclared `applesauce-loaders/loaders`; the log ends with 1600 pass, 48 fail, and 46 errors.
+- [x] Read `footprint` log for run 38737121258 / job 116429136786: 148 files import `@nostr-dev-kit`, above baseline 147.
+- [x] Confirmed the existing diagnostic names `unit-integration`, `e2e-grep`, `footprint`, and `prettier`, with concrete fixes and the remaining compatibility blockers.
+- [x] Confirmed PR #1425 is OPEN and MERGEABLE/CLEAN, with base OID exactly matching PR #1412's current head. Its bot-owned head is `eb3520f9d360cb7059c796fa119cde91d0bc5e90`.
+- [x] Read the patch PR's remote branch back through `git ls-remote` and inspected its committed source diff and local test logs. It includes dependencies, NDK-boundary consolidation, Prettier changes, and a later event-helper compatibility fix.
+- [x] Corrected stale report statements that described the three non-formatting failures as non-mechanical and claimed two new NDK importers.
+- [x] No new tests, builds, services, workflow runs, or merges were triggered during this duplicate-work verification.
+
+## Delivered
+
+- Diagnostic: https://github.com/PlebeianApp/market/pull/1412#issuecomment-6424780444
+- Fork patch: https://github.com/PlebeianApp/market/pull/1425
+- Patch link on the source PR: https://github.com/PlebeianApp/market/pull/1412#issuecomment-6425137512
+- Full final report: `REPORT.md` at the worktree root.
 
 ## Files Touched
-- PROGRESS.md (this file)
-- REPORT.md (pending)
-- Diagnostic comment on PR #1412 (pending URL capture)
 
-## Next Steps
-1. Post diagnostic comment on PR #1412 with exact fixes per check
-2. Prettier is mechanical — attempt fork patch PR from felixfelix-bot/market targeting hkarani:feat/architecutre
-3. Write REPORT.md
-4. Commit and push
+- `PROGRESS.md` — replaced stale pending status with verified final state.
+- `REPORT.md` — full diagnosis, live links, committed local verification, limitations, and remaining steps.
+
+## Remaining Steps for the Author/Maintainers
+
+1. Reconcile the deleted Core Nostr APIs and missing barrel exports with the app, including the remaining NIP-17/NIP-59 behavior mismatches described in the diagnostic.
+2. Review and merge PR #1425 into `PlebeianApp:feat/architecutre` if desired; its current GitHub status-check rollup is empty, so no patch-PR CI pass is claimed.
+3. Re-run the full unit and browser E2E gates in CI or an explicitly approved local-service environment after the compatibility work.
