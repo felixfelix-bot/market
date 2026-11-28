@@ -1,132 +1,48 @@
-# REPORT — PR #1226 review re-fire at 247f9a25 — NO-OP dedup close (2026-11-28)
+# REPORT — PR #1410 review re-fire at e989381b — NO-OP dedup close (2026-11-28)
 
-Full report: `artifacts/pr1226_refire_20261128/REPORT.md`.
+Full report: `artifacts/pr1410_noop_20261128/REPORT.md`.
 
-Fleet-offload review dispatch for PR #1226 (Franchovy, pin
-`247f9a25156832b66559d30648789d80efb9da00` — identical to the live head). The
-premise "review the diff at head and post new findings" is stale: the PR is
-CLOSED unmerged 2026-09-19 (superseded by #1361 per the author's close
-comment), and our lane's APPROVED review **5190708581** (c03rad0r,
-commit_id == head, 2026-09-13, not dismissed) already stands at that exact
-head, alongside maximotodev's head comment and felixfelix-bot's consolidated
-CHANGES_REQUESTED 5635730808 (2026-10-24). Successor #1361 is OPEN at
-d1a4a647, carries the patch (orderSettlementStatusView.ts blob 239a141a
-byte-identical, re-verified this run), and its review leg runs there
-(felixfelix-bot REQUEST_CHANGES 5691384997 at d1a4a647). The #1226 board tree
-is retired (t_68bf065d done, 16 cards archived; prior NO-OP closes
-t_d18bf9c5 + t_62f36501) and the thread is quiescent since 2026-10-29.
-Nothing published to GitHub (dead PR — duplicate/AACR noise); Gate 2.5 not
-dispatched (no draft, no verdict claimed); gate state `prs.1226` refreshed
-(last_checked + re-fire note, backup .bak-1226refire, sibling 1291 intact).
-Reviewed head for the next sweep:
-`247f9a25156832b66559d30648789d80efb9da00`.
+Fleet-offload review dispatch (reviewer:glm gate2:ds) for PR #1410
+`fix(deploy): include dependency patches in release packages` (maximotodev),
+brief pin `e989381b1388ceeabbe0d5abfc64be4926a71c18`.
 
----
+The premise "review this head and post a review" is already satisfied:
 
-# REPORT — PR #1291 review re-fire at a7ee2453 — NO-OP dedup close (2026-11-28)
+- PR #1410 is MERGED (2026-10-06T15:59:59Z via true merge `68b1b7b9d459`).
+- The live head is `bbe43a56598c8d0dd6adb1bfba75a3f55d6f1b9d`; the brief's
+  pin `e989381b1388` is its ancestor with an EMPTY diff across all four
+  changed files — the merge-forward changed nothing in the reviewed delta.
+- The lane's review-of-record stands at the exact live head: felixfelix-bot
+  review **5694825411** (COMMENTED, commit_id == head, 2026-10-29, body
+  states "APPROVED — no change requests", cites the head SHA, 2 non-blocking
+  INFO). Franchovy's human APPROVED (5430373074) is at the same head.
+- Per the fleet rule a felixfelix-bot review at the live head IS the
+  review-of-record: dedup, never re-post. Zero GitHub writes this run.
 
-Full report: `artifacts/pr1291_refire_20261128/REPORT.md`.
+Re-verified first-hand this run (not carried from the prior record):
 
-Card: "Review PR #1291: fix(nostr): dedupe event sets by coordinate + track
-main relay (maxime-tt, base master)" — worker-reviewer-kimi lane; task body
-matches t_81c17a8f (done since 2026-10-01, NO-OP) verbatim — a re-fire. The
-card's premise ("no review of ours at the CURRENT tip") was false at creation
-and is false now: live head a7ee2453 is UNMOVED == pin, the PR is MERGED
-(2026-09-13T14:09:47Z, true merge 85f3c710a), and c03rad0r's APPROVED
-review **5190680661** stands at that exact head (2026-09-13T12:36:34Z, the
-only review object on the PR), alongside felixfelix-bot's substantive review
-comment 5645735477 (2026-09-12). This cycle re-verified everything live
-(head, merge, review set, CI 5 green + e2e-full skipped at head, own delta 4
-files +166/−14, both published findings' citations at the head text, timeline
-quiescent since 2026-09-17), refreshed gate state `prs.1291`
-(last_checked + review_id; 50→50 keys, sibling intact, backup first),
-posted second-cycle evidence comments on both terminal cards
-(t_81c17a8f, t_900a58df), and published nothing to GitHub (merged +
-already covered — a second review would be a duplicate, a finding-free
-comment AACR noise). Gate 2.5: not dispatched — no draft, no verdict claimed.
-Reviewed head for the next sweep:
-`a7ee2453a9dd8a030562882238248d4e846b1dd0`.
+- Guard test at head (detached worktree /tmp/wt1410):
+  32 pass / 0 fail / 97 expect() calls.
+- Staging incident closed: Deploy to Staging run 37493417057 at merge commit
+  `68b1b7b9d459` = success; `Couldn't find patch file` → 0 hits in the log.
+- The fix present at head: `cp -r patches deploy-package/` at
+  deploy-auctionsdev.yml:49, deploy.yml:56, release.yml:82 (preview-deploy
+  :118 pre-existing); `patchedDependencies` at package.json:111-112.
+- CI at head: 5 required checks success, skips, and one pre-existing
+  `Tear down preview` failure unrelated to this diff.
+- Both published INFO items still hold (zero `.yaml` workflows; deploy-relay
+  correctly out of guard scope).
+- Thread quiescent since the 2026-10-06 merge.
 
----
+Gate state `prs.1410` (home:
+`~/.hermes/profiles/manager/state/plebeian-pr-review-state.json`) already
+carries `last_reviewed_sha` == live head from the 2026-10-29 run (card
+t_29774673); refreshed `last_checked` + NO-OP note this run with backup and
+read-back. GATE 2.5 not re-dispatched: no new draft, no new verdict claimed;
+the prior cold audit (APPROVE_DRAFT_W_AMENDMENTS, disclosed same-family
+delegate; worker-reviewer-ds profile absent on node) stands.
 
-# REPORT — PR #1247 review at merged head 3731b310 (2026-11-28)
-
-Full report: `artifacts/pr1247_review_20261128/REPORT.md`.
-
-Card: "Review PR #1247: Your Auctions & Previously Bid grids (maxime-tt, base
-auctions)" — worker-reviewer-kimi lane. The card's premise (no review of ours
-at head 3731b310) was stale: the PR is MERGED and c03rad0r's APPROVED
-5190703940 stands at that exact head. This run verified the delta at the exact
-head (56/56 focused tests pass), adjudicated maximotodev's two post-merge P1s
-with reproduced evidence, and posted ONE COMMENT review in-thread with the
-verification record plus new findings (e2e spec never runs in CI; placehold.co
-not intercepted; AuctionSectionGrid ref; fetchEvents reject-vs-invariant-3
-doc/adapter disagreement). Review posted: **felixfelix-bot COMMENTED
-6099527301** at `commit_id == 3731b310`, 2026-11-28T18:21:03Z. Reviewed head
-for the next sweep:
-`3731b31044989b5db74594101e52ae5f3da3c57b`.
-
----
-
-# REPORT — PR #1288 review re-fire at fb0b6203 — NO-OP dedup close (2026-11-28)
-
-Full report: `artifacts/pr1288_refire_20261128/REPORT.md`.
-
-Card: plebeian-pr-reviews:t_02d25773 — "Review PR #1288: docs(spec): app
-mute lists MUST NOT affect bids (maxime-tt, base auctions)" — assignee
-worker-reviewer-kimi (me). Status `done` since 2026-10-01 (this lane's own
-NO-OP close, first cycle). Re-fired 2026-11-28 with the identical pinned head
-`fb0b6203` and the identical 2026-09-13 live-check text.
-
-## Result
-
-**NO-OP dedup — nothing published.** Live verification shows:
-
-- Head UNMOVED from pin: `fb0b620364109ab8292c5849daefd5322837d78c`. PR is
-  **MERGED** (2026-09-13T14:10:44Z, merge commit `7ecd735b`, merged_by
-  c03rad0r) — the tip is final.
-- Review-of-record already stands at that exact head: c03rad0r review
-  **5190698119** (APPROVED, `commit_id == head`, submitted 2026-09-13T12:45Z,
-  ~85 min before merge). The card's "live check" ran before that review
-  landed; its finding was true at check time, stale at card creation.
-- The PR has been quiescent since 2026-09-15 (no reviews, comments, or
-  force-pushes since).
-
-Re-verified this run, all first-party (raw evidence in
-`artifacts/pr1288_refire_20261128/raw/`):
-
-1. PR state, merge lineage (head is ancestor of merge commit via
-   `git merge-base --is-ancestor`).
-2. Review set at head: exactly one review, ours (`raw/reviews.json`).
-3. Own delta (single commit fb0b62036): `AUCTIONS.md` +31 — new normative
-   §7.2 "App mute lists and auctions" (lines 1424–1452) bounding the app
-   NIP-51 mute list away from bids/outcome-relevant events; ADR-0003 +1/−1
-   Deterministic Outcome sentence. PR `/files` shows only these two files —
-   no stacked-PR bleed.
-4. CI at head: footprint, e2e-grep, security-scan, unit-integration,
-   prettier green; e2e-full skipped (docs-only change).
-5. Every §7.2 cross-reference re-resolved at the head text: §4.4.2
-   (AUCTIONS.md:732, kind 30441 policy), §4.4.3 (:766; `on_blacklist` :836),
-   §5.6 (:1057; step 3 = "Apply policy — the validator's own published
-   kind-30441 policy"), §7.5 (:1455). Kinds 1023/30440/1024/1025/30441 all
-   present as §7.2 describes.
-6. The felixfelix-bot 2026-09-10 comment (id 5616207098) vouching for those
-   cross-references "at fb0b6203" re-confirmed correct.
-7. Zero review-comment threads → no in-thread replies owed.
-
-## Actions
-
-- Refreshed gate state `prs.1288` (fresh `json.load` + `os.replace`;
-  `last_reviewed_sha` unchanged at fb0b6203; 50→50 keys, none lost).
-- Card comment posted on t_02d25773 (second-cycle re-verification evidence,
-  machine lines, reviewed head SHA).
-- Evidence artifacts committed to the review evidence branch and pushed.
-- **No GitHub writes to PR #1288** — a second review on a merged,
-  already-covered head would be duplicate noise (pr1280/pr1284 pattern).
-
-review_decision: no-op-duplicate (review-of-record pre-exists at head)
-reviewer_model: kimi-k3
-at_head_review_url: https://github.com/PlebeianApp/market/pull/1288#pullrequestreview-5190698119
-PR #1288 https://github.com/PlebeianApp/market/pull/1288 at head fb0b620364109ab8292c5849daefd5322837d78c (merged 7ecd735b)
-
-tags: docs, no-code
+Evidence: `artifacts/pr1410_noop_20261128/` (PROGRESS, REPORT, raw JSON,
+gate-state updater), mirror
+`~/reports/reviews/plebeian-pr-reviews-pr1410-noop-20261128-glm.md`,
+prior run `artifacts/pr1410_review/`.

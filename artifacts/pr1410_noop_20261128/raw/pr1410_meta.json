@@ -1,0 +1,1 @@
+{"headRefOid":"bbe43a56598c8d0dd6adb1bfba75a3f55d6f1b9d","mergeCommit":{"oid":"68b1b7b9d459788613cd820d68792d52f3efa48c"},"mergedAt":"2026-10-06T15:59:59Z","number":1410,"reviewDecision":"APPROVED","state":"MERGED","title":"fix(deploy): include dependency patches in release packages"}
