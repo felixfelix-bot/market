@@ -1,45 +1,55 @@
-# REPORT — PR #1409 review (`docs(adr): mark auction BFT decision accepted`)
+# PR #1368 duplicate review offload — NO-OP
 
-Worker: fleet offload (worker-reviewer-glm, tier/review-glm) · Date: 2026-10-29
-PR: PlebeianApp/market #1409, author maximotodev, branch `docs/adr0017-accepted-status`, head `8cf24b9ec134844ef6ebca5d87393a59e8fd0ee7`
-State at review: **MERGED** 2026-10-05T23:02:47Z (merge commit `614ff3a0def0`, parent of head = `78c10f48` = #1407's merge commit)
-Method: linus-review (correctness-first), cross-family Gate 2.5 cold audit before posting.
+Worker: worker-reviewer-kimi (Moonshot family)
+Date: 2026-11-28
+Subject: PlebeianApp/market PR #1368, author maxime-tt, branch `fix/auction-spec-validity-gate`
+Head: `2ed11f669a318144607c5b7bf6ac721016d0eeb9`
 
 ## Decision
 
-**APPROVED — no change requests.** Published as felixfelix-bot COMMENTED review id **5696444929** (2026-10-29T10:45:51Z, commit_id = head `8cf24b9ec134…`, body byte-identical to artifacts/pr1409_review/REVIEW.md modulo trailing newline). Post-merge COMMENT review-of-record is the documented lane pattern for merged PRs (same as #1410 review 5694825411, #1422 review 5694363189); the body states APPROVED with zero change requests, per the dispatch. No prior felixfelix-bot review existed at this head, so this is the lane's review-of-record, not a duplicate.
+NO-OP — the requested publication and detector-state work are already complete.
 
-## What the PR is and why it's right
+The live review of record is https://github.com/PlebeianApp/market/pull/1368#pullrequestreview-5259190225. It is a felixfelix-bot COMMENTED review whose `commit_id` is exactly the pinned head, submitted 2026-09-20T03:00:22Z. Its body states **APPROVED**, no change requests, and Gate 2.5 `APPROVED-WITH-NITS` from glm-5.3. PR #1368 merged on 2026-09-23. Posting a second at-head review would be duplicate/AACR noise.
 
-Docs-only status flip (+8/−7, exactly 2 files): ADR-0017 `Proposed` → `Accepted` in the ADR front-matter (ADR-0017:5) and the registry row (docs/adr/README.md:25), plus replacement of the now-false "Maintainer decision requested" section with "Maintainer ratification" wording. Verified against the GitHub record:
+The original board card `plebeian-pr-reviews/t_30d10b56` is `done`, with a completed run (1790462035..1790463364). This is therefore a duplicate offload, not a new uncovered review.
 
-- "On 2026-10-05, this ADR was ratified and PR #1407 was merged" (ADR-0017:230) — matches: Franchovy APPROVED #1407 at `96cbdd1f` 2026-10-05T15:38:06Z, #1407 merged 15:48:12Z, and head's direct parent IS #1407's merge commit `78c10f48`.
-- The 7 enumerated architecture choices (ADR-0017:234-240) are byte-identical to base — ratification of exactly those seven, no eighth smuggled in.
-- The dropped "does not ratify" sentence was true pre-merge, false post-merge — removing it is the point of the PR.
-- PR-body exclusion claim verified: the leader-change soft-close amendment is commit `6ca781fb`, a descendant of this head, NOT in this diff.
-- Tree sweep at head: no other file references ADR-0017 status; no leftover "decision requested"/"does not ratify" text in docs/.
-- CI at head: unit-integration, prettier, footprint, security-scan, e2e-grep, Deploy preview green; e2e-full skipped; the one failed "Tear down preview" is the known preview-lane teardown defect (Prepare SSH key + pinned host key, exit 127), unreachable from a docs diff.
+## Independent verification at the pinned head
 
-Non-blocking notes posted in the review body:
-- [NIT] ADR-0017:67,71,95 — stale "proposed" architecture framing survives in three spots (post-audit amended to note :100/:161-162 are BFT protocol terms, not status framing).
-- [INFO] README:25 — registry Notes cell lacks PR provenance (#1407/#1409), unlike ADR-0015/0016 rows.
+- Actual base/head comparison `09e42ae46..2ed11f66`: 27 files, +1857/-74. The final commit adds only the approved repository-level AGENTS rule; it is not the entire PR delta.
+- `src/lib/schemas/auction/auctionAdmission.ts:123-156`: admission is derived from `parseAuctionEvent`; there is no second required-tag list.
+- `src/queries/auctions.tsx:197-214`: feed filters the collapsed version set through `filterAdmissibleAuctionEvents`; direct event lookup at :217-234 remains ungated so the detail notice can resolve it.
+- `src/queries/auctions.tsx:263-283`: by-pubkey browsing is gated by default, with explicit `includeInvalid` owner opt-out; scoped keys are built at :649.
+- `src/components/AuctionBidder.tsx:646-649`: invalid admission returns `InvalidAuctionBidBlock` before the bid panel.
+- `src/lib/utils/auctions.ts:112-126`: unknown cutoff sorts between live and ended rather than winning the Ending Soon feed.
+- Live CI at the head: e2e-grep, footprint, prettier, security-scan, and unit-integration pass; e2e-full is skipped. These are observed GitHub checks, not local test results.
 
-## Gate 2.5 — cross-family cold audit (true cross-family this run)
+The already-published nit was independently confirmed: `src/queries/queryKeyFactory.ts:24,30` defines scoped keys and `byPubkeyAll`, but `src/publish/auctions.tsx:362,408` still uses `byPubkey(pubkey)`. The adjacent `auctionKeys.all` invalidation at :360 and :406 masks the narrower invalidation. It is non-blocking and is not re-posted.
 
-Fleet routing named `worker-reviewer-kimi-code` (gate 2). `kimi-k2.7-code` is served on this node's gateway; the audit ran as a one-shot `hermes --yolo -p worker-reviewer-kimi -m kimi-k2.7-code --provider zai` session over the exact draft (artifacts/pr1409_review/audit/BRIEF.md) — kimi (Moonshot) family, different family from the drafter (glm/zhipu). First attempt on `tier/review-kimi` (kimi-k3.1) died on provider 503 (capacity exhausted); retried on the locally-served `kimi-k2.7-code` lane, which succeeded. The auditor wrote findings incrementally to /tmp (survives provider loss), copied to artifacts/pr1409_review/audit/audit-verdict.md.
+## Gate 2.5
 
-**Verdict: CONFIRMED_W_AMENDMENTS.** All 12 steps PASS except STEP 9, which flagged that the draft's "exactly three proposed spots" was literally off (:161 contains "proposal" — but as a BFT protocol term, "Byzantine proposer"). I verified first-hand (grep at head: :67/:71/:95 status-framing; :100/:161/:162 protocol terms) and applied the wording amendment to the [NIT] BEFORE posting. MISS_CANDIDATES: none. Audit also independently confirmed: all 17 cited line numbers, base/head status cells, byte-identity of choices 1-7, #1407 approval/merge timeline, 6ca781fb descendant + not-in-diff, empty tree sweep, CI conclusions, tone/structure.
+No new draft exists, so no new cold audit was dispatched and no new cross-family verdict is claimed. The existing public review itself records a prior glm-5.3 audit. Its cited scratch file `/home/c03rad0r/worktrees/t_30d10b56/gate25-audit.md` is gone; this run does not pretend to have read that file or reproduce its unpublished details.
 
-## Actions taken (all observed)
+## Publish and detector state
 
-1. Recovered live PR state + diff + reviews + comments + check-runs (raw/, incl. --paginate check-runs: 10 runs = 6 success / 1 failure / 3 skipped).
-2. Verified head file contents via `git show` (no worktree checkout; shared checkout was contended mid-session by the concurrent pr399 lane — my commits a41aaf5d/851cb5b6 initially landed on review/pr399-glm-20261029, so I pushed my own evidence branch `review/pr1409-glm-20261029` to isolate the lane; a41aaf5d is purely additive on top of their 0d336ad3).
-3. Drafted the review (REVIEW.md), ran the cross-family kimi cold audit, applied its amendment, posted via `gh pr review 1409 --repo PlebeianApp/market --comment --body-file …` → review id 5696444929 observed at commit 8cf24b9ec134.
-4. Recorded `prs["1409"].last_reviewed_sha = 8cf24b9ec134844ef6ebca5d87393a59e8fd0ee7` in ~/.hermes/profiles/manager/state/plebeian-pr-review-state.json (backup .bak_pr1409_20261029_104624 first, atomic os.replace, re-verified from the file's own keys) — the detector should stop re-creating the card.
-5. Evidence committed and pushed to fork branch `review/pr1409-glm-20261029` (commits a41aaf5d, 851cb5b6, + final close-out commit).
+GitHub writes by this run: none. In particular, no `gh pr review` was executed because review 5259190225 already satisfies the requested head-SHA-citing publication.
 
-GitHub writes performed: exactly one — the PR review (COMMENTED, id 5696444929). Everything else was read-only gh api GETs.
+Manager state already contains:
 
-## REMAINING steps
+`prs.1368.last_reviewed_sha = 2ed11f669a318144607c5b7bf6ac721016d0eeb9`
 
-None. Task complete: review posted (APPROVED, cites head SHA), gate state recorded, evidence pushed.
+The manager's own `reviews_by_us_at(1368, head)` returned `true`; `needs_review(...)` returned `false`. The state note was refreshed at 2026-11-28T16:07:49Z using a fresh read, backup, and atomic replace. Read-back preserved the existing review URL and SHA and verified sibling `prs.1138` was unchanged. Backup: `/home/c03rad0r/.hermes/profiles/manager/state/plebeian-pr-review-state.json.bak-pr1368-noop-20261128`.
+
+## Repository handling
+
+The checkout began dirty with unrelated files and another worker later switched its branch name. This task moved its five evidence files to the isolated worktree `/home/c03rad0r/worktrees/pr1368-evidence-kimi` and branch `review/pr1368-evidence-kimi-20261128`, based at the original `287e35ca5`. The other worker's PR #1369 commits and unstaged changes are excluded. No source file is changed.
+
+## Verification and close-out
+
+- Scoped Prettier write/check passed for root `REPORT.md`, `PROGRESS.md`, and `artifacts/pr1368_noop_20261128/PROGRESS.md`.
+- `git diff --check` passed for the authored paths.
+- Evidence commit and push are recorded below only after their observed command output.
+
+## Remaining
+
+1. Commit and push the scoped evidence on `review/pr1368-evidence-kimi-20261128` from `/home/c03rad0r/worktrees/pr1368-evidence-kimi`.
+2. Final read-back of the commit, remote branch, live review, and gate state; then close this report.
