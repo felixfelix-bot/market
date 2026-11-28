@@ -1,45 +1,47 @@
-# PROGRESS.md — session task log (evidence branch review/pr1410-noop-glm-20261128)
+# PROGRESS.md — session task log (evidence branch review/pr459-noop-glm-20261128)
 
-## PR #1410 Review Re-fire NO-OP — 2026-11-28 (current task)
+## PR #459 Review Re-fire NO-OP — 2026-11-28 (current task)
 
-Fleet offload (reviewer:glm gate2:ds): review PR #1410
-`fix(deploy): include dependency patches in release packages` at pin
-`e989381b1388` (author maximotodev).
+Fleet offload (reviewer:glm gate2:ds): review PR #459
+"feat: add Open Graph meta tags for product social previews" at pin
+`db60d4d7ec89` (author BenGWeeks).
 
 Finding: NO-OP dedup re-fire → Status: CLOSED, nothing published.
 
-- Pin `e989381b1388` = original reviewed hotfix; ANCESTOR of live head
-  `bbe43a56`; diff across all 4 changed files is EMPTY (merge-forward
-  unchanged).
-- PR #1410 MERGED 2026-10-06T15:59:59Z via true merge `68b1b7b9d459`
-  (parents `09b420e0` + `bbe43a56`); head is ancestor of origin/master;
-  master carries `cp -r patches deploy-package/` at deploy.yml:56 today.
+- Live head `db60d4d7ec896944e79ed2734f42b7ec670a156e` == brief pin; compare
+  identical (ahead:0 behind:0); PR OPEN, reviewDecision REVIEW_REQUIRED.
 - Lane review-of-record already at the live head: felixfelix-bot review
-  **5694825411** (COMMENTED, commit_id == `bbe43a56`, 2026-10-29, body
-  states APPROVED, cites head SHA, 2 non-blocking INFO). Franchovy APPROVED
-  5430373074 at the same head. Per fleet rule: dedup, never re-post.
-- First-party re-verification this run: guard test 32 pass / 0 fail / 97
-  expect() at head (detached worktree /tmp/wt1410); staging incident closed
-  (run 37493417057 success at merge commit, patch error 0 hits in log); CI at
-  head matches the record; both INFO items still hold; thread quiescent since
-  the 2026-10-06 merge.
-- Gate state `prs.1410.last_reviewed_sha` == live head (present since the
-  2026-10-29 run, card t_29774673); refreshed last_checked + NO-OP note this
-  run (backup + atomic replace + read-back).
+  **5695870945** (CHANGES_REQUESTED, commit_id == head, 2026-10-29, body
+  cites the head SHA; 2 BLOCK + 2 RISK + 2 INFO + 2 NIT). Per fleet rule:
+  dedup, never re-post. Zero GitHub writes this run.
+- Both blockers re-verified first-hand at head bytes this run:
+  `useDocumentMeta` called at products.$productId.tsx:390 AFTER conditional
+  early returns :258 (loading) / :267 (error) / :289 (not-found) —
+  rules-of-hooks crash on the direct-link path; and the head commit's
+  price/currency guard :117 is dead code — :231 coerces price to `0`, :396
+  falls back currency to `'SATS'` (unpriced products still advertise
+  "0 SATS"). Superseder #1232 MERGED, branch 826 behind master, 1 conflict.
+- Thread quiescent: zero issue events after 2026-08-30, zero reviews after
+  ours 2026-10-29, zero comments after 2026-09-17; CI at head = prettier
+  pass only.
+- Gate state `~/.hermes/profiles/manager/state/plebeian-pr-review-state.json`
+  `prs["459"].last_reviewed_sha` == live head (present since the 2026-10-29
+  run); refreshed `last_checked` → 2026-11-28T20:46:14Z + NO-OP note
+  (backup first, atomic replace, read-back verified).
 - GATE 2.5 not re-dispatched: no new draft, no new verdict claimed; prior
-  cold audit (APPROVE_DRAFT_W_AMENDMENTS, disclosed same-family delegate;
+  run's cold audit (CONFIRMED_W_AMENDMENTS, disclosed same-family delegate;
   worker-reviewer-ds profile absent on node) stands.
 
-Files touched: artifacts/pr1410_noop_20261128/ (PROGRESS, REPORT, raw/
+Files touched: artifacts/pr459_noop_20261128/ (PROGRESS, REPORT, raw/ live
 evidence, update_gate_state.py), gate state
-`~/.hermes/profiles/manager/state/plebeian-pr-review-state.json`,
-mirror `~/reports/reviews/plebeian-pr-reviews-pr1410-noop-20261128-glm.md`,
-this file, REPORT.md.
+`~/.hermes/profiles/manager/state/plebeian-pr-review-state.json`, mirror
+`~/reports/reviews/plebeian-pr-reviews-pr459-noop-20261128-glm.md`, this
+file, REPORT.md.
 
-Full report: `artifacts/pr1410_noop_20261128/REPORT.md`.
+Full report: `artifacts/pr459_noop_20261128/REPORT.md`.
 
 ## Prior task on this branch family
 
-PR #1226 re-fire NO-OP (bdfea4f4e) — closed-superseded loop re-verified at
-unmoved head 247f9a25; report `artifacts/pr1226_review/` and root files at
-commit bdfea4f4e (superseded by this task's root files).
+PR #1410 re-fire NO-OP (e989381b) — merged-PR loop re-verified at unmoved
+head bbe43a56; report `artifacts/pr1410_noop_20261128/` and root files at
+commit cec91e3d4 (superseded by this task's root files).

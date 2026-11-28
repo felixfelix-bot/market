@@ -1,48 +1,42 @@
-# REPORT — PR #1410 review re-fire at e989381b — NO-OP dedup close (2026-11-28)
+# REPORT — PR #459 review re-fire at db60d4d7 — NO-OP dedup close (2026-11-28)
 
-Full report: `artifacts/pr1410_noop_20261128/REPORT.md`.
+Full report: `artifacts/pr459_noop_20261128/REPORT.md`.
 
-Fleet-offload review dispatch (reviewer:glm gate2:ds) for PR #1410
-`fix(deploy): include dependency patches in release packages` (maximotodev),
-brief pin `e989381b1388ceeabbe0d5abfc64be4926a71c18`.
+Fleet-offload review dispatch (reviewer:glm gate2:ds) for PR #459
+"feat: add Open Graph meta tags for product social previews" (BenGWeeks),
+brief pin `db60d4d7ec896944e79ed2734f42b7ec670a156e`.
 
 The premise "review this head and post a review" is already satisfied:
 
-- PR #1410 is MERGED (2026-10-06T15:59:59Z via true merge `68b1b7b9d459`).
-- The live head is `bbe43a56598c8d0dd6adb1bfba75a3f55d6f1b9d`; the brief's
-  pin `e989381b1388` is its ancestor with an EMPTY diff across all four
-  changed files — the merge-forward changed nothing in the reviewed delta.
+- The live head IS the pin (compare identical, ahead:0 behind:0); PR OPEN,
+  reviewDecision REVIEW_REQUIRED, labels Needs Refresh / rebase-needed /
+  more-than-1-month-behind.
 - The lane's review-of-record stands at the exact live head: felixfelix-bot
-  review **5694825411** (COMMENTED, commit_id == head, 2026-10-29, body
-  states "APPROVED — no change requests", cites the head SHA, 2 non-blocking
-  INFO). Franchovy's human APPROVED (5430373074) is at the same head.
-- Per the fleet rule a felixfelix-bot review at the live head IS the
-  review-of-record: dedup, never re-post. Zero GitHub writes this run.
+  review **5695870945** (CHANGES_REQUESTED, commit_id == head, 2026-10-29,
+  body cites the head SHA; 2 BLOCK + 2 RISK + 2 INFO + 2 NIT). Per the fleet
+  rule a felixfelix-bot review at the live head IS the review-of-record:
+  dedup, never re-post. Zero GitHub writes this run.
+- Re-verified first-hand this run (not carried from the record): both
+  blockers hold at head bytes — `useDocumentMeta` at
+  products.$productId.tsx:390 after early returns :258/:267/:289
+  (rules-of-hooks crash on direct-link); the head commit's price/currency
+  guard :117 dead code (:231 price → `0`, :396 currency → `'SATS'`, unpriced
+  products advertise "0 SATS"). Superseder #1232 MERGED 2026-09-14; branch
+  826 commits behind master, 1 conflict in the same file; maintainer
+  maxime-tt recommends closing in favor of #1232.
+- Thread quiescent: zero events after 2026-08-30, zero reviews after ours,
+  zero comments after 2026-09-17; CI at head = a single prettier pass.
 
-Re-verified first-hand this run (not carried from the prior record):
-
-- Guard test at head (detached worktree /tmp/wt1410):
-  32 pass / 0 fail / 97 expect() calls.
-- Staging incident closed: Deploy to Staging run 37493417057 at merge commit
-  `68b1b7b9d459` = success; `Couldn't find patch file` → 0 hits in the log.
-- The fix present at head: `cp -r patches deploy-package/` at
-  deploy-auctionsdev.yml:49, deploy.yml:56, release.yml:82 (preview-deploy
-  :118 pre-existing); `patchedDependencies` at package.json:111-112.
-- CI at head: 5 required checks success, skips, and one pre-existing
-  `Tear down preview` failure unrelated to this diff.
-- Both published INFO items still hold (zero `.yaml` workflows; deploy-relay
-  correctly out of guard scope).
-- Thread quiescent since the 2026-10-06 merge.
-
-Gate state `prs.1410` (home:
+Gate state `prs.459` (home:
 `~/.hermes/profiles/manager/state/plebeian-pr-review-state.json`) already
-carries `last_reviewed_sha` == live head from the 2026-10-29 run (card
-t_29774673); refreshed `last_checked` + NO-OP note this run with backup and
-read-back. GATE 2.5 not re-dispatched: no new draft, no new verdict claimed;
-the prior cold audit (APPROVE_DRAFT_W_AMENDMENTS, disclosed same-family
-delegate; worker-reviewer-ds profile absent on node) stands.
+carries `last_reviewed_sha` == live head from the 2026-10-29 run; refreshed
+`last_checked` → 2026-11-28T20:46:14Z + NO-OP note this run (backup +
+atomic replace + read-back). GATE 2.5 not re-dispatched: no new draft, no
+new verdict claimed; the prior run's cold audit (CONFIRMED_W_AMENDMENTS,
+disclosed same-family delegate; worker-reviewer-ds profile absent on node)
+stands.
 
-Evidence: `artifacts/pr1410_noop_20261128/` (PROGRESS, REPORT, raw JSON,
-gate-state updater), mirror
-`~/reports/reviews/plebeian-pr-reviews-pr1410-noop-20261128-glm.md`,
-prior run `artifacts/pr1410_review/`.
+Evidence: `artifacts/pr459_noop_20261128/` (raw live-API JSON, gate-state
+updater), prior run `artifacts/pr459_review/` (published review body
+verbatim, cold-audit workspace), mirror
+`~/reports/reviews/plebeian-pr-reviews-pr459-noop-20261128-glm.md`.
