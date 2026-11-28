@@ -1,0 +1,74 @@
+[
+  {
+    "event": "committed",
+    "actor": null,
+    "created_at": null,
+    "sha": "fb0b620364109ab8292c5849daefd5322837d78c",
+    "message": "docs(spec): app mute lists MUST NOT affect bids or auction outcomes"
+  },
+  {
+    "event": "commented",
+    "actor": "felixfelix-bot",
+    "created_at": "2026-09-10T09:19:26Z",
+    "comment_id": 5616207098,
+    "user": "felixfelix-bot",
+    "body_head": "Thanks @maxime-tt \u2014 clean docs-only boundary for the app mute list; the \u00a74.4.2/\u00a74.4.3 and \u00a75.6/\u00a77.5 cross-references check out at fb0b620364109ab8292c5849daefd5322837d78c, and the ADR-0003 consequence"
+  },
+  {
+    "event": "mentioned",
+    "actor": "maxime-tt",
+    "created_at": "2026-09-10T09:19:27Z"
+  },
+  {
+    "event": "subscribed",
+    "actor": "maxime-tt",
+    "created_at": "2026-09-10T09:19:27Z"
+  },
+  {
+    "event": "review_requested",
+    "actor": "c03rad0r",
+    "created_at": "2026-09-13T12:44:49Z"
+  },
+  {
+    "event": "reviewed",
+    "actor": null,
+    "created_at": null,
+    "review_id": 5190698119,
+    "user": "c03rad0r",
+    "commit_id": "fb0b620364109ab8292c5849daefd5322837d78c",
+    "state": "approved",
+    "submitted_at": "2026-09-13T12:45:02Z"
+  },
+  {
+    "event": "merged",
+    "actor": "c03rad0r",
+    "created_at": "2026-09-13T14:10:44Z",
+    "merge_commit": "7ecd735b46b213736d933bb72eff9c6396fdc2cc"
+  },
+  {
+    "event": "closed",
+    "actor": "c03rad0r",
+    "created_at": "2026-09-13T14:10:44Z"
+  },
+  {
+    "event": "cross-referenced",
+    "actor": "maximotodev",
+    "created_at": "2026-09-13T16:49:02Z",
+    "source_issue": "https://github.com/PlebeianApp/market/pull/1247",
+    "source_title": "feat(auctions): Your Auctions & Previously Bid grids on auctions home"
+  },
+  {
+    "event": "cross-referenced",
+    "actor": "maximotodev",
+    "created_at": "2026-09-13T16:49:34Z",
+    "source_issue": "https://github.com/PlebeianApp/market/pull/1283",
+    "source_title": "feat(auctions): NDK\u2192applesauce migration \u2014 signer seam + publish lanes (ADR-0002)"
+  },
+  {
+    "event": "cross-referenced",
+    "actor": "felixfelix-bot",
+    "created_at": "2026-09-15T21:42:03Z",
+    "source_issue": "https://github.com/PlebeianApp/market/pull/1322",
+    "source_title": "docs(adr): Wave 1 addendum to ADR-0002 \u2014 explicit behavior deltas (docs-only split of #1283)"
+  }
+]
