@@ -1,4 +1,5 @@
-import type { KeyValueStoragePort, NostrRelayPort, WalletPort, WalletRecoveryPort } from '@sdk/core'
+import type { KeyValueStoragePort, WalletPort, WalletRecoveryPort } from '@sdk/core'
+import type { NostrEventLike } from '@/lib/nostr/eventLike'
 import { getNostrIo } from '@/lib/nostr/io'
 import type { NostrIo, NostrFilter as AppNostrFilter, NostrEvent as RawNostrEvent } from '@/lib/nostr/io'
 import { loadUserData, removeUserData, saveUserData } from '@/lib/wallet/storage'
@@ -8,6 +9,16 @@ type UserStorageBindings = {
 	load<T>(key: string, fallback: T): T
 	save<T>(key: string, value: T, options?: { strict?: boolean }): void
 	remove(key: string): void
+}
+
+export type NostrFilter = Readonly<Record<string, unknown>>
+export type RelayPublishResult = { acceptedRelays: readonly string[] }
+
+/** Explicit relay targets prevent workflows from silently widening network egress. */
+export interface NostrRelayPort<Event extends NostrEventLike = NostrEventLike> {
+	fetchEvents(filters: NostrFilter | readonly NostrFilter[], relayUrls: readonly string[]): Promise<Event[]>
+	subscribe(filters: NostrFilter | readonly NostrFilter[], onEvent: (event: Event) => void, relayUrls: readonly string[]): () => void
+	publish(event: Event, relayUrls: readonly string[]): Promise<RelayPublishResult>
 }
 
 const defaultUserStorageBindings: UserStorageBindings = {

@@ -6,10 +6,9 @@ import {
 	type PublishNip17GiftWrapParams,
 	type PublishNip17GiftWrapResult,
 } from '@sdk/commerce/messaging'
-import type { Nip17DmRelayListEvent, Nip17RelayTargetsResult } from '@sdk/core'
-import type { NostrRelayPort } from '@sdk/core'
+import type { Nip17DmRelayListEvent, Nip17RelayTargetsResult } from '../nostr/nip17Relays'
 import { toEncryptingSigner } from '../nostr/ndkEncryptingSigner'
-import { createNostrRelayPort } from '../sdkAdapters'
+import { createNostrRelayPort, type NostrRelayPort } from '../sdkAdapters'
 
 export type { Nip17OrderPublishTarget, PublishNip17GiftWrapParams, PublishNip17GiftWrapResult } from '@sdk/commerce/messaging'
 

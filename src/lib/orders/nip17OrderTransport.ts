@@ -30,7 +30,7 @@ export type Nip17OrderTransportSigner = NDKSigner
 export type PublishNip17OrderTransportMessageParams = {
 	rumor: OrderMessageRumor
 	signer: Nip17OrderTransportSigner
-	fetchRelayListEvents: (params: FetchNip17RelayListEventsParams) => Promise<import('@sdk/core').Nip17DmRelayListEvent[]>
+	fetchRelayListEvents: (params: FetchNip17RelayListEventsParams) => Promise<import('../nostr/nip17Relays').Nip17DmRelayListEvent[]>
 	publishGiftWrap: (params: PublishNip17OrderTransportGiftWrapParams) => Promise<unknown>
 	createdAt?: number
 }

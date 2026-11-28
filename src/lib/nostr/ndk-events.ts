@@ -32,7 +32,7 @@ export function toEncryptingSigner(signer: NDKSigner): EncryptingSigner {
 			if (operation === 'encrypt' && typeof signer.encrypt !== 'function') return false
 			if (operation === 'decrypt' && typeof signer.decrypt !== 'function') return false
 			try {
-				const enabled = await signer.encryptionEnabled('nip44')
+				const enabled = await signer.encryptionEnabled()
 				return enabled.includes('nip44')
 			} catch {
 				return false
