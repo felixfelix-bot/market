@@ -1,8 +1,8 @@
 {
- "459": {
-  "last_reviewed_sha": "db60d4d7ec896944e79ed2734f42b7ec670a156e",
-  "last_checked": "2026-10-29T10:02:37Z",
-  "disposition": "open-reviewed-request-changes",
-  "note": "PR #459 (BenGWeeks, feat/product-social-preview) OPEN at head db60d4d7 \u2014 formal REQUEST_CHANGES review posted by felixfelix-bot citing head SHA (blocks: useDocumentMeta hook called after conditional early returns :390 vs :258/:267/:289 \u2014 rules-of-hooks crash on direct-link; head commit's price/currency guard dead code :231/:396 vs :117). Superseded by MERGED #1232 (same feature, SSR impl, gate state prs.1232); maintainer maxime-tt comment 5310184633 recommends closing in favor of #1232. Prior felixfelix-bot reviews at this head were COMMENTED-only (4745911927/4745913371 byte-identical dup, 4745927618, 4745940450). Gate 2.5: cold audit run as fresh-context subagent (worker-reviewer-ds absent on node)."
- }
+	"459": {
+		"last_reviewed_sha": "db60d4d7ec896944e79ed2734f42b7ec670a156e",
+		"last_checked": "2026-10-29T10:02:37Z",
+		"disposition": "open-reviewed-request-changes",
+		"note": "PR #459 (BenGWeeks, feat/product-social-preview) OPEN at head db60d4d7 \u2014 formal REQUEST_CHANGES review posted by felixfelix-bot citing head SHA (blocks: useDocumentMeta hook called after conditional early returns :390 vs :258/:267/:289 \u2014 rules-of-hooks crash on direct-link; head commit's price/currency guard dead code :231/:396 vs :117). Superseded by MERGED #1232 (same feature, SSR impl, gate state prs.1232); maintainer maxime-tt comment 5310184633 recommends closing in favor of #1232. Prior felixfelix-bot reviews at this head were COMMENTED-only (4745911927/4745913371 byte-identical dup, 4745927618, 4745940450). Gate 2.5: cold audit run as fresh-context subagent (worker-reviewer-ds absent on node)."
+	}
 }

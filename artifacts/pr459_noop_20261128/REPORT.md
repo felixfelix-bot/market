@@ -44,7 +44,7 @@ Review **5695870945** — felixfelix-bot, **CHANGES_REQUESTED**, commit_id ==
   maxime-tt: "Closing this in favor of #1232" → recommend close-as-superseded.
 - [INFO] Corrects prior review 4745940450's "duplicate meta description" claim
   (no description meta exists in src/index.html at head).
-- [NIT] `:99,108-109` og:type "product" not a valid OG type; product:price:*
+- [NIT] `:99,108-109` og:type "product" not a valid OG type; product:price:\*
   is a retired FB commerce namespace.
 - [NIT] `:387` `substring(0,157)` truncates UTF-16 code units — can split an
   emoji into a lone surrogate half.
@@ -63,12 +63,12 @@ The published body is preserved verbatim at
   4745927618, 4745940450); Copilot + five author self-reviews sit at older
   heads. No reviews after ours.
 - Head bytes extracted via `git show db60d4d7ec89:src/routes/products.$productId.tsx`
-  + `awk NR==<n>`: blocker lines confirmed — `:258` `if (!product && (productQuery.isLoading || productQuery.isFetching))`,
-  `:267` `if (!product && productQuery.isError)`, `:289` `if (!product)`,
-  `:390` `useDocumentMeta({`, `:391-:397` call-site fields,
-  `:231` `const price = priceTag ? parseFloat(priceTag[1]) : 0`,
-  `:396` `currency: priceTag?.[2] || 'SATS'`, `:117` guard
-  `price !== undefined && currency ? ...`.
+  - `awk NR==<n>`: blocker lines confirmed — `:258` `if (!product && (productQuery.isLoading || productQuery.isFetching))`,
+    `:267` `if (!product && productQuery.isError)`, `:289` `if (!product)`,
+    `:390` `useDocumentMeta({`, `:391-:397` call-site fields,
+    `:231` `const price = priceTag ? parseFloat(priceTag[1]) : 0`,
+    `:396` `currency: priceTag?.[2] || 'SATS'`, `:117` guard
+    `price !== undefined && currency ? ...`.
 - `git rev-list --count db60d4d7ec89..origin/master` → 826.
 - `gh pr view 1232` → MERGED 2026-09-14T06:19:46Z.
 - `gh api .../issues/459/events` → zero events after 2026-08-30 (latest:

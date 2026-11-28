@@ -1,1 +1,34 @@
-{"author":{"id":"MDQ6VXNlcjU5NTAxNzE=","is_bot":false,"login":"BenGWeeks","name":"Ben Weeks"},"baseRefName":"master","baseRefOid":"579f35c1ddef8162e619b121eb334bbeb158c8f8","createdAt":"2025-12-21T10:39:11Z","headRefName":"feat/product-social-preview","headRefOid":"db60d4d7ec896944e79ed2734f42b7ec670a156e","labels":[{"id":"LA_kwDOOFRvT88AAAACT3ff6Q","name":"Needs Refresh","description":"Needs rebase and/or updating to match current functionality","color":"5c2e6f"},{"id":"LA_kwDOOFRvT88AAAACpckc0A","name":"rebase-needed","description":"CONFLICTING - needs rebase against master","color":"fbca04"},{"id":"LA_kwDOOFRvT88AAAACpckdEQ","name":"more-than-1-month-behind","description":"Not updated or rebased in over 1 month","color":"fef2c0"}],"mergedAt":null,"number":459,"reviewDecision":"REVIEW_REQUIRED","state":"OPEN","title":"feat: add Open Graph meta tags for product social previews","updatedAt":"2026-10-29T09:57:54Z"}
+{
+	"author": { "id": "MDQ6VXNlcjU5NTAxNzE=", "is_bot": false, "login": "BenGWeeks", "name": "Ben Weeks" },
+	"baseRefName": "master",
+	"baseRefOid": "579f35c1ddef8162e619b121eb334bbeb158c8f8",
+	"createdAt": "2025-12-21T10:39:11Z",
+	"headRefName": "feat/product-social-preview",
+	"headRefOid": "db60d4d7ec896944e79ed2734f42b7ec670a156e",
+	"labels": [
+		{
+			"id": "LA_kwDOOFRvT88AAAACT3ff6Q",
+			"name": "Needs Refresh",
+			"description": "Needs rebase and/or updating to match current functionality",
+			"color": "5c2e6f"
+		},
+		{
+			"id": "LA_kwDOOFRvT88AAAACpckc0A",
+			"name": "rebase-needed",
+			"description": "CONFLICTING - needs rebase against master",
+			"color": "fbca04"
+		},
+		{
+			"id": "LA_kwDOOFRvT88AAAACpckdEQ",
+			"name": "more-than-1-month-behind",
+			"description": "Not updated or rebased in over 1 month",
+			"color": "fef2c0"
+		}
+	],
+	"mergedAt": null,
+	"number": 459,
+	"reviewDecision": "REVIEW_REQUIRED",
+	"state": "OPEN",
+	"title": "feat: add Open Graph meta tags for product social previews",
+	"updatedAt": "2026-10-29T09:57:54Z"
+}
