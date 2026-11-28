@@ -1,94 +1,101 @@
-# REPORT.md — PR #1412 CI Unblock
+# REPORT — PR #1226 Retirement Reverification (2026-11-28)
 
 ## Result
 
-The requested work had already been shipped by a prior session. This session verified the live deliverables and underlying evidence, corrected stale local notes, and intentionally created no duplicate GitHub comment or PR.
+**Decision remains (A): retire the tree. It was already retired on 2026-10-29; this run is a verified no-op.**
 
-- Source PR: https://github.com/PlebeianApp/market/pull/1412
-- Existing diagnostic comment: https://github.com/PlebeianApp/market/pull/1412#issuecomment-6424780444
-- Existing fork patch PR: https://github.com/PlebeianApp/market/pull/1425
-- Existing patch-link comment: https://github.com/PlebeianApp/market/pull/1412#issuecomment-6425137512
+The previous worker archived 16 cards on `plebeian-pr-reviews`, including the four cards this dispatch explicitly requested: `t_54658dfb`, `t_2aefcf2f`, `t_219a189a`, and `t_54b4f69d`. Operator-action card `t_68bf065d` is `done`. No board or GitHub writes were needed or performed in this run.
 
-No commit was made or pushed to hkarani's branch. The patch lives only on `felixfelix-bot/market:ci/pr-1412-unblock`. No new test suite, build, service, workflow, or merge was triggered during this verification session.
+## Live Verification
 
-## Live State Verified
+### GitHub
 
-`gh pr view 1412` reports:
+`gh pr view 1226 --repo PlebeianApp/market` returned:
 
-- Title: `feat: sdk port`; author: hkarani; state: OPEN.
-- Head: `PlebeianApp:feat/architecutre` at `9172219ef2c59e21a79fb5fc9a81706ef36b3f52`, unchanged from the diagnosed head.
-- Base: `auctions`.
-- Failing checks: `unit-integration`, `e2e-grep`, `footprint`, and `prettier`.
-- Passing checks: `auctions-surface`, `instance-literals`, and `security-scan`; `e2e-full` is skipped.
+- State: `CLOSED`; closed at `2026-09-19T20:43:54Z`.
+- Draft: `true`; merged at: `null`.
+- Head: `247f9a25156832b66559d30648789d80efb9da00`.
+- Review requests: `[]`.
+- Aggregate review decision: `APPROVED`; this is not evidence that the latest review was an approval.
 
-`gh pr view 1425` and `git ls-remote fork` report:
+`gh api repos/PlebeianApp/market/pulls/1226/reviews` independently confirmed these already-public reviews at that head:
 
-- State: OPEN; mergeable: MERGEABLE; merge state: CLEAN.
-- Base: `feat/architecutre`, base OID `9172219ef2c59e21a79fb5fc9a81706ef36b3f52`, exactly matching the source PR head.
-- Head: `felixfelix-bot/market:ci/pr-1412-unblock` at `eb3520f9d360cb7059c796fa119cde91d0bc5e90`; the remote branch resolves to that same OID.
-- Status-check rollup: empty. No CI pass on the patch PR is claimed.
+- `5591466473`, `COMMENTED`, 2026-10-20T20:42:50Z.
+- `5591468909`, `COMMENTED`, 2026-10-20T20:43:00Z.
+- `5635730808`, `CHANGES_REQUESTED`, 2026-10-24T00:09:49Z. This is the consolidated correctness/security verdict: https://github.com/PlebeianApp/market/pull/1226#pullrequestreview-5635730808
 
-## Diagnosis from the Actual Failing Logs
+The successor #1361 remains open and non-draft at `d1a4a647ddb87dfeb90f00de3cbb33c4d42d5285`. The prior report records its corresponding re-verified review as `5691384997`.
 
-### `unit-integration`
+### Board
 
-Run 38737121515, job 116429137515:
+All 16 nonterminal cards archived by the prior worker remain `archived`; none has been reactivated. In particular:
 
-- Module loading fails with `Cannot find module 'applesauce-loaders/loaders'` from `sdk/core/event-access/ts/composition.ts`.
-- The job finishes with 1600 pass, 48 fail, and 46 errors across 185 files.
-- Concrete fix delivered in the patch: declare `applesauce-common@6.2.0` and `applesauce-loaders@6.2.0` in `package.json` and update `bun.lock`. The source PR imports `applesauce-common/helpers/relay-list`, `applesauce-common/helpers/gift-wrap`, and `applesauce-loaders/loaders` without declaring both packages.
-- Important limit: adding dependencies only reveals the next compatibility failures; it does not establish a green full suite.
+| Card         | Role            | Live status |
+| ------------ | --------------- | ----------- |
+| `t_54b4f69d` | review root     | archived    |
+| `t_719e6be2` | context         | archived    |
+| `t_54658dfb` | correctness     | archived    |
+| `t_2aefcf2f` | security        | archived    |
+| `t_219a189a` | reconcile/post  | archived    |
+| `t_68bf065d` | operator action | done        |
 
-### `footprint`
+The other 11 archived cards are `t_0fb86800`, `t_173c0c00`, `t_39a83ab3`, `t_4d410c55`, `t_508d64b1`, `t_70ba64ac`, `t_8452b87b`, `t_a32200ac`, `t_bb035076`, `t_bc593435`, and `t_fe2daa8b`. `t_62f36501` and `t_d18bf9c5` remain `done`, as intended. Full machine-readable status output is in `artifacts/pr1226_retire/reverification_20261128_cards.json`.
 
-Run 38737121258, job 116429136786:
+The original retirement's Git history is present locally and on the bot fork:
 
-- Exact failure: `NDK footprint: 148 file(s) import @nostr-dev-kit (baseline: 147)` followed by `NDK footprint increased from 147 to 148.`
-- The prior session established that the sole net-new importer was `src/lib/nostr/ndkEncryptingSigner.ts`. An earlier local note naming a second file was incorrect and has been removed.
-- Concrete fix delivered: keep `toEncryptingSigner` in the existing counted `src/lib/nostr/ndk-events.ts` NDK boundary and make `ndkEncryptingSigner.ts` a compatibility re-export, without raising the guard baseline.
+- `7a3ab2068`: decision, evidence, and 16-card retirement record.
+- `49f94b7b1`: full report and zero-write attestation.
+- `1e1ecabc7`: full report mirrored under `artifacts/pr1226_retire/`.
+- `git ls-remote fork refs/heads/review/pr1272-noop-20261029` returned `1e1ecabc72f42fb0b200df9b22c583b487f0ba0a`.
 
-### Other Failures Named in the Existing Diagnostic
+## Correction to the Dispatch Premises
 
-- `e2e-grep` (run 38737121359): dev-server startup also hits the undeclared SDK packages. The patch addresses dependency declaration; Playwright discovery was verified locally, but browser scenarios were not run.
-- `prettier` (run 38737121289): 99 files fail formatting. The patch formats PR-owned paths; committed local evidence records a passing `bun run format:check`.
+The original prompt is stale in more than its card statuses:
 
-The existing diagnostic also correctly warns that deleted `sdk/core/nostr/eventLike.ts` and `sdk/core/nostr/nip17Relays.ts`, removed Core barrel exports, and subsequent NIP-17/private-order compatibility mismatches require additional non-mechanical reconciliation. The patch must not be represented as making all of PR #1412 green.
+1. The claimed `attachments/t_719e6be2/pr1226-reviewer-brief.md` (29,395 B) was not present when retirement was evaluated. The prior worker recorded zero matching task-attachment rows and no matching file in its filesystem search.
+2. The tree contained 19 cards, not five. Retiring only the four requested cards plus context would have left other #1226 cards live.
+3. A consolidated verdict was not a future maintainer-trust cost. It had already been posted on 2026-10-24 as review `5635730808`.
 
-## Patch Contents Verified from Commit Objects
+The prior worker did not rely on the missing brief. It verified retention through the public #1226 review, the successor #1361 review, and `artifacts/pr1226_review/verdict_1361.md`. This makes option (B) redundant and option (C) unnecessary. Option (A) remains correct.
 
-Inspected commits `853d2512a4fe5988421471080f3f88510c7de2ea` and current head `eb3520f9d360cb7059c796fa119cde91d0bc5e90`:
+## Actions in This Run
 
-- `package.json` adds explicit `applesauce-common` and `applesauce-loaders` version 6.2.0 dependencies; `bun.lock` carries the lockfile update.
-- `src/lib/nostr/ndk-events.ts` hosts `toEncryptingSigner`; `src/lib/nostr/ndkEncryptingSigner.ts` re-exports it without a new direct NDK import.
-- The patch contains Prettier changes to PR-owned `method/` and `sdk/` files, including large generated/vendor assets.
-- Current head additionally moves the pure event helpers into `src/lib/nostr/eventLike.ts` and changes `src/lib/__tests__/eventLike.test.ts` to use that app seam. This later compatibility commit is why the current patch is broader than its original PR description.
+1. Loaded the PR-verification and Hermes/kanban workflow guidance.
+2. Inspected git status and existing artifacts before making changes.
+3. Re-read live PR #1226 metadata and the relevant public review records.
+4. Read all 19 #1226 card records individually through `hermes kanban show --json`, including the completed operator action.
+5. Confirmed the original retirement commits and fork remote ref.
+6. Wrote a fresh machine-readable card-state snapshot and full verification report. No code was changed.
+7. Committed and pushed the isolated documentation evidence to the bot-owned fork.
 
-The current PR contains seven commits, including documentation/evidence commits. The remote diff was enumerated with `gh pr diff 1425 --name-only`; no new patch was authored in this session.
+Two attempts to parse the full `kanban list --archived --json` response failed because that response was not valid JSON. This did not block verification: per-card `show --json` succeeded for all 19 records and is the evidence used above.
 
-## Existing Local Verification Evidence Read Back
+## Verification and Delivery
 
-The following are outputs committed on PR #1425, not newly rerun commands in this session:
+- `git diff --check`: passed for the evidence commit.
+- Scoped Prettier check on the new evidence and root `PROGRESS.md`: passed.
+- `bun run format:check`: failed on the existing repository-wide baseline. It reports many pre-existing artifact warnings and a parse error in unrelated `artifacts/pr1390_noop_20261029/raw_reviews_ndjson.json` (NDJSON content under a `.json` extension). The two new evidence files were subsequently formatted and pass the scoped check. No unrelated files were reformatted.
+- Evidence commit observed: `7b0516499187c856baaa8d4be0408dfcc8a3a06c` (`docs(pr1226): verify completed review-tree retirement`).
+- Push observed: `1eefd3c90..7b0516499` to `fork/review/pr1368-noop-kimi-20261128`.
+- Read-back observed: `git ls-remote fork refs/heads/review/pr1368-noop-kimi-20261128` returned exactly `7b0516499187c856baaa8d4be0408dfcc8a3a06c`.
+- No application tests or build run: documentation-only task, with no application-code change.
 
-- `artifacts/pr1412-ci/local-final-footprint.log`: `NDK footprint: 147 file(s) import @nostr-dev-kit (baseline: 147)` and `OK`.
-- `artifacts/pr1412-ci/local-final-format.log`: `All matched files use Prettier code style!`.
-- `artifacts/pr1412-ci/local-after-dependencies.log`: 44 pass, 0 fail, 182 assertions for focused event-access and relay-config tests.
-- `artifacts/pr1412-ci/local-test-after-event-like.log`: 5 pass, 0 fail, 9 assertions for the app event-helper seam.
-- `artifacts/pr1412-ci/local-final-e2e-list.log`: Playwright discovered 241 tests in 38 files; all 241 `did not run`. This is discovery only, not browser E2E success.
-- The prior committed report also records 15 passing NDK/adapter/footprint-guard tests, a failing full unit run (1771 pass, 34 fail, 27 errors), and an aborted `tsc --noEmit` due to heap exhaustion (exit 134). Those negative results remain limits, not fixed checks.
+## Safety and Scope
 
-## Actions in This Session
+- Board mutations in this run: **zero**.
+- GitHub mutations in this run: **zero**. No comment, review, PR, merge, close, label, or workflow action. The authorized fork-branch push is the only remote write.
+- No archive purge was used. Existing archives retain comments, results, and run history.
+- `market t_c9b109fb` is a separate fix-leg card on another board and was not inspected or changed in this run. The prior report flags it for a separate operator decision.
+- Unrelated existing worktree modifications are left untouched. The original root `REPORT.md` belonged to the completed PR #1412 task and was replaced only for this dispatch's required worktree-root handoff; its content remains in commit `1eefd3c90`.
 
-1. Loaded the PR review and PR workflow guidance and inspected repository state before edits.
-2. Read live PR #1412 metadata, all existing PR comments, and its status checks at the unchanged head.
-3. Read the actual `unit-integration` and `footprint` failed-job logs directly with `gh run view --job ... --log`.
-4. Verified the existing diagnostic and patch-link comments by their live URLs; posted no duplicate comment.
-5. Verified PR #1425's base/head OIDs, open/mergeable state, remote bot branch, commit list, and changed-file list; opened no duplicate PR.
-6. Inspected the committed source fixes and existing local verification artifacts without rerunning restricted builds or full suites.
-7. Updated root `PROGRESS.md` and this `REPORT.md` as the durable final record.
+## Files
+
+- `artifacts/pr1226_retire/REVERIFICATION_20261128.md` — detailed verification report in the evidence commit.
+- `artifacts/pr1226_retire/reverification_20261128_cards.json` — live board evidence.
+- `artifacts/pr1226_retire/PROGRESS_20261128.md` — compact handoff summary.
+- `PROGRESS.md` — worktree-root progress record for this dispatch.
+- `REPORT.md` — this full worktree-root report.
 
 ## Remaining Steps
 
-1. Reconcile deleted Core Nostr APIs and missing Core exports with app consumers. Preserve existing protocol/test expectations; do not weaken tests or CI guards to hide incompatibilities.
-2. Resolve the remaining NIP-17/private-order relay-target, plaintext-rumor/unwrap, return-shape, and error-contract mismatches identified after dependency restoration.
-3. Review the large Prettier/vendor diff and later event-helper commit in PR #1425, then merge it into the PR head branch only with author/maintainer approval.
-4. Re-run full unit/integration and browser E2E checks in CI or an explicitly approved local-service environment. The patch currently has no reported GitHub checks, so its local focused passes must not be treated as full CI success.
+None for the requested PR #1226 review-tree retirement. Any decision about the separate `market t_c9b109fb` fix leg is outside this dispatch.
