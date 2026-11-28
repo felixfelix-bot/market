@@ -80,21 +80,21 @@ audit nor retroactive audit coverage for review 5340074258.
 - Gate state: written and read back at
   `/home/c03rad0r/.hermes/profiles/manager/state/plebeian-pr-review-state.json`.
   `prs.1369.last_reviewed_sha` is the live head; the state grew from 49 to 50
-  PR keys with sibling `prs.1409` unchanged.
+  PR keys with sibling `prs.1409` unchanged. The final idempotent run reported
+  50 -> 50 keys and the same SHA.
 - Backup:
   `/home/c03rad0r/.hermes/profiles/manager/state/plebeian-pr-review-state.json.bak-pr1369-noop-20261128T160811Z`.
 - The manager detector itself returned `reviews_by_us_at(pin) = True`,
   `reviews_by_us_at(live_head) = True`, and `needs_review(live_head) = False`.
   Observed output is in `gate_state_verification.txt`.
-- Evidence commit `3050792e6847ff279d2de99a1741fd8f4e9d4b5e` was pushed to
-  fork branch `review/pr1369-noop-kimi-20261128`; remote read-back matched.
-  The final close-out commit is recorded below after its own push.
+- Evidence commits `3050792e6847ff279d2de99a1741fd8f4e9d4b5e` and
+  `533a8fabd022b0361ff7e9844d2fb1bc5e92f846` were pushed to fork branch
+  `review/pr1369-noop-kimi-20261128`; `git ls-remote` read back the latter
+  exactly. A final documentation-only close-out records that observed push.
 - Unrelated dirty files, including concurrently rewritten root REPORT.md and
   PROGRESS.md for PR #1368, were not staged.
 
 ## REMAINING
 
-1. Commit and push the final state-verification output and this close-out.
-2. Read back the final remote SHA and confirm no PR #1369 publication occurred.
-
+None after the final documentation-only close-out push and read-back.
 No review, Gate 2.5 dispatch, test execution, or further state work remains.

@@ -10,5 +10,6 @@ finding -> status -> files touched
 - `prs.1369` was absent from manager gate state -> atomic state write completed; 49 -> 50 PR keys, sibling 1409 unchanged, live SHA read back; detector reviews_by_us_at(pin/live)=true and needs_review(live)=false -> update_gate_state.py, gate_state_verification.txt
 - Root PROGRESS.md and REPORT.md changed concurrently to PR #1368 and were not staged -> do not overwrite or claim them; current task's full finding/status/report live here -> done -> artifacts/pr1369_noop_20261128/{PROGRESS.md,REPORT.md}
 - Initial evidence commit observed as 3050792e6 and pushed to fork `review/pr1369-noop-kimi-20261128`; `git ls-remote` matched -> first milestone durable -> fork branch
-- A concurrent lane renamed the local branch to `review/pr1368-noop-kimi-20261128`; the pushed PR #1369 branch name remains correct -> isolate final commit on its matching branch and verify by remote SHA -> pending final push
+- A concurrent lane initially renamed the local branch to `review/pr1368-noop-kimi-20261128`; local `review/pr1369-noop-kimi-20261128` now exists at this task's commits -> lane isolated -> fork `review/pr1369-noop-kimi-20261128`
+- Final evidence commit 533a8fabd observed, pushed (`3050792e6..533a8fabd`), and remote-read-back matched local HEAD -> close-out durable -> REPORT.md, gate_state_verification.txt
 - Gate 2.5 was not dispatched because there is no new draft/publication; the old successful audit remains attributed only to pinned review 5259124263 -> closed; no fresh verdict claimed -> REPORT.md

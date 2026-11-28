@@ -7,6 +7,15 @@ finding -> status -> files touched
 > `artifacts/<card>/REPORT.md` (e.g. the pre-2026-10-29T05:29 root REPORT.md is
 > byte-identical to `artifacts/pr1284_dedupa/REPORT.md`) and remain in git history.
 
+2026-11-28T16:06:21Z · worker-reviewer-kimi · PR #1368 duplicate review offload
+
+- [verified] Pinned head `2ed11f669a318144607c5b7bf6ac721016d0eeb9` is live PR head; PR is MERGED -> do not publish a stale or duplicate review -> artifacts/pr1368_noop_20261128/raw/preflight.json
+- [verified] felixfelix-bot review 5259190225 already exists at that head, COMMENTED, body APPROVED with no change requests -> publish requirement already satisfied; zero new GitHub writes -> same preflight evidence
+- [verified] Original card t_30d10b56 is done -> duplicate offload; Gate 2.5 not redispatched because no new draft exists -> REPORT.md
+- [verified] Inspected actual 27-file delta and independently confirmed admission/feed/bidder/order paths and the one existing non-blocking nit -> no new findings -> artifacts/pr1368_noop_20261128/PROGRESS.md
+- [verified] Gate state already has matching last_reviewed_sha; manager reviews_by_us_at=true and needs_review=false -> preserve SHA, refresh evidence note -> manager state, raw/preflight.json
+- [in progress] Scoped Markdown checks and evidence commit/push on review/pr1368-noop-kimi-20261128 -> stage only this task's files and root REPORT/PROGRESS -> pending
+
 2026-10-29T10:47:30Z · worker-reviewer-glm · PR #1409 review (fleet offload, gate1 glm + gate2 kimi)
 
 - PR #1409 MERGED at head 8cf24b9e (2026-10-05T23:02:47Z, merge 614ff3a0, parent = #1407 merge commit 78c10f48) -> APPROVED verdict (docs-only ADR-0017 status flip, all claims verified) -> done -> artifacts/pr1409_review/REPORT.md
@@ -37,7 +46,7 @@ finding -> status -> files touched
 
 ## 2026-10-29 — Dedup recon A: kanban grep for PR #1284 (card t_75341e70)
 
-- `plebeian` board exact/loose/archived greps all no match; `plebeian-my-prs` loose 1 hit (t_587ecb9f); `plebeian-pr-reviews` exact 11 hits -> artifacts/pr1284_dedupa/{exact,loose,archived}_grep.txt
+- `plebeian` board exact/loose/archived greps all no match; `plebeian-my-prs` loose 1 hit (t_587ecb9f); `plebeian-pr-reviews` exact 11 hits -> artifacts/pr1284_dedupa/{exact,loose,archived}\_grep.txt
 - `DEDUP A` comment posted to t_75341e70 -> "Comment added to t_75341e70" -> artifacts/pr1284_dedupa/dedup_a_comment.md
 - VERDICT: YES — already covered by t_84b7c185 -> no new #1284 card warranted -> REPORT.md
 
@@ -59,7 +68,7 @@ finding -> status -> files touched
 - CMD3 PlebeianApp 200-PR window `| grep -i contrib-1284` -> no match exit 1; structural jq form -> 0; only upstream contrib head is #1418 `core/validation-contribution` (unrelated) -> raw/supplement2.txt
 - HIT #1313: MERGED 2026-09-14T06:14:51Z, head `fix/1284-selfhost-config-findings`, head repo felixfelix-bot/market (NOT hkarani), base = #1284's own head `feat/924-auction-self-hosted-context`; search total_count=1 -> raw/supplement.txt
 - #1284 itself MERGED 2026-09-25T12:32:41Z at `22a1cebd`; 6 comments, all felixfelix-bot; no new comment since 2026-09-25 -> done
-- Bot fork has only `contrib-1286-sig` (no contrib-1284-*); `gh search prs "contrib-1284"` -> `[]` in both repos -> done
+- Bot fork has only `contrib-1286-sig` (no contrib-1284-\*); `gh search prs "contrib-1284"` -> `[]` in both repos -> done
 - Posted `DEDUP B` comment to t_d2852d00: 11721 submitted / 11720 stored, verdict "prior contribution PR exists: yes" -> done -> artifacts/pr1284_dedupb/dedup_b_comment.md
 - Pre-existing `[2026-09-25 23:18] worker-heavy` DEDUP B comment (9511) disclosed + re-derived live; no claim falsified; window rolled #1160–1396 -> #1182–1425 -> done
 - Zero GitHub writes: no PR/branch/issue/comment created, edited, closed, or merged; no push -> done -> none
@@ -71,7 +80,7 @@ finding -> status -> files touched
 
 Finding -> status -> files touched. Newest last.
 
-- Audited live GitHub state of #1226 -> CLOSED/draft/never-merged (mergedAt=null, closed 2026-09-19T20:43:54Z, head 247f9a25); reviewDecision=APPROVED is *misleading* (it ignores a CONTRIBUTOR's CHANGES_REQUESTED) -> confirmed -> artifacts/pr1226_retire/raw/raw_pr1226_meta.json
+- Audited live GitHub state of #1226 -> CLOSED/draft/never-merged (mergedAt=null, closed 2026-09-19T20:43:54Z, head 247f9a25); reviewDecision=APPROVED is _misleading_ (it ignores a CONTRIBUTOR's CHANGES_REQUESTED) -> confirmed -> artifacts/pr1226_retire/raw/raw_pr1226_meta.json
 - Counted the tree on board plebeian-pr-reviews -> **19** #1226 cards, not the 5 named in the card (2 already done, 17 open) -> scope corrected -> raw/pre_state_1226_cards.json
 - Checked the claimed brief attachment -> **does not exist**: 0 rows in task_attachments for t_719e6be2 (board total=2 rows, neither #1226), 0 matching files in attachments dir / workspaces / repo / any worktree -> claim falsified -> raw/t_719e6be2_attachments.txt, raw/brief_search.txt
 - Checked whether the public post already happened -> **it did, 3x before this card**: reviews 5591466473 + 5591468909 (2026-10-20, COMMENTED) and 5635730808 (2026-10-24, CHANGES_REQUESTED) at head 247f9a25; provenance comment 6484324481 (2026-10-29T00:22:48Z) -> option (B)'s premise is moot -> raw/raw_pr1226_reviews.json, raw/raw_pr1226_comments.json
