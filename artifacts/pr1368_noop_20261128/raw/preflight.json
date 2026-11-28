@@ -1,33 +1,33 @@
 {
-  "pr": 1368,
-  "head": "2ed11f669a318144607c5b7bf6ac721016d0eeb9",
-  "state": "MERGED",
-  "merged_at": "2026-09-23T13:38:50Z",
-  "merge_commit": "d0542215848cf7d69835a4f54703733b6924f001",
-  "review_id": 5259190225,
-  "review_url": "https://github.com/PlebeianApp/market/pull/1368#pullrequestreview-5259190225",
-  "review_user": "felixfelix-bot",
-  "review_state": "COMMENTED",
-  "review_commit_id": "2ed11f669a318144607c5b7bf6ac721016d0eeb9",
-  "review_submitted_at": "2026-09-20T03:00:22Z",
-  "review_body_verdict": "APPROVED",
-  "published_gate25": "APPROVED-WITH-NITS",
-  "published_gate25_model": "glm-5.3",
-  "prior_card": "t_30d10b56",
-  "prior_card_status": "done",
-  "prior_card_run": {
-    "started_at": 1790462035,
-    "ended_at": 1790463364,
-    "status": "done"
-  },
-  "manager_state": {
-    "disposition": "reviewed-merged",
-    "last_reviewed_sha": "2ed11f669a318144607c5b7bf6ac721016d0eeb9",
-    "review_card": "t_30d10b56",
-    "review_url": "https://github.com/PlebeianApp/market/pull/1368#pullrequestreview-5259190225"
-  },
-  "manager_detector": {
-    "reviews_by_us_at": true,
-    "needs_review": false
-  }
+	"pr": 1368,
+	"head": "2ed11f669a318144607c5b7bf6ac721016d0eeb9",
+	"state": "MERGED",
+	"merged_at": "2026-09-23T13:38:50Z",
+	"merge_commit": "d0542215848cf7d69835a4f54703733b6924f001",
+	"review_id": 5259190225,
+	"review_url": "https://github.com/PlebeianApp/market/pull/1368#pullrequestreview-5259190225",
+	"review_user": "felixfelix-bot",
+	"review_state": "COMMENTED",
+	"review_commit_id": "2ed11f669a318144607c5b7bf6ac721016d0eeb9",
+	"review_submitted_at": "2026-09-20T03:00:22Z",
+	"review_body_verdict": "APPROVED",
+	"published_gate25": "APPROVED-WITH-NITS",
+	"published_gate25_model": "glm-5.3",
+	"prior_card": "t_30d10b56",
+	"prior_card_status": "done",
+	"prior_card_run": {
+		"started_at": 1790462035,
+		"ended_at": 1790463364,
+		"status": "done"
+	},
+	"manager_state": {
+		"disposition": "reviewed-merged",
+		"last_reviewed_sha": "2ed11f669a318144607c5b7bf6ac721016d0eeb9",
+		"review_card": "t_30d10b56",
+		"review_url": "https://github.com/PlebeianApp/market/pull/1368#pullrequestreview-5259190225"
+	},
+	"manager_detector": {
+		"reviews_by_us_at": true,
+		"needs_review": false
+	}
 }
