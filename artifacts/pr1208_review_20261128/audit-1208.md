@@ -6,9 +6,10 @@ Method: every load-bearing claim re-derived from the worktrees; no trust in draf
 
 ## STEP 1 — Citation verification (every file:line in the draft)
 
-Commands: `awk 'NR==89||NR==108||NR==120'` on /tmp/wt1208/src/lib/__tests__/nip17Relays.test.ts; `awk 'NR>=120 && NR<=140'` on nip17Relays.ts at BOTH worktrees; `awk 'NR==74||NR==94'` at base; `awk 'NR>=160 && NR<=180'` on src/lib/orders/nip17OrderTransport.ts; `git -C /tmp/wt1208 diff 075def1f..055b6575 -- src/lib/__tests__/nip17Relays.test.ts`; read of nip17Relays.ts 1-125.
+Commands: `awk 'NR==89||NR==108||NR==120'` on /tmp/wt1208/src/lib/**tests**/nip17Relays.test.ts; `awk 'NR>=120 && NR<=140'` on nip17Relays.ts at BOTH worktrees; `awk 'NR==74||NR==94'` at base; `awk 'NR>=160 && NR<=180'` on src/lib/orders/nip17OrderTransport.ts; `git -C /tmp/wt1208 diff 075def1f..055b6575 -- src/lib/__tests__/nip17Relays.test.ts`; read of nip17Relays.ts 1-125.
 
 All six citations resolve exactly:
+
 - nip17Relays.test.ts:89 `expect(result.event).toBe(lowerId)`, :108 `expect(result.event).toBe(presentId)`, :120 `expect(result.event).toBe(newerHigherId)` — all are `.event` accesses on `Nip17DmRelayListResult` (union of ready/missing/empty at nip17Relays.ts:38; 'missing' variant has no `event` field), so TS2339 candidates. The diff hunk `@@ -75,6 +75,52 @@` confirms all three lines are PR-added (new lines 78-126); base lines 74 (`expect(result.event).toBe(newer)`) and 94 (`expect(result.event).toBe(emptyList)`) carry the same pre-existing pattern, as the draft states.
 - nip17Relays.ts:128-131 at head is the tie-break flip: head returns `a.id.localeCompare(b.id)` with explicit undefined handling (`if (a.id === undefined) return b.id === undefined ? 0 : 1`), base (lines 128-130) was `const aId = a.id ?? ''` / `return bId.localeCompare(aId)` (highest-id). Draft's "highest→lowest, undefined-id ordered last instead of coerced to ''" is accurate.
 - nip17OrderTransport.ts:171 is exactly `const relayTargets = resolveNip17RelayTargetsFromEvents({`, and nip17Relays.ts:108-117 shows that function calls `resolveNip17DmRelayListFromEvents` → `latestNip17DmRelayListEvent` → the flipped comparator — the shared-helper/publish-path claim holds.
@@ -72,5 +73,3 @@ AMEND: none required. (Optional completeness only: the header could mention c03r
 REFUTED: nothing — no wrong citation, wrong number, wrong characterization, or missed blocking defect found.
 
 Draft is accurate; post as-is. Same-family fresh-context audit (primary reviewer family glm); satisfies fresh-context re-derivation but is not cross-family evidence.
-
-

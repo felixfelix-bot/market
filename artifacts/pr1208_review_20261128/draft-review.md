@@ -25,7 +25,7 @@ felixfelix-bot APPROVED 4981203529 (2026-08-20), maintainer Franchovy APPROVED (
 
 ## Findings
 
-[NIT] src/lib/__tests__/nip17Relays.test.ts:89,108,120 — three NEW `tsc --noEmit` errors
+[NIT] src/lib/**tests**/nip17Relays.test.ts:89,108,120 — three NEW `tsc --noEmit` errors
 (TS2339: Property 'event' does not exist on type 'Nip17DmRelayListResult'; the union is not
 narrowed before `.event` access). The file already carried this pattern at base (lines 74, 94), but
 these three sites are on lines this PR adds. Runtime is unaffected (bun test passes; no CI
