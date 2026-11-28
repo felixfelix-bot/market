@@ -14,7 +14,9 @@ NDK default ratio-1 sync verification, mitigated by the quorum gate in
 classifyBid, fix = verify-on-admit in the io seam) → Files touched:
 `artifacts/pr1247_review_20261128/{PROGRESS.md,REPORT.md,review-body.md}`,
 `artifacts/pr1247_review_20261128/raw/*.json`, `PROGRESS.md`, `REPORT.md`.
-Focused tests at exact head in isolated worktree: 56/56 pass. Reviewed head
+Focused tests at exact head in isolated worktree: 56/56 pass. Review posted:
+**felixfelix-bot COMMENTED 6099527301** at `commit_id == 3731b310`,
+2026-11-28T18:21:03Z. Reviewed head
 for the next sweep: `3731b31044989b5db74594101e52ae5f3da3c57b`.
 
 ## PR #1288 Review Re-fire NO-OP — 2026-11-28 (prior task)

@@ -10,7 +10,9 @@ head (56/56 focused tests pass), adjudicated maximotodev's two post-merge P1s
 with reproduced evidence, and posted ONE COMMENT review in-thread with the
 verification record plus new findings (e2e spec never runs in CI; placehold.co
 not intercepted; AuctionSectionGrid ref; fetchEvents reject-vs-invariant-3
-doc/adapter disagreement). Reviewed head for the next sweep:
+doc/adapter disagreement). Review posted: **felixfelix-bot COMMENTED
+6099527301** at `commit_id == 3731b310`, 2026-11-28T18:21:03Z. Reviewed head
+for the next sweep:
 `3731b31044989b5db74594101e52ae5f3da3c57b`.
 
 ---

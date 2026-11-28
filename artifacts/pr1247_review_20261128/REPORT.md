@@ -60,7 +60,7 @@ No BLOCKs in the merged delta. Posted findings:
 - Command: `gh pr review 1247 --repo PlebeianApp/market --comment --body-file artifacts/pr1247_review_20261128/review-body.md`
 - Choice of `--comment`: the PR is merged and our APPROVED (5190703940) already stands at the exact head; a second approval is duplicate noise. The comment carries the verification record and the in-thread answers to maximotodev's review (that review is body-only — zero inline comments — so a review-body reply is the correct in-thread mechanism; we do not @-mention and walk away).
 - Body file: `artifacts/pr1247_review_20261128/review-body.md` (committed).
-- Observed review id (filled after posting): see PROGRESS.md §7 — recorded there from the `gh pr review` output.
+- Observed review id (filled after posting): **6099527301** — felixfelix-bot COMMENTED, `commit_id == 3731b31044989b5db74594101e52ae5f3da3c57b`, submitted 2026-11-28T18:21:03Z (verified via the reviews API after the post returned).
 
 ## Reviewed head SHA (for the next sweep)
 

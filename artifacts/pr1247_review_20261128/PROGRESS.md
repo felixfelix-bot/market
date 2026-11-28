@@ -24,7 +24,7 @@ Card: PR #1247 "Your Auctions & Previously Bid grids (maxime-tt, base auctions)"
    - INFO: `io-applesauce.fetchEvents` rejects on observable error while the migration guide's port invariant #3 (added in this PR) says "must not reject on partial relay failure"; io.test.ts pins the reject behavior at head.
    - INFO: "Previously Bid" only surfaces auctions present in the main list (`auctions.index.tsx:115-121`) — off-list auctions the user bid on are invisible.
 
-7. **Review posted** → PENDING at time of this write; will be updated with the observed review id immediately after `gh pr review` returns. In-thread replies: answered maximotodev's two P1s by adjudicating them against the base and NDK/applesauce source. Verdict label: APPROVE-grade content posted as COMMENT (merged PR; our approval at head already stands, duplicate noise avoided per AACR).
+7. **Review posted** → DONE. One COMMENT review on PR #1247 at head `3731b310`, body file `artifacts/pr1247_review_20261128/review-body.md`, posted as felixfelix-bot. **Observed review id: 6099527301** (state COMMENTED, `commit_id == 3731b31044989b5db74594101e52ae5f3da3c57b`, submitted 2026-11-28T18:21:03Z — verified via `gh api repos/PlebeianApp/market/pulls/1247/reviews` after posting). In-thread replies: answered maximotodev's two P1s by adjudicating them against the base and NDK/applesauce source. Verdict label: APPROVE-grade content posted as COMMENT (merged PR; our approval at head already stands, duplicate noise avoided per AACR).
 
 ## Files touched
 - `artifacts/pr1247_review_20261128/PROGRESS.md` (this file)
@@ -35,4 +35,4 @@ Card: PR #1247 "Your Auctions & Previously Bid grids (maxime-tt, base auctions)"
 - Review posted to PlebeianApp/market PR #1247 via `gh pr review 1247 --comment`.
 
 ## Reviewed head SHA (for the next sweep)
-`3731b31044989b5db74594101e52ae5f3da3c57b` (PR merged; this review stands at that exact head; review id to be recorded after posting).
+`3731b31044989b5db74594101e52ae5f3da3c57b` (PR merged; this review stands at that exact head; review id **6099527301**, felixfelix-bot COMMENTED, 2026-11-28T18:21:03Z).
