@@ -1,3 +1,29 @@
+# REPORT — PR #1291 review re-fire at a7ee2453 — NO-OP dedup close (2026-11-28)
+
+Full report: `artifacts/pr1291_refire_20261128/REPORT.md`.
+
+Card: "Review PR #1291: fix(nostr): dedupe event sets by coordinate + track
+main relay (maxime-tt, base master)" — worker-reviewer-kimi lane; task body
+matches t_81c17a8f (done since 2026-10-01, NO-OP) verbatim — a re-fire. The
+card's premise ("no review of ours at the CURRENT tip") was false at creation
+and is false now: live head a7ee2453 is UNMOVED == pin, the PR is MERGED
+(2026-09-13T14:09:47Z, true merge 85f3c710a), and c03rad0r's APPROVED
+review **5190680661** stands at that exact head (2026-09-13T12:36:34Z, the
+only review object on the PR), alongside felixfelix-bot's substantive review
+comment 5645735477 (2026-09-12). This cycle re-verified everything live
+(head, merge, review set, CI 5 green + e2e-full skipped at head, own delta 4
+files +166/−14, both published findings' citations at the head text, timeline
+quiescent since 2026-09-17), refreshed gate state `prs.1291`
+(last_checked + review_id; 50→50 keys, sibling intact, backup first),
+posted second-cycle evidence comments on both terminal cards
+(t_81c17a8f, t_900a58df), and published nothing to GitHub (merged +
+already covered — a second review would be a duplicate, a finding-free
+comment AACR noise). Gate 2.5: not dispatched — no draft, no verdict claimed.
+Reviewed head for the next sweep:
+`a7ee2453a9dd8a030562882238248d4e846b1dd0`.
+
+---
+
 # REPORT — PR #1247 review at merged head 3731b310 (2026-11-28)
 
 Full report: `artifacts/pr1247_review_20261128/REPORT.md`.

@@ -1,6 +1,31 @@
 # PROGRESS.md — session task log (evidence branch review/pr1368-noop-kimi-20261128)
 
-## PR #1247 Review at Merged Head — 2026-11-28 (current task)
+## PR #1291 Review Re-fire NO-OP — 2026-11-28 (current task)
+
+Finding: re-fired card (task body == t_81c17a8f's body verbatim; that card
+done since 2026-10-01 with a NO-OP result, pin a7ee2453; sibling t_900a58df
+blocked, 2 crashed runs) → Status: NO-OP dedup close, second cycle; live head
+a7ee2453 UNMOVED == pin, PR #1291 MERGED 2026-09-13T14:09:47Z (true merge
+85f3c710a), our c03rad0r APPROVED 5190680661 stands at that exact head
+(2026-09-13T12:36Z, the only review object) + felixfelix-bot comment
+5645735477 (2026-09-12, 2 findings — both citations re-verified live at the
+head: featured.tsx:103 getAppRelaySet() no-mainRelay-deps NIT;
+ndk-events.ts:48 coordinate dedupe no-prod-caller INFO). CI at head 5 green +
+e2e-full skipped; timeline quiescent since 2026-09-17; both prior cards
+terminal, no third card exists; nothing published to GitHub (merged +
+covered — duplicate/AACR) → Files touched:
+`artifacts/pr1291_refire_20261128/{REPORT.md,PROGRESS.md}`,
+`artifacts/pr1291_refire_20261128/raw/*.json`, `PROGRESS.md`, `REPORT.md`,
+gate state `prs.1291` (last_checked refreshed, review_id added),
+`~/reports/reviews/plebeian-pr-reviews-t_81c17a8f-kimi.md` (second-cycle
+section), kanban comments on t_81c17a8f + t_900a58df.
+Reviewed head for the next sweep:
+`a7ee2453a9dd8a030562882238248d4e846b1dd0`.
+
+Full report for the current task:
+`artifacts/pr1291_refire_20261128/REPORT.md`.
+
+## PR #1247 Review at Merged Head — 2026-11-28 (prior task)
 
 Finding: card premise stale — live head unchanged `3731b310`, PR #1247 MERGED
 2026-09-13T14:11:08Z, our c03rad0r APPROVED 5190703940 already stands at that
