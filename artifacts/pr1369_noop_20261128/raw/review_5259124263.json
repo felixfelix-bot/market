@@ -1,0 +1,38 @@
+{
+	"id": 5259124263,
+	"node_id": "PRR_kwDOOFRvT88AAAABOXfeJw",
+	"user": {
+		"login": "felixfelix-bot",
+		"id": 301398501,
+		"node_id": "U_kgDOEfb55Q",
+		"avatar_url": "https://avatars.githubusercontent.com/u/301398501?v=4",
+		"gravatar_id": "",
+		"url": "https://api.github.com/users/felixfelix-bot",
+		"html_url": "https://github.com/felixfelix-bot",
+		"followers_url": "https://api.github.com/users/felixfelix-bot/followers",
+		"following_url": "https://api.github.com/users/felixfelix-bot/following{/other_user}",
+		"gists_url": "https://api.github.com/users/felixfelix-bot/gists{/gist_id}",
+		"starred_url": "https://api.github.com/users/felixfelix-bot/starred{/owner}{/repo}",
+		"subscriptions_url": "https://api.github.com/users/felixfelix-bot/subscriptions",
+		"organizations_url": "https://api.github.com/users/felixfelix-bot/orgs",
+		"repos_url": "https://api.github.com/users/felixfelix-bot/repos",
+		"events_url": "https://api.github.com/users/felixfelix-bot/events{/privacy}",
+		"received_events_url": "https://api.github.com/users/felixfelix-bot/received_events",
+		"type": "User",
+		"user_view_type": "public",
+		"site_admin": false
+	},
+	"body": "Reviewed at head `56258b55`.\n\n**APPROVED** — the digest-derived addressing fits the khatru 100-character tag-index budget end-to-end, and the live-chat e2e fixtures are now aligned with the reader's fail-closed CVM-author rule.\n\nWhat I checked\n- `src/lib/nip53.ts`: `RELAY_TAG_INDEX_VALUE_MAX_LENGTH=100`, `LIVE_ACTIVITY_COORD_OVERHEAD_LENGTH=71` ⇒ `LIVE_ACTIVITY_DTAG_MAX_LENGTH=29`; `auction:<12-hex>` digest is 20 chars ⇒ full activity coordinate 91 chars, inside budget. The digest is taken over the full auction coordinate so two sellers using the same `d` tag do not collide.\n- `contextvm/tools/live-activity-worker.ts`: `publishLiveActivityUpdate` now takes `auctionCoord` and `buildLiveActivityTags` derives both `d` and `a`; `fetchChatParticipants` counts on the same `buildLiveActivityCoord(ctx.issuerPubkey, auctionCoord)` address that chat messages carry.\n- `src/queries/liveChat.tsx`: reader filters on the derived `#d`, validates author, kind, exact `d` tag, and Schnorr signature before accepting, rejecting earlier fixtures.\n- Tests: 52/52 pass in the two directly touched test files; full `bun run test:unit` is 1337 pass / 3 fail versus 1332/3 on `09e42ae4` base (same 3 pre-existing label-test failures), so no regressions. `prettier --check` clean. `tsc` is 335 diagnostics, unchanged from base.\n- CI on the PR as of last run: e2e-grep, footprint, prettier, security-scan, unit-integration pass; e2e-full skipped.\n- Cross-family review by worker-reviewer-kimi, then Gate 2.5 cold audit by worker-reviewer-glm (glm-5.3), which also approved.\n\n[INFO] docs/handover/live-activity-addressing.md documents the stale-activity cleanup, auction `d`-tag margin, and discovery-filter-scan follow-ups.\n",
+	"state": "COMMENTED",
+	"html_url": "https://github.com/PlebeianApp/market/pull/1369#pullrequestreview-5259124263",
+	"pull_request_url": "https://api.github.com/repos/PlebeianApp/market/pulls/1369",
+	"author_association": "CONTRIBUTOR",
+	"is_copilot_code_review": false,
+	"copilot_code_review_effort": null,
+	"_links": {
+		"html": { "href": "https://github.com/PlebeianApp/market/pull/1369#pullrequestreview-5259124263" },
+		"pull_request": { "href": "https://api.github.com/repos/PlebeianApp/market/pulls/1369" }
+	},
+	"submitted_at": "2026-09-20T02:34:55Z",
+	"commit_id": "56258b55e2805895c941eb879f7a3ea1308bc0c5"
+}

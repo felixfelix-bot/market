@@ -1,0 +1,97 @@
+{
+	"author": { "id": "U_kgDOCF5AGA", "is_bot": false, "login": "maxime-tt", "name": "maxime-tt" },
+	"baseRefName": "auctions",
+	"baseRefOid": "a3a76b6c9752f8e3cccf85ff74ce4feea4a922f4",
+	"headRefName": "fix/live-activity-a-tag-budget",
+	"headRefOid": "92bb788bd7098cd95e6ad25e55aa2ec25c7883a5",
+	"isDraft": false,
+	"mergeCommit": { "oid": "08d0e92e96f79a19d7f41be353beacab940c59ff" },
+	"mergedAt": "2026-09-25T16:05:40Z",
+	"number": 1369,
+	"reviewDecision": "APPROVED",
+	"state": "MERGED",
+	"statusCheckRollup": [
+		{
+			"__typename": "CheckRun",
+			"completedAt": "2026-09-25T14:01:47Z",
+			"conclusion": "SUCCESS",
+			"detailsUrl": "https://github.com/PlebeianApp/market/actions/runs/36142647991/job/108095971348",
+			"name": "e2e-grep",
+			"startedAt": "2026-09-25T13:42:22Z",
+			"status": "COMPLETED",
+			"workflowName": "E2E Tests"
+		},
+		{
+			"__typename": "CheckRun",
+			"completedAt": "2026-09-25T13:42:36Z",
+			"conclusion": "SUCCESS",
+			"detailsUrl": "https://github.com/PlebeianApp/market/actions/runs/36142648148/job/108095972035",
+			"name": "instance-literals",
+			"startedAt": "2026-09-25T13:42:23Z",
+			"status": "COMPLETED",
+			"workflowName": "Instance Literals Guard"
+		},
+		{
+			"__typename": "CheckRun",
+			"completedAt": "2026-09-25T13:42:28Z",
+			"conclusion": "SUCCESS",
+			"detailsUrl": "https://github.com/PlebeianApp/market/actions/runs/36142648113/job/108095971657",
+			"name": "footprint",
+			"startedAt": "2026-09-25T13:42:23Z",
+			"status": "COMPLETED",
+			"workflowName": "NDK Footprint Guard"
+		},
+		{
+			"__typename": "CheckRun",
+			"completedAt": "2026-09-25T13:42:51Z",
+			"conclusion": "SUCCESS",
+			"detailsUrl": "https://github.com/PlebeianApp/market/actions/runs/36142648036/job/108095971051",
+			"name": "prettier",
+			"startedAt": "2026-09-25T13:42:22Z",
+			"status": "COMPLETED",
+			"workflowName": "Prettier Check"
+		},
+		{
+			"__typename": "CheckRun",
+			"completedAt": "2026-09-25T13:42:37Z",
+			"conclusion": "SUCCESS",
+			"detailsUrl": "https://github.com/PlebeianApp/market/actions/runs/36142647998/job/108095971100",
+			"name": "security-scan",
+			"startedAt": "2026-09-25T13:42:23Z",
+			"status": "COMPLETED",
+			"workflowName": "Unit and Integration Tests"
+		},
+		{
+			"__typename": "CheckRun",
+			"completedAt": "2026-09-25T13:42:19Z",
+			"conclusion": "SKIPPED",
+			"detailsUrl": "https://github.com/PlebeianApp/market/actions/runs/36142647991/job/108095973399",
+			"name": "e2e-full",
+			"startedAt": "2026-09-25T13:42:20Z",
+			"status": "COMPLETED",
+			"workflowName": "E2E Tests"
+		},
+		{
+			"__typename": "CheckRun",
+			"completedAt": "2026-09-25T13:42:29Z",
+			"conclusion": "SUCCESS",
+			"detailsUrl": "https://github.com/PlebeianApp/market/actions/runs/36142648113/job/108095971949",
+			"name": "auctions-surface",
+			"startedAt": "2026-09-25T13:42:23Z",
+			"status": "COMPLETED",
+			"workflowName": "NDK Footprint Guard"
+		},
+		{
+			"__typename": "CheckRun",
+			"completedAt": "2026-09-25T13:44:53Z",
+			"conclusion": "SUCCESS",
+			"detailsUrl": "https://github.com/PlebeianApp/market/actions/runs/36142647998/job/108095971374",
+			"name": "unit-integration",
+			"startedAt": "2026-09-25T13:42:23Z",
+			"status": "COMPLETED",
+			"workflowName": "Unit and Integration Tests"
+		}
+	],
+	"title": "fix(live-chat): address the live activity inside the relay tag-index budget",
+	"url": "https://github.com/PlebeianApp/market/pull/1369"
+}

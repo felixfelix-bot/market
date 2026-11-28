@@ -1,0 +1,48 @@
+[
+	{
+		"url": "https://api.github.com/repos/PlebeianApp/market/issues/comments/5833418652",
+		"html_url": "https://github.com/PlebeianApp/market/pull/1369#issuecomment-5833418652",
+		"issue_url": "https://api.github.com/repos/PlebeianApp/market/issues/1369",
+		"id": 5833418652,
+		"node_id": "IC_kwDOOFRvT88AAAABW7LnnA",
+		"user": {
+			"login": "maxime-tt",
+			"id": 140394520,
+			"node_id": "U_kgDOCF5AGA",
+			"avatar_url": "https://avatars.githubusercontent.com/u/140394520?v=4",
+			"gravatar_id": "",
+			"url": "https://api.github.com/users/maxime-tt",
+			"html_url": "https://github.com/maxime-tt",
+			"followers_url": "https://api.github.com/users/maxime-tt/followers",
+			"following_url": "https://api.github.com/users/maxime-tt/following{/other_user}",
+			"gists_url": "https://api.github.com/users/maxime-tt/gists{/gist_id}",
+			"starred_url": "https://api.github.com/users/maxime-tt/starred{/owner}{/repo}",
+			"subscriptions_url": "https://api.github.com/users/maxime-tt/subscriptions",
+			"organizations_url": "https://api.github.com/users/maxime-tt/orgs",
+			"repos_url": "https://api.github.com/users/maxime-tt/repos",
+			"events_url": "https://api.github.com/users/maxime-tt/events{/privacy}",
+			"received_events_url": "https://api.github.com/users/maxime-tt/received_events",
+			"type": "User",
+			"user_view_type": "public",
+			"site_admin": false
+		},
+		"created_at": "2026-09-25T13:43:32Z",
+		"updated_at": "2026-09-25T13:43:32Z",
+		"body": "**Rebased onto `auctions` @ `a3a76b6c`** (was 129 commits behind → now current), head `92bb788b`.\n\nTwo conflicts, both in the e2e fixtures the branch itself rewrites, both resolved as **unions** of the two import lists — the base's `devUser1, devUser2` line kept (the base's newer spec bodies still use `devUser2`) plus the branch's added imports (`buildLiveActivityDTag`, `isLiveActivityWithinRelayTagIndexBudget`, `TEST_CVM_*`). No code was taken from either side wholesale.\n\nVerified at this head:\n- `bun test --isolate` on the branch's own suites (`nip53.test.ts`, `queries/liveChat.test.ts`) — **52 pass / 0 fail**.\n- `tsc --noEmit` error-set A/B against the pre-rebase base `a3a76b6c` — **zero new, zero removed** (157 diagnostics both sides; scratch run inside the repo, `node_modules` rows dropped).\n- `bun run format:check` over the changed files — clean.\n\nThe 2026-09-20 review at the previous head stands: this is a rebase, no behaviour change. Nothing else in the branch's file set moved.",
+		"author_association": "CONTRIBUTOR",
+		"reactions": {
+			"url": "https://api.github.com/repos/PlebeianApp/market/issues/comments/5833418652/reactions",
+			"total_count": 0,
+			"+1": 0,
+			"-1": 0,
+			"laugh": 0,
+			"hooray": 0,
+			"confused": 0,
+			"heart": 0,
+			"rocket": 0,
+			"eyes": 0
+		},
+		"performed_via_github_app": null,
+		"minimized": null
+	}
+]
