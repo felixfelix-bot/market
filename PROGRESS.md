@@ -1,5 +1,13 @@
 # PROGRESS.md — PR #1412 CI Unblock
 
+## PR #1226 Review Tree Retirement — 2026-11-28
+
+Finding: requested retirement was already executed on 2026-10-29 → Status: verified no-op; all 16 targeted review cards remain archived, operator card `t_68bf065d` is done, PR #1226 remains closed and unmerged → Files touched: `artifacts/pr1226_retire/REVERIFICATION_20261128.md`, `artifacts/pr1226_retire/reverification_20261128_cards.json`, `artifacts/pr1226_retire/PROGRESS_20261128.md`, `PROGRESS.md`, `REPORT.md`.
+
+No GitHub or board mutations were made in this run. Full report: `artifacts/pr1226_retire/REVERIFICATION_20261128.md`.
+
+## Earlier Task — PR #1412 CI Unblock
+
 ## Finding
 
 PR #1412 (`feat: sdk port`, author hkarani) has failing `unit-integration`, `e2e-grep`, `footprint`, and `prettier` checks at unchanged head `9172219ef2c59e21a79fb5fc9a81706ef36b3f52` on `PlebeianApp:feat/architecutre`.

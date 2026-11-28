@@ -1,0 +1,139 @@
+{
+	"verified_at": "2026-11-28T17:23:33.131356+00:00",
+	"board": "plebeian-pr-reviews",
+	"cards": [
+		{
+			"id": "t_54b4f69d",
+			"title": "Review PR #1226: feat: auction order details \u2014 settlement status display (Franchovy) \u2014 review requested from us",
+			"status": "archived",
+			"assignee": "manager",
+			"completed_at": null
+		},
+		{
+			"id": "t_719e6be2",
+			"title": "Gather PR #1226 context: diff, CI, review history",
+			"status": "archived",
+			"assignee": "manager",
+			"completed_at": null
+		},
+		{
+			"id": "t_54658dfb",
+			"title": "Review settlement-status display correctness in PR #1226",
+			"status": "archived",
+			"assignee": "worker-merchant-qa",
+			"completed_at": null
+		},
+		{
+			"id": "t_2aefcf2f",
+			"title": "Security & data-integrity pass on PR #1226 settlement status",
+			"status": "archived",
+			"assignee": "market-security-critical-remediation",
+			"completed_at": null
+		},
+		{
+			"id": "t_219a189a",
+			"title": "Reconcile both review tracks and post consolidated verdict on market PR #1226",
+			"status": "archived",
+			"assignee": "manager",
+			"completed_at": null
+		},
+		{
+			"id": "t_0fb86800",
+			"title": "Collect PR #1226 diff, discussion, CI checks, and dismissed reviews",
+			"status": "archived",
+			"assignee": "worker-admin",
+			"completed_at": null
+		},
+		{
+			"id": "t_173c0c00",
+			"title": "Assemble the shared context brief for market PR #1226 reviewers",
+			"status": "archived",
+			"assignee": "market-feat-nip53-improvements",
+			"completed_at": null
+		},
+		{
+			"id": "t_39a83ab3",
+			"title": "Reconcile PR #1226 review tracks and draft final review body",
+			"status": "archived",
+			"assignee": "worker-base",
+			"completed_at": null
+		},
+		{
+			"id": "t_4d410c55",
+			"title": "Analyze PR #1226 diff: per-file summaries + settlement-status map",
+			"status": "archived",
+			"assignee": "market-feat-nip53-improvements",
+			"completed_at": null
+		},
+		{
+			"id": "t_508d64b1",
+			"title": "Assemble PR #1226 review-input report and enforce the hard-stop condition",
+			"status": "archived",
+			"assignee": "worker-admin",
+			"completed_at": null
+		},
+		{
+			"id": "t_70ba64ac",
+			"title": "SUBMIT-REVIEW #1226: Franchovy's review request open 53h \u2014 findings only exist as an issue comment, no formal review submitted",
+			"status": "archived",
+			"assignee": "worker-pr-reviewer",
+			"completed_at": null
+		},
+		{
+			"id": "t_8452b87b",
+			"title": "Verify PR #1226 consolidated review and conditionally file the linked fix follow-up",
+			"status": "archived",
+			"assignee": "worker-base",
+			"completed_at": null
+		},
+		{
+			"id": "t_a32200ac",
+			"title": "Locate both prior review tracks for PR #1226 (correctness + security)",
+			"status": "archived",
+			"assignee": "worker-admin",
+			"completed_at": null
+		},
+		{
+			"id": "t_bb035076",
+			"title": "Post the single consolidated review on PlebeianApp/market PR #1226 and verify the review URL",
+			"status": "archived",
+			"assignee": "worker-base",
+			"completed_at": null
+		},
+		{
+			"id": "t_bc593435",
+			"title": "Collect PR #1226 diff, CI status, and both prior review tracks",
+			"status": "archived",
+			"assignee": "default",
+			"completed_at": null
+		},
+		{
+			"id": "t_fe2daa8b",
+			"title": "Collect PR #1226 metadata, review-request timeline, and CI check statuses",
+			"status": "archived",
+			"assignee": "market-master",
+			"completed_at": null
+		},
+		{
+			"id": "t_68bf065d",
+			"title": "OPERATOR ACTION: retire the closed PR #1226 review tree? (t_54b4f69d chain moot \u2014 PR closed, never merged)",
+			"status": "done",
+			"assignee": "manager",
+			"completed_at": 1793254814
+		},
+		{
+			"id": "t_62f36501",
+			"title": "Review PR #1226: feat: auction order details \u2014 settlement status display",
+			"status": "done",
+			"assignee": "worker-reviewer-kimi",
+			"completed_at": 1790856548
+		},
+		{
+			"id": "t_d18bf9c5",
+			"title": "Review PR #1226: auction order details \u2014 settlement status display (Franchovy, base auctions)",
+			"status": "done",
+			"assignee": "worker-reviewer-kimi",
+			"completed_at": 1790854787
+		}
+	]
+}
