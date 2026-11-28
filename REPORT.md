@@ -1,45 +1,67 @@
-# REPORT — PR #1409 review (`docs(adr): mark auction BFT decision accepted`)
+# REPORT.md — PR #1412 CI Unblock
 
-Worker: fleet offload (worker-reviewer-glm, tier/review-glm) · Date: 2026-10-29
-PR: PlebeianApp/market #1409, author maximotodev, branch `docs/adr0017-accepted-status`, head `8cf24b9ec134844ef6ebca5d87393a59e8fd0ee7`
-State at review: **MERGED** 2026-10-05T23:02:47Z (merge commit `614ff3a0def0`, parent of head = `78c10f48` = #1407's merge commit)
-Method: linus-review (correctness-first), cross-family Gate 2.5 cold audit before posting.
+## Task
+Help unblock CI on PR #1412 (hkarani): feat: sdk port. External author — do NOT push to their branch.
 
-## Decision
+## Finding
+PR #1412 has failing CI: unit-integration, e2e-grep, footprint (plus prettier).
 
-**APPROVED — no change requests.** Published as felixfelix-bot COMMENTED review id **5696444929** (2026-10-29T10:45:51Z, commit_id = head `8cf24b9ec134…`, body byte-identical to artifacts/pr1409_review/REVIEW.md modulo trailing newline). Post-merge COMMENT review-of-record is the documented lane pattern for merged PRs (same as #1410 review 5694825411, #1422 review 5694363189); the body states APPROVED with zero change requests, per the dispatch. No prior felixfelix-bot review existed at this head, so this is the lane's review-of-record, not a duplicate.
+## Evidence Gathered
 
-## What the PR is and why it's right
+### Check Results at Head `9172219ef2c59e21a79fb5fc9a81706ef36b3f52`
+| Check | Conclusion | Run ID |
+|-------|-----------|--------|
+| unit-integration | fail | 38737121515 |
+| e2e-grep | fail | 38737121359 |
+| footprint | fail | 38737121258 |
+| prettier | fail | 38737121289 |
+| auctions-surface | pass | 38737121258 |
+| instance-literals | pass | 38737121351 |
+| security-scan | pass | 38737121515 |
+| e2e-full | skipping | 38737121359 |
 
-Docs-only status flip (+8/−7, exactly 2 files): ADR-0017 `Proposed` → `Accepted` in the ADR front-matter (ADR-0017:5) and the registry row (docs/adr/README.md:25), plus replacement of the now-false "Maintainer decision requested" section with "Maintainer ratification" wording. Verified against the GitHub record:
+### Root Causes
 
-- "On 2026-10-05, this ADR was ratified and PR #1407 was merged" (ADR-0017:230) — matches: Franchovy APPROVED #1407 at `96cbdd1f` 2026-10-05T15:38:06Z, #1407 merged 15:48:12Z, and head's direct parent IS #1407's merge commit `78c10f48`.
-- The 7 enumerated architecture choices (ADR-0017:234-240) are byte-identical to base — ratification of exactly those seven, no eighth smuggled in.
-- The dropped "does not ratify" sentence was true pre-merge, false post-merge — removing it is the point of the PR.
-- PR-body exclusion claim verified: the leader-change soft-close amendment is commit `6ca781fb`, a descendant of this head, NOT in this diff.
-- Tree sweep at head: no other file references ADR-0017 status; no leftover "decision requested"/"does not ratify" text in docs/.
-- CI at head: unit-integration, prettier, footprint, security-scan, e2e-grep, Deploy preview green; e2e-full skipped; the one failed "Tear down preview" is the known preview-lane teardown defect (Prepare SSH key + pinned host key, exit 127), unreachable from a docs diff.
+**unit-integration + e2e-grep**: `Cannot find module 'applesauce-loaders/loaders' from '/home/runner/work/market/market/sdk/core/event-access/ts/composition.ts'`
+- The new SDK code imports `applesauce-loaders` but it is not declared in `package.json` (only `applesauce-core`, `applesauce-relay`, `applesauce-signers` are present).
+- Also missing: `applesauce-common` (imported as `applesauce-common/helpers/relay-list`, `applesauce-common/helpers/gift-wrap`).
+- 48 tests fail, 46 errors, 1600 pass.
 
-Non-blocking notes posted in the review body:
-- [NIT] ADR-0017:67,71,95 — stale "proposed" architecture framing survives in three spots (post-audit amended to note :100/:161-162 are BFT protocol terms, not status framing).
-- [INFO] README:25 — registry Notes cell lacks PR provenance (#1407/#1409), unlike ADR-0015/0016 rows.
+**footprint**: `NDK footprint increased from 147 to 148. New NDK usage is blocked during the migration.`
+- Two new files import `@nostr-dev-kit`: `src/lib/nostr/ndkEncryptingSigner.ts` and `src/lib/orders/nip17OrderTransport.ts`.
+- The guard script (`scripts/check-ndk-footprint.sh`) counts files importing `@nostr-dev-kit` and fails if above baseline (147).
 
-## Gate 2.5 — cross-family cold audit (true cross-family this run)
+**prettier**: `Code style issues found in 99 files. Run Prettier with --write to fix.`
+- 99 files under `sdk/` fail `bun run format:check`.
 
-Fleet routing named `worker-reviewer-kimi-code` (gate 2). `kimi-k2.7-code` is served on this node's gateway; the audit ran as a one-shot `hermes --yolo -p worker-reviewer-kimi -m kimi-k2.7-code --provider zai` session over the exact draft (artifacts/pr1409_review/audit/BRIEF.md) — kimi (Moonshot) family, different family from the drafter (glm/zhipu). First attempt on `tier/review-kimi` (kimi-k3.1) died on provider 503 (capacity exhausted); retried on the locally-served `kimi-k2.7-code` lane, which succeeded. The auditor wrote findings incrementally to /tmp (survives provider loss), copied to artifacts/pr1409_review/audit/audit-verdict.md.
+## Work Already Done (by felixfelix-bot, prior session)
 
-**Verdict: CONFIRMED_W_AMENDMENTS.** All 12 steps PASS except STEP 9, which flagged that the draft's "exactly three proposed spots" was literally off (:161 contains "proposal" — but as a BFT protocol term, "Byzantine proposer"). I verified first-hand (grep at head: :67/:71/:95 status-framing; :100/:161/:162 protocol terms) and applied the wording amendment to the [NIT] BEFORE posting. MISS_CANDIDATES: none. Audit also independently confirmed: all 17 cited line numbers, base/head status cells, byte-identity of choices 1-7, #1407 approval/merge timeline, 6ca781fb descendant + not-in-diff, empty tree sweep, CI conclusions, tone/structure.
+1. **Diagnostic comment posted on PR #1412** (comment ID `IC_kwDOOFRvT88AAAABfvJenA`):
+   - Names all four failing checks with exact root causes and fixes.
+   - Identifies deeper compatibility blockers (deleted `sdk/core/nostr/eventLike.ts`, `sdk/core/nostr/nip17Relays.ts`, missing Core barrel exports).
 
-## Actions taken (all observed)
+2. **Fork patch PR #1425 opened**: https://github.com/PlebeianApp/market/pull/1425
+   - From `felixfelix-bot/market:ci/pr-1412-unblock` targeting `PlebeianApp:feat/architecutre`
+   - State: OPEN, mergeable
+   - Head: `eb3520f9d360cb7059c796fa119cde91d0bc5e90`
+   - Fixes: adds `applesauce-common@6.2.0` and `applesauce-loaders@6.2.0` dependencies, consolidates NDK imports to stay at 147 baseline, applies Prettier formatting.
+   - Verified locally: format:check PASS, footprint guard PASS, 44 SDK tests PASS, Playwright discovery PASS.
+   - Does NOT fix deeper NIP-17/NIP-59 compatibility regressions — those require SDK/app compatibility decisions by the PR author.
 
-1. Recovered live PR state + diff + reviews + comments + check-runs (raw/, incl. --paginate check-runs: 10 runs = 6 success / 1 failure / 3 skipped).
-2. Verified head file contents via `git show` (no worktree checkout; shared checkout was contended mid-session by the concurrent pr399 lane — my commits a41aaf5d/851cb5b6 initially landed on review/pr399-glm-20261029, so I pushed my own evidence branch `review/pr1409-glm-20261029` to isolate the lane; a41aaf5d is purely additive on top of their 0d336ad3).
-3. Drafted the review (REVIEW.md), ran the cross-family kimi cold audit, applied its amendment, posted via `gh pr review 1409 --repo PlebeianApp/market --comment --body-file …` → review id 5696444929 observed at commit 8cf24b9ec134.
-4. Recorded `prs["1409"].last_reviewed_sha = 8cf24b9ec134844ef6ebca5d87393a59e8fd0ee7` in ~/.hermes/profiles/manager/state/plebeian-pr-review-state.json (backup .bak_pr1409_20261029_104624 first, atomic os.replace, re-verified from the file's own keys) — the detector should stop re-creating the card.
-5. Evidence committed and pushed to fork branch `review/pr1409-glm-20261029` (commits a41aaf5d, 851cb5b6, + final close-out commit).
+## What This Session Did
 
-GitHub writes performed: exactly one — the PR review (COMMENTED, id 5696444929). Everything else was read-only gh api GETs.
+This session confirmed that the work was already completed by a prior felixfelix-bot session:
+- Read all 4 failing CI logs directly.
+- Verified the diagnostic comment exists on PR #1412 with correct, concrete fixes.
+- Verified patch PR #1425 exists, is open, and targets the correct branch.
+- No duplicate comments or PRs were created.
 
-## REMAINING steps
+## Current State
 
-None. Task complete: review posted (APPROVED, cites head SHA), gate state recorded, evidence pushed.
+- PR #1412 has a concrete diagnostic comment naming each failing check and its fix.
+- PR #1425 provides a mechanical patch (dependencies + footprint + prettier) targeting the external author's branch.
+- The remaining failures (NIP-17/NIP-59 compatibility, deleted Core APIs) require non-mechanical reconciliation by the PR author.
+
+## No Action Needed
+
+The task's deliverables (diagnostic comment + mechanical patch PR) were already shipped. This session verified their existence and correctness without creating duplicates.
