@@ -13,3 +13,4 @@ finding -> status -> files touched
 - A concurrent lane initially renamed the local branch to `review/pr1368-noop-kimi-20261128`; local `review/pr1369-noop-kimi-20261128` now exists at this task's commits -> lane isolated -> fork `review/pr1369-noop-kimi-20261128`
 - Final evidence commit 533a8fabd observed, pushed (`3050792e6..533a8fabd`), and remote-read-back matched local HEAD -> close-out durable -> REPORT.md, gate_state_verification.txt
 - Gate 2.5 was not dispatched because there is no new draft/publication; the old successful audit remains attributed only to pinned review 5259124263 -> closed; no fresh verdict claimed -> REPORT.md
+- Concurrent staging pulled PR #1368/root files into pushed 9c1c360a7 -> retain that history; detached worktree final commit restores base versions outside this task, preserving other lanes' shared working copies -> pending scoped commit/push/read-back

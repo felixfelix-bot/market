@@ -87,14 +87,20 @@ audit nor retroactive audit coverage for review 5340074258.
 - The manager detector itself returned `reviews_by_us_at(pin) = True`,
   `reviews_by_us_at(live_head) = True`, and `needs_review(live_head) = False`.
   Observed output is in `gate_state_verification.txt`.
-- Evidence commits `3050792e6847ff279d2de99a1741fd8f4e9d4b5e` and
-  `533a8fabd022b0361ff7e9844d2fb1bc5e92f846` were pushed to fork branch
-  `review/pr1369-noop-kimi-20261128`; `git ls-remote` read back the latter
-  exactly. A final documentation-only close-out records that observed push.
-- Unrelated dirty files, including concurrently rewritten root REPORT.md and
-  PROGRESS.md for PR #1368, were not staged.
+- Evidence commits `3050792e6847ff279d2de99a1741fd8f4e9d4b5e`,
+  `533a8fabd022b0361ff7e9844d2fb1bc5e92f846`, and
+  `9c1c360a7d36f7f8ba77772b765d5db7bb304e84` were pushed and remote-read-back
+  matched. A concurrent lane staged PR #1368/root files during `9c1c360a7`;
+  that pushed history is retained without rewriting it. The next scoped
+  close-out restores the final branch tree to this task's artifacts only.
+- Root REPORT.md and PROGRESS.md for PR #1368 were restored to the common base
+  in this detached close-out worktree; their shared-checkout working copies
+  were not overwritten.
+- The manager state was not modified during commit-race repair.
 
 ## REMAINING
 
-None after the final documentation-only close-out push and read-back.
+1. Commit and push the scoped tree correction.
+2. Read back the final SHA and report it.
+
 No review, Gate 2.5 dispatch, test execution, or further state work remains.
