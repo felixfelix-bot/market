@@ -63,11 +63,11 @@ review-of-record — dedup, never re-post. Zero GitHub writes this run.
 `prs.1410` already present in
 `~/.hermes/profiles/manager/state/plebeian-pr-review-state.json` with
 `last_reviewed_sha` == live head `bbe43a56` (written by the 2026-10-29 run,
-card t_29774673 — the loop's root cause was the then-absent key; that run
+card `t_29774673` — the loop's root cause was the then-absent key; that run
 published the review, ran the cold audit, and closed it). This run refreshed
-`last_checked` and appended the NO-OP re-fire note (backup `.bak_*` first,
-read-modify-write via atomic os.replace, keys read back). The detector has no
-reason to re-create a card for this PR.
+`last_checked` and appended the NO-OP re-fire note (timestamped `.bak` backup
+first, read-modify-write via atomic os.replace, keys read back). The detector
+has no reason to re-create a card for this PR.
 
 ## GATE 2.5 (cold cross-family audit)
 
