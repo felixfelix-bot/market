@@ -1,3 +1,28 @@
+# REPORT — PR #1226 review re-fire at 247f9a25 — NO-OP dedup close (2026-11-28)
+
+Full report: `artifacts/pr1226_refire_20261128/REPORT.md`.
+
+Fleet-offload review dispatch for PR #1226 (Franchovy, pin
+`247f9a25156832b66559d30648789d80efb9da00` — identical to the live head). The
+premise "review the diff at head and post new findings" is stale: the PR is
+CLOSED unmerged 2026-09-19 (superseded by #1361 per the author's close
+comment), and our lane's APPROVED review **5190708581** (c03rad0r,
+commit_id == head, 2026-09-13, not dismissed) already stands at that exact
+head, alongside maximotodev's head comment and felixfelix-bot's consolidated
+CHANGES_REQUESTED 5635730808 (2026-10-24). Successor #1361 is OPEN at
+d1a4a647, carries the patch (orderSettlementStatusView.ts blob 239a141a
+byte-identical, re-verified this run), and its review leg runs there
+(felixfelix-bot REQUEST_CHANGES 5691384997 at d1a4a647). The #1226 board tree
+is retired (t_68bf065d done, 16 cards archived; prior NO-OP closes
+t_d18bf9c5 + t_62f36501) and the thread is quiescent since 2026-10-29.
+Nothing published to GitHub (dead PR — duplicate/AACR noise); Gate 2.5 not
+dispatched (no draft, no verdict claimed); gate state `prs.1226` refreshed
+(last_checked + re-fire note, backup .bak-1226refire, sibling 1291 intact).
+Reviewed head for the next sweep:
+`247f9a25156832b66559d30648789d80efb9da00`.
+
+---
+
 # REPORT — PR #1291 review re-fire at a7ee2453 — NO-OP dedup close (2026-11-28)
 
 Full report: `artifacts/pr1291_refire_20261128/REPORT.md`.

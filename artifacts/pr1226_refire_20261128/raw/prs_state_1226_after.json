@@ -1,0 +1,599 @@
+{
+  "last_check": "2026-10-29T08:46:49+00:00",
+  "last_full_scan": 0,
+  "prs": {
+    "1138": {
+      "disposition": "reviewed-open-draft-conflicting",
+      "issues_raised": [
+        "[RISK] server-side bid verdicts skip the DLEQ collateral check: src/server/auction-validator/lifecycle.ts:189-196 (validateBid) + :459-474 (pickWinningBid by bid.amount) vs the client-only tie at src/lib/auction/bidValidation.ts:287-352 (verifyBidCollateralChain/verifyBidDleqWithKeysets); src/lib/auction/validation.ts:643-665 keeps only the amount >= starting_bid floor -> a forged but structurally valid dleq_proof tuple can earn valid_bid_placed and the winner role server-side while keyset-holding clients mark it dleq_invalid (bidValidation.ts:586-590). Funds safe (mint redemption + NUT-7 still required); griefing/claim-divergence risk",
+        "[RISK] relay tag-index budget asserted but not enforced: src/lib/nip53.ts:105-125 publishes the kind-30311 a tag as the full auction coordinate; isWithinRelayTagIndexBudget (:56) is used only in tests; contextvm/tools/live-activity-worker.ts:266-275 relies on src/publish/auctions.tsx:259 producing a 27-char d tag (98-char coordinate). A >33-char d tag yields a >100-char a value that khatru does not index -> invisible activity (the failure this change documents)",
+        "[INFO] merge state: eacc4256 is a DRAFT and CONFLICTING with master (113 commits behind, 381 files, +79,772) - rebase/refresh needed before merge; not a code change request"
+      ],
+      "last_checked": "2026-09-27T01:45:00+00:00",
+      "last_reviewed_at": "2026-09-26",
+      "last_reviewed_sha": "eacc4256960217b14553e68b179bd34e68a91d01",
+      "note": "Delta-only review at the card-cited head of PR #1138 (Auctions V1, author Franchovy, draft). Card asked for review at 94d06bd9; the branch tip is eacc4256 (the detector kept the card alive because no review by our identities existed at that head). Scope: 398 commits / 282 files (+41,458 -3,365) since the last coverage note at 8bf1a35; 400 commits / 282 files since the last published review 4992989990 @ 0329899 (2026-08-21). CI at head: 7/7 non-skipped checks success, e2e-full SKIPPED. First-party evidence: bun install --frozen-lockfile (597 pkgs) then bun test over 8 targeted files -> 189 pass / 0 fail / 401 expect() calls at eacc4256. Posted as review 5328118447 (COMMENTED, commit_id = head SHA). No change requests -> APPROVED as a delta comment review, explicitly not a merge authorisation. Gate 2.5 cold audit dispatched as t_1d54642b (worker-reviewer-glm, child of t_e12c9130) to verify both [RISK] findings and report on t_e12c9130. Full record: ~/reports/reviews/plebeian-pr-reviews-t_e12c9130-kimi.md",
+      "review_card": "t_e12c9130",
+      "review_url": "https://github.com/PlebeianApp/market/pull/1138#pullrequestreview-5328118447",
+      "reviewer": "felixfelix-bot (review-kimi); gate-2.5 t_1d54642b dispatched to worker-reviewer-glm"
+    },
+    "1232": {
+      "disposition": "merged",
+      "last_checked": "2026-10-01T04:43:19Z",
+      "last_reviewed_sha": "2c8b3981d569f2656d5caff6918df74089c67ce4",
+      "note": "PR #1232 (community/459-og-meta-tags) MERGED 2026-09-14T06:19:46Z at head 2df75890 via merge commit 67fc29eb (confirmed in origin/master). Fix chain externally closed: maximotodev re-review 5123413032 at 1d06df5b verified the SSR/relay-fallback/NSFW/truncation/timeout/socket-cleanup fixes; his 2 new blockers + 3 gates were fixed by bab94e95; Franchovy APPROVED review 5171581648 at 2c8b3981 (2026-09-10). 5 tip commits after approval (04dd4e65..2df75890) - our comment 5653118922 requested re-review at tip, none recorded before merge; maintainer merged anyway. Our lane's last review objects: 5177472081/5177473459 at cefe40a8. Verify card plebeian-my-prs/t_ffb789d4 (kimi) closed NO-OP supersession: verdict APPROVED, artifact ~/reports/reviews/plebeian-my-prs-t_ffb789d4-kimi.md"
+    },
+    "1252": {
+      "disposition": "merged-reviewed-comment-only",
+      "issues_raised": [
+        "docs/PR_REVIEW_CHECKLIST.md:145 PR description stale against head 92eaa1ce (gate section re-measure + name identity-projection/relay-discovery change)"
+      ],
+      "last_checked": "2026-10-01T03:16:25Z",
+      "last_reviewed_at": "2026-10-01",
+      "last_reviewed_sha": "92eaa1cef649b48ae3e8485a3e8c9ec99e182647",
+      "note": "PR #1252 was MERGED 2026-09-18T14:36:47Z at head 92eaa1ce (base 0f830ec2, 60 files, +6530/-597); merge commit 2a6cdb10. Our lane (maxime-tt) published review 5248155606 (COMMENTED, 12,152 chars) + APPROVED 5248966852 at that exact head; maintainers maximotodev (5248974023) and Franchovy (5248997157) approved the same head. Card t_97786ee1 pinned ed74488a, which is NOT a branch tip - it is the commit of Franchovy's 2026-09-10 CHANGES_REQUESTED review (5166912651), 127 commits behind the live head (118 files). adr/022-signer-migration was deleted after merge (branch API 404). No new review published: a merged PR cannot carry a new review, and a finding-free comment on a merged PR is noise. Closed NO-OP; GATE 2.5 not dispatched (no draft existed, no verdict claimed).",
+      "review_card": "t_97786ee1",
+      "review_id": 5248155606,
+      "review_url": "https://github.com/PlebeianApp/market/pull/1252#pullrequestreview-5248155606",
+      "reviewer_model": "kimi-k3"
+    },
+    "1257": {
+      "disposition": "verified-closed-superseded-by-1271",
+      "last_checked": "2026-10-01T04:00:26.352859+00:00",
+      "last_reviewed_sha": "840008966823f6bad25030b44c5e96b021a3c839",
+      "note": "Cross-family verification (worker-reviewer-kimi, kimi-k3) of the GLM fix set b416922b..84000896 against maxime-tt's CHANGES_REQUESTED review (5078888498): 20/20 findings genuinely fixed; 3 new defects (2 minor, 1 info), none destructive. PR #1257 is CLOSED (2026-09-07T09:22:56Z, mergedAt=null), superseded by PR #1271 (MERGED 2026-09-18 at 3eb15091) whose head is a descendant of 84000896 - same code, plus later hardening (#1299-#1354). Artifact: ~/reports/reviews/plebeian-my-prs-t_d0f6ac3c-kimi.md. No comment published (closed PR).",
+      "review_card": "t_d0f6ac3c",
+      "review_url": "https://github.com/PlebeianApp/market/pull/1257"
+    },
+    "1266": {
+      "disposition": "closed-merged-reviewed-no-op",
+      "last_checked": "2026-10-01T11:20:25.479982+00:00",
+      "last_reviewed_sha": "80254fc101746af17c34c029003de7ae636812be",
+      "note": "PR MERGED 2026-09-17T13:56:28Z by Franchovy (merge c8c06fd7). Delta review 9aa800d0..eadfc75b published at pin head eadfc75b (review 5231784804, COMMENTED); issue comment 5716123621 re-checked the findings at the later/current head 80254fc1 and found them unchanged; issue comment 5908753844 (2026-09-30) reviewed the tip explicitly ('Reviewed tip 80254fc1 - no new issues found. Approving.'). Loop closed at the merged head; no further review to publish (duplicate cards t_32f40711 NO-OP and t_c079142e NO-OP both cite this record).",
+      "review_card": "t_32f40711",
+      "review_url": "https://github.com/PlebeianApp/market/pull/1266#issuecomment-5716123621",
+      "review_urls": [
+        "https://github.com/PlebeianApp/market/pull/1266#pullrequestreview-5231784804",
+        "https://github.com/PlebeianApp/market/pull/1266#issuecomment-5716123621",
+        "https://github.com/PlebeianApp/market/pull/1266#issuecomment-5908753844"
+      ]
+    },
+    "1271": {
+      "disposition": "merged-reviewed-comment-only",
+      "issues_raised": [
+        ".github/workflows/preview-deploy.yml:L107-L121 secrets guard checks only the 4 PREVIEW_VPS_* secrets, omits both PREVIEW_CLOUDFLARE_* (previews_ready=true with empty CF token)",
+        "infra/preview-vps/provision.sh:L88-L96 bare-Docker path installs only docker.io (no Compose v2 plugin) while the stack uses docker compose v2 syntax",
+        ".github/workflows/preview-deploy.yml:L368-L447 teardown job has no previews_ready secrets guard; Delete Cloudflare DNS step reads CF secrets unguarded"
+      ],
+      "last_checked": "2026-10-01T05:15:02+00:00",
+      "last_reviewed_at": "2026-09-10",
+      "last_reviewed_sha": "33ec263f40548637c3aa7c60f9da6f9804138af6",
+      "note": "Review-of-record published 2026-09-10T11:42:24Z by felixfelix-bot at pinned SHA 33ec263f (comment 5618108451, 3 findings: secrets-guard omits CF secrets; provision.sh installs no Compose v2 plugin; teardown has no secrets guard). Fixed via PR #1299 (follow-up comment 5634272855). PR MERGED 2026-09-18T09:07:05Z at head 3eb15091 (merge commit 0f830ec2) after maxime-tt delta reviews at 1c2257dc/64ea84d2/ca2f5985/6a3d8752/02e5b3f1/3eb15091 + Franchovy APPROVED at 3eb15091 (review 5246109472). Cross-family gate record: 5 glm-5.3 audit rounds on sibling cards (t_03156a0b, t_06fe3654, t_0a249645, t_4ecf884e, t_20983bc6), all REJECTED re-drafts (dedup vs published review + byte-level false positives). 2026-10-01 run of t_8da91315: NO-OP close, nothing republished (merged PR, historical anchor only).",
+      "review_card": "t_8da91315",
+      "review_url": "https://github.com/PlebeianApp/market/pull/1271#issuecomment-5618108451"
+    },
+    "1272": {
+      "disposition": "reviewed-open-draft-approved-conflicting",
+      "issues_raised": [
+        "[NIT] src/lib/auction/multipartyBidLegContext.ts:278 - root envelope SHAPE failure surfaces as bid_leg_root_signature_invalid (raised 2026-09-24 at a0aec6a3).",
+        "[OPEN] src/lib/auction/multipartyAuthorizationCrypto.ts:239 - PoP key ownership (x-only internal key as BIP-340 verify key); still open from our side, not re-raised.",
+        "[OPEN] src/lib/auction/multipartyAuthorization.ts:916 - capability valid_from window vs start_at; still open from our side, not re-raised.",
+        "[CI] prettier fails on docs/handoffs/auction-multiparty-handover-2026-08-21.md at this head (run 35368152826); CI repair tracked by card t_31b6e5c4 (done)."
+      ],
+      "last_checked": "2026-09-27T10:37:39.790033+00:00",
+      "last_reviewed_at": "2026-09-20",
+      "last_reviewed_sha": "a0aec6a39a0cc74cdf789c5042569b76fe41ca1e",
+      "note": "NO-OP re-dispatch (card t_b3c4c69e): an at-head review by our lane already exists - review 5258972236 (felixfelix-bot, COMMENTED, commit_id = this exact head, 2026-09-20T02:04:18Z, body states APPROVED, Gate 2.5 worker-reviewer-glm NO-BLOCKERS-FOUND). Nothing was re-published (AACR). Publisher inferred as the done sibling t_b14d1c62 from its run window; no citation of the review URL survives on the board. Artifact: ~/reports/reviews/plebeian-pr-reviews-t_b3c4c69e-worker-reviewer-kimi.md 2026-09-27 (second NO-OP re-offload, card t_88229464, archived): identical determination - the card pinned c8ce9e68 (3 commits behind, still an ancestor) while the live head a0aec6a3 already carries review 5258972236 from our lane plus our 09-24 delta comment and 09-26 CI diagnostics; nothing re-published (AACR), Gate 2.5 not dispatched (no draft), artifact ~/reports/reviews/plebeian-pr-reviews-t_88229464-worker-reviewer-kimi.md and repo record reviews/1272-noop-verification.md.",
+      "review_card": "t_b14d1c62",
+      "review_url": "https://github.com/PlebeianApp/market/pull/1272#pullrequestreview-5258972236",
+      "reviewer": "felixfelix-bot (review-kimi, Kimi) of maximotodev (Diego Aguero); Gate 2.5 cold audit worker-reviewer-glm/glm-5.3 -> NO-BLOCKERS-FOUND"
+    },
+    "1280": {
+      "disposition": "merged-reviewed-no-op",
+      "issues_raised": [],
+      "last_reviewed_at": "2026-10-01",
+      "last_reviewed_sha": "2386aed3b75ad7db785e9dfcda65422a8642cef6",
+      "note": "2026-11-28 re-fire (worker-reviewer-glm glm-5.3): re-verified live at head 2386aed3 == pin \u2014 PR MERGED 2026-09-24T23:56:08Z (merge ea7b4b12), review-of-record felixfelix-bot 5312181896 (COMMENTED, commit_id==head, APPROVED in body citing head SHA) stands, maximotodev APPROVED 5311651893 same head, zero PR activity after 2026-09-25T01:19:37Z, CI 6 success + 1 skipped, all 7 review citations re-resolved at the head commit first-party. NOT re-published (merged PR; fleet dedup rule; AACR). Gate 2.5 not re-dispatched (prior ds closure audits stand). Note: live reviewDecision now reads REVIEW_REQUIRED (GitHub recomputation on merged PR; latest review remains the APPROVED; no new activity). Artifact: ~/reports/reviews/plebeian-pr-reviews-t_a84ac8e9-glm.md; repo evidence artifacts/pr1280_noop_20261128/ (fork branch review/pr1280-noop-20261128, commit bd596f3b2). Prior note (2026-10-29): NO-OP dedup re-close of card t_a84ac8e9 (2026-10-29, worker-reviewer-glm glm-5.3): PR #1280 MERGED 2026-09-24T23:56:08Z at head 2386aed3 == card pin; review-of-record felixfelix-bot 5312181896 (COMMENTED, commit_id==head, verdict APPROVED in body citing the head SHA, 2026-09-25T01:19:37Z) stands; maintainer maximotodev APPROVED 5311651893 at same head; zero PR activity after the review. This run re-verified live (gh API: state/mergedAt/head/reviewDecision; review body; check-runs 6 success + 1 skipped; 0 post-review reviews/comments) and spot-checked the review citations at the head (bidValidation.ts:273/:283/:349/:583-586, settlementDescriptor.ts:468, computeLegLockedAmounts gone except bidEvent.ts:67 stale comment). Nothing re-published (merged PR; AACR); gate-2.5 not re-dispatched (prior run deepseek-flash closure audit of the posted artifact stands). Loop root cause: prior result lacked a line-1 tier declaration -> gate-tick code-tier block (ci_evidence/review_artifact/pr_branch_naming/no_live_drift) -> 2026-10-26 promote. Fix: own-tid artifact written to both homes, card completed with tags: docs, no-code (line 1), post-flight engine pass. Artifact: ~/reports/reviews/plebeian-pr-reviews-t_a84ac8e9-glm.md; repo evidence artifacts/pr1280_noop_20261029/ (fork branch review/pr1280-noop-20261029, commit dbdf97d5).",
+      "review_card": "t_a84ac8e9 (prior run published review 5312181896 at this head; 2026-10-29 re-dispatch closed NO-OP dedup, loop closed via docs-tier declaration)",
+      "review_url": "https://github.com/PlebeianApp/market/pull/1280#pullrequestreview-5312181896",
+      "reviewer": "felixfelix-bot (review-kimi); Gate 2.5 glm-5.3",
+      "last_checked": "2026-11-28T17:39:18.582202+00:00"
+    },
+    "1283": {
+      "disposition": "closed-unmerged-reviewed-at-pin-comment-only",
+      "issues_raised": [
+        "src/queries/auctions.tsx:34 unused naddrFromAddress import after naddr->filter flip in fetchAuctionByATag",
+        "src/lib/stores/auth.ts:1 lone direct @nostr-dev-kit/ndk NDKUser import retained in seam-rewritten file (type-only)"
+      ],
+      "last_checked": "2026-10-01T03:35:51Z",
+      "last_reviewed_sha": "4a5eef0af1fe0bd0053112bb1e01debe4ca94976",
+      "note": "NO-OP evidence-restoration close. PR #1283 (base auctions, head auctions-ndk-consolidated, author felixfelix-bot = own PR) is CLOSED-UNMERGED 2026-09-17T16:03:23Z, superseded by #1340, itself closed superseded by #1343 (MERGED 2026-09-19T15:12:46Z, Bar A auctions seam). Our lane review-of-record already sits AT the card pin: issue comment 5616612718 posted 2026-09-10T09:49:32Z, 2 NITs (both are exactly the two card-mandated dedup items), 0 formal review objects (own PR -> comment-only max). Card was created 2026-09-10T08:40:10Z and the originating run ended 2026-09-10T09:51:07Z (95s after the comment) = this card produced that comment; its result field was never written back, so gate-tick re-blocked it on 2026-10-01. Nothing new published at this pin (closed PR; second review would be AACR noise). Artifact: ~/reports/reviews/plebeian-my-prs-t_ae70500b-dq05.md",
+      "review_card": "t_ae70500b",
+      "review_url": "https://github.com/PlebeianApp/market/pull/1283#issuecomment-5616612718"
+    },
+    "1285": {
+      "disposition": "reviewed-merged-approved-risk",
+      "last_checked": "2026-09-27T02:36:03.221270+00:00",
+      "last_reviewed_at": "2026-09-27",
+      "last_reviewed_sha": "f100daad527cc1ef5d6021de4a3533f87697281e",
+      "note": "felixfelix-bot review-kimi review published at the merged head f100daad (Gate 2.5 glm-5.3 cold audit, r1 REJECTED -> r2). One non-blocking [RISK] (concurrent reconcile duplicates the child REQ and leaks the handle) recorded; follow-up fix gate is card t_6cff5b70.",
+      "review_card": "t_6488d793",
+      "review_url": "https://github.com/PlebeianApp/market/pull/1285#pullrequestreview-5328576103"
+    },
+    "1290": {
+      "disposition": "closed-unmerged-reviewed-at-pin-superseded-by-1252",
+      "issues_raised": [],
+      "last_checked": "2026-10-01T05:02:14Z",
+      "last_reviewed_at": "2026-09-10",
+      "last_reviewed_sha": "272839a40b16c1b9b07bebdb5419e179d6910cb9",
+      "note": "PR #1290 CLOSED unmerged 2026-09-19T20:45:52Z at head 2817bb5a, superseded by #1252 (applesauce-signers lane, merged 2026-09-18; identity separation lives on master in src/lib/nostr/nostr-connect-signer.ts createNostrConnectCapability). Our lane reviewed the card pin 272839a4: verification comment 5612324654 (2026-09-10), no-new-issues comment 5615202060 (2026-09-10); maintainer maxime-tt APPROVED review 5214078449 at the same commit_id. Closure rationale comment 5745172995 (2026-09-19). Gate 2.5 for the Sep-10 publish: sibling card plebeian-my-prs/t_bad0c043 (worker-reviewer-glm), runs pruned on archive. Card t_4db3f8a2 re-fired 2026-10-01 purely for gate evidence (result lacked tags: docs,no-code) \u2014 closed NO-OP 2026-10-01.",
+      "review_card": "t_4db3f8a2",
+      "review_url": "https://github.com/PlebeianApp/market/pull/1290#issuecomment-5615202060"
+    },
+    "1291": {
+      "disposition": "merged-reviewed-at-head",
+      "issues_raised": [
+        "src/queries/featured.tsx:103 useFeaturedSettingsSubscription still resolves relaySet via getAppRelaySet() at effect-run time with no mainRelay tracking in deps around :125 \u2014 live sub pinned to old relay on runtime app-relay change (same staleness class this PR fixes in app-settings x2 + blacklist)",
+        "src/lib/nostr/ndk-events.ts:48 coordinate-level dedupe in fetchNdkEventSet has no current production caller (orders.tsx fetches immutable kinds whose deduplicationKey is the event id); PR-body Affected: profiles, mute lists, products, collections overstates live flows"
+      ],
+      "last_checked": "2026-11-28T19:25:00Z",
+      "last_reviewed_at": "2026-09-12",
+      "last_reviewed_sha": "a7ee2453a9dd8a030562882238248d4e846b1dd0",
+      "note": "PR #1291 merged 2026-09-13T14:09:47Z by c03rad0r (true merge commit 85f3c710, both parents: base 4cbe2b26 + head a7ee2453, which is an ancestor \u2014 verified with git merge-base --is-ancestor). Lane coverage at that exact head: c03rad0r APPROVED review 5190680661 (commit_id == a7ee2453, submitted 2026-09-13T12:36:34Z, ~1.5h before merge) plus felixfelix-bot comment 5645735477 (2026-09-12, 2 findings: featured.tsx:103 NIT mainRelay-tracking gap \u2014 re-verified live at head via git grep, still uses getAppRelaySet() at effect-run time; ndk-events.ts:48 INFO coordinate dedupe has no production caller besides orders.tsx immutable kinds \u2014 re-verified: only src/queries/orders.tsx calls fetchNdkEventSet in prod code). Cards t_900a58df (blocked, 2 crashed runs) and t_81c17a8f (done, NO-OP 2026-10-01 run 314) both terminal; re-fired 2026-11-28: head unmoved == pin, review-of-record still at head, CI at head 5 green + e2e-full skipped, timeline quiescent since 2026-09-17 cross-reference, no new reviews/comments/force-pushes. No second review published (merged PR); no finding-free comment (AACR noise).",
+      "review_card": "t_900a58df/t_81c17a8f (NO-OP; review pre-existed card runs; re-fired 2026-11-28 NO-OP again)",
+      "review_url": "https://github.com/PlebeianApp/market/pull/1291#issuecomment-5645735477",
+      "review_id": 5190680661
+    },
+    "1294": {
+      "disposition": "merged-reviewed-comment-only",
+      "last_checked": "2026-10-01T01:20:00Z",
+      "last_reviewed_sha": "04e6b4571344442a0682d4a904107b9efdbbb8c4",
+      "note": "PR #1294 merged 2026-09-13T11:21:50Z at 04e6b457. Review comment 5637099622 (2026-09-11, 1 RISK + 2 NIT + INFO) + follow-up 5637667618 verifying RISK closed at the merged tip (e2e 'Order Details' grep 14 passed). 0 formal review objects (own PR, comment-only). Card t_e1b0e374 re-blocked by gate-tick 2026-10-01 -> closed NO-OP superseded-by-merge, tags: docs, no-code. Artifact: ~/reports/reviews/plebeian-my-prs-t_e1b0e374-kimi.md",
+      "review_card": "t_e1b0e374",
+      "review_url": "https://github.com/PlebeianApp/market/pull/1294#issuecomment-5637099622"
+    },
+    "1308": {
+      "disposition": "reviewed-merged-one-nit-commented",
+      "last_checked": 1790535272,
+      "last_reviewed_sha": "b79c79cd0f2bc315b5adf151750556206945f71f",
+      "note": "own PR (felixfelix-bot), merged 2026-09-12 into feat/preview-deployments; card t_c35afdef created ~2min pre-merge and never reviewed. Published 1 [NIT] (RFC 9112 2.2 citation misattributed in docs/ops/preview-deploy.md:70 + 3 code-comment sites) as a COMMENTED review object at head.",
+      "review_card": "t_c35afdef",
+      "review_url": "https://github.com/PlebeianApp/market/pull/1308#pullrequestreview-5331587247",
+      "reviewer_model": "glm-5.3"
+    },
+    "1312": {
+      "disposition": "reviewed-merged-delta-covered-elsewhere",
+      "issues_raised": [],
+      "last_checked": "2026-09-27T19:04:47.616225+00:00",
+      "last_reviewed_at": "2026-09-27",
+      "last_reviewed_sha": "eba0c86037a72cf95bb448acc511de7d67f85961",
+      "note": "Review published at the PR head eba0c860 (Gate 2.5 worker-reviewer-glm cold audit r1 APPROVED, no required fixes; reviewer felixfelix-bot / review-kimi). Zero new issues: this delta was already reviewed at its merge commit 4c665564 on PR #1285 (comment 5678923961 required-4, comment 5693867591 R4, review 5220083610) and the residual pendingReleases/pendingSettlements gap was then closed on the base branch by ee3d640e + db56fbd1 (all three buffers on one shared budget). The pre-verify envelope shape-safety item (checkEventEnvelope deref of event.tags.length at spamPolicy.ts:128 before verifyIncomingEvent) stays recorded-unverified on the #1285 thread, carried forward in the published comment, not filed. prs.1312 was absent from this state, which is why the sync/detector produced cards for this PR (done t_8e04fc1d + t_30c97be8; archived t_db5e4bc6 duplicate-review, t_abef45a4 publish, t_95bf107a cold-review draft, t_1126cdd1/t_087284d3 draft producers). PR is MERGED (2026-09-14), base security/1112-add-relay-bid-spam-dos-protection, is_own:true so the review is comment-only.",
+      "review_card": "t_8e04fc1d",
+      "review_url": "https://github.com/PlebeianApp/market/pull/1312#pullrequestreview-5331614148",
+      "reviewer": "felixfelix-bot (review-kimi)"
+    },
+    "1320": {
+      "disposition": "reviewed-merged-no-new-issues-comment-only",
+      "last_checked": 1790818903,
+      "last_reviewed_sha": "a6d98efaa79ba106668765227125ce39995b0210",
+      "note": "own PR (felixfelix-bot). Review comment published 2026-09-16T01:11:27Z at head a6d98efaa79ba106668765227125ce39995b0210 (no new issues, LGTM; comment-only max for own PR). Branch later rebased a6d98efa -> 1b3569e1487f630ee5c8af32a13852fa9982006b (byte-identical patch), re-verified by maxime-tt review 5258913131 ('no blockers, nothing new to fix'), APPROVED by Franchovy at 1b3569e1, merged 2026-09-20T09:16:19Z (mergeCommit 4bc7f8c0). Merged PR: key written for the record.",
+      "review_card": "t_c3530378",
+      "review_url": "https://github.com/PlebeianApp/market/pull/1320#issuecomment-5690508317",
+      "reviewer_model": "kimi-k3"
+    },
+    "1329": {
+      "disposition": "reviewed-closed-superseded-no-second-publish",
+      "last_checked": "2026-10-01T02:41:51Z",
+      "last_reviewed_sha": "581dead905e7aa9e43adcbd7d6ecbec724f11af6",
+      "note": "PR #1329 CLOSED 2026-09-22T02:01:23Z by felixfelix-bot, superseded by PR #1383 (refactor/auctions component migration) which carries the same 581dead9 commit unchanged. Published review = comment 5698617071 at the pinned head (zero new findings); no new review published this run. Card t_c01f5871 closed NO-OP. The nostr/ placement defect found by the human maintainer review 5258471880 was ALREADY RAISED on this PR and is corrected in #1383, so it was not re-raised.",
+      "pin_sha": "aee77e577d3f771a84e654b658ba95f1a846bdd3",
+      "review_at_head": true,
+      "review_card": "t_c01f5871",
+      "review_url": "https://github.com/PlebeianApp/market/pull/1329#issuecomment-5698617071",
+      "reviewer_model": "kimi-k3 (cross-family GATE 2.5 confirmation: glm-5.3, family zhipu)"
+    },
+    "1331": {
+      "disposition": "reviewed-open-approved-nonblocking-notes",
+      "last_checked": "2026-10-29T02:23:11Z",
+      "last_reviewed_sha": "5dfe8215940af671da280924b166205662562c4f",
+      "note": "Live-head delta-closure review by our lane (felixfelix-bot) posted as PR review 5692111632 at 5dfe8215940af671da280924b166205662562c4f (supersedes 5374232612 at ec9f3e32 for tip coverage). All five PR-owned blobs are byte-identical between ec9f3e32 and 5dfe8215; the 19-file head-to-head delta is inherited master work. Independent exact-head execution: GREEN 50/0/131 across the new guard plus three sibling guards; restoring the old e2e base filter RED 11/2; YAML parse, diff-check, scoped Prettier clean. No new issues; already-filed nonblocking parser limitations remain disclosed. Gate 2.5 cold cross-family glm-5.3 audit APPROVED, REAL/DEDUP/SPAM-AACR/MISSED/PUBLISHABILITY PASS.",
+      "review_card": "t_aaf98f07",
+      "review_id": "5692111632",
+      "review_url": "https://github.com/PlebeianApp/market/pull/1331#pullrequestreview-5692111632"
+    },
+    "1332": {
+      "disposition": "reviewed-open-approved-nit",
+      "gate_2_5": {
+        "at": "2026-09-27T00:26:00Z",
+        "card": "t_4eb084e3",
+        "reviewer": "glm-5.3",
+        "verdict": "NIT_CONFIRMED_TRUE__REVIEW_APPROVED_WITH_NITS"
+      },
+      "issues_raised": [
+        "[NIT] docs/adr/ADR-0002-nostr-io-migration-ndk-to-applesauce.md:275-276 - F4 rationale misstates the pinned @nostr-dev-kit/ndk@3.0.3 (package.json:46): NDKSubscription.eventReceived DOES verify relay-delivered events and drops failures (dist/index.js:9874-9887; shouldValidateEvent() true by default - relay.trusted=false :2351, targetValidationRatio=ndk.initialValidationRatio=1 :12542; skipVerification=false :9510; asyncSigVerification=false :12427; ndk.fetchEvents routes through the same path :13004-13029). The unverified path is CACHE rehydration: :9674 eventReceived(event, void 0, true, false) -> the `if (relay)` guard at :9873 skips the check. One-line wording fix supplied in the review; non-blocking. Also Scope sentence :282-285 implies direct ndk.fetchEvents reads are unverified - they are not",
+        "[INFO] corrects our own 2026-09-20 review 5258425957, which had recorded the NDK claim as 'consistent with the codebase and NDK documentation'",
+        "[INFO] no other change requests: diff docs-only (+82/-0 vs base 4bc7f8c0), ## Status stays Accepted, all 14 addendum pointers re-resolved at the head, CI at head SUCCESS (unit-integration/prettier/footprint/security-scan/e2e-grep/Deploy preview), mergeStateStatus BLOCKED (REVIEW_REQUIRED, is_own)"
+      ],
+      "last_checked": "2026-09-27T00:13:42Z",
+      "last_reviewed_at": "2026-09-27",
+      "last_reviewed_sha": "e1043706efe0e2c90cdb892bd22a8f471e127e2f",
+      "note": "Re-review at head e1043706. Card cited d626dd8c (stale pre-rebase tip, ADR blob decce6ed). ADR content at e1043706 is byte-identical to 35f9a39d (blob 8e6ce01b; git diff 35f9a39d e1043706 empty), so this was a tip-coverage re-post rather than a new delta: reviews_by_us_at only counts a review whose commit_id == current head, and our last review carried commit_id=35f9a39d. Posted review 5328209836 (COMMENTED, commit_id=e1043706, 2026-09-27T00:12:16Z) -> APPROVED, 1 NIT + 1 INFO, no BLOCK/RISK. Gate 2.5 cold audit dispatched post-publication to worker-reviewer-glm (post-then-verify, same pattern as t_0f863582/t_e12c9130/t_c66d6dd2); prior audit t_3f865ebe covered the pre-rebase text only. Full record: ~/reports/reviews/plebeian-pr-reviews-t_3d2528bf-worker-reviewer-kimi.md",
+      "review_card": "t_3d2528bf",
+      "review_url": "https://github.com/PlebeianApp/market/pull/1332#pullrequestreview-5328209836",
+      "reviewer": "felixfelix-bot (review-kimi/kimi-k3); gate-2.5 dispatched to worker-reviewer-glm/glm-5.3"
+    },
+    "1333": {
+      "disposition": "reviewed-open-delta-approved-carried-items-open",
+      "gate_2_5": {
+        "at": "2026-10-01T03:40:00Z",
+        "card": "t_f4a1f540",
+        "record": "gate25-1333-verdict-glm.md",
+        "reviewer": "glm-5.3",
+        "verdict": "APPROVED"
+      },
+      "head": "b0ca53e62f9d14d805f2e973df841635abb21691",
+      "is_draft": true,
+      "last_checked": "2026-10-01T03:51:06Z",
+      "last_reviewed_at": "2026-10-01",
+      "last_reviewed_sha": "b0ca53e62f9d14d805f2e973df841635abb21691",
+      "note": "Delta-closure review published at the LIVE head b0ca53e6 (card cited the pre-fold tip 20c4212a; git merge-base --is-ancestor 20c4212a b0ca53e6 -> false, only ref fork/backup/pre-fold-20260919T234554Z). Our lane's prior reviews sit at 7ab33558 (5258392391/5258535411/5258550185/5258571665), which the re-anchor also rebased away (merge-base 7ab33558..b0ca53e6 = 3f394190), so the loop was OPEN at a newer head -> delta review, not a NO-OP. Delta scoped to the PR's one file (docs/adr/ADR-0002-nostr-io-migration-ndk-to-applesauce.md) = 7/6, one hunk: the F4 paragraph (272-281). Published review 5374715704 (COMMENTED, commit_id=b0ca53e6, 2026-10-01T03:44:20Z) -> APPROVED for the delta, no new BLOCK/RISK. The F4 correction is verified TRUE at the pin: ndk@3.0.3 dist/index.js:9874-9886 verifies+drops by default (trusted=false :2351, initialValidationRatio=1 :12428/:12542), applesauce-relay@6.2.1 has verif-count 0 across the whole dist and its own rxjs socket (relay.js:8 import, :275 open). Three carried findings from our 7ab33558 reviews remain open, untouched by the delta, and are left with the maintainer (all three change decision-bearing wording in a PROPOSED artifact): [RISK] ADR:469 externalAuthorReadsEnabled not in src/ (rc=1); [RISK] ADR:425-428 PR #1330 is CLOSED (f2ce1876, mergedAt null), not 'held'; [INFO] ADR:381 vs 511-518 appSettings.ts:107 contradiction. Gate 2.5 cold cross-family audit dispatched in-run to worker-reviewer-glm/glm-5.3 -> APPROVED (all 12 ADR locators + every dependency citation reproduced; missed-BLOCK/RISK hunt empty); its one optional relay.js:8/:275 precision nit was folded into the published text. This key was ABSENT before this run, which is the documented root cause of the card churn. Full record: ~/reports/reviews/plebeian-my-prs-t_f4a1f540-kimi.md",
+      "pr_state": "OPEN",
+      "review_card": "t_f4a1f540",
+      "review_id": 5374715704,
+      "review_url": "https://github.com/PlebeianApp/market/pull/1333#pullrequestreview-5374715704",
+      "reviewer": "felixfelix-bot (review-kimi/kimi-k3); gate-2.5 dispatched to worker-reviewer-glm/glm-5.3"
+    },
+    "1335": {
+      "disposition": "closed-unmerged-reviewed-comment-only",
+      "issues_raised": [
+        "[NIT] src/lib/nostr/appListVersion.ts:39,55 VERSION_VALUE=/^\\d+$/ + Number(raw) with no MAX_SAFE_INTEGER clamp: version strings > 2^53 collapse to the same Number and the comparator silently falls back to created_at (verified REAL at ad1aa7d2 by both kimi and the glm gate; pure hardening, unaddressed on the preserved branch)",
+        "[INFO] src/lib/stores/ndk.ts:148-157 getConfiguredOperatorRelays() re-reads Bun.env.OPERATOR_RELAYS on every call, not memoized (self-labelled fine-as-is; no current server-side consumer)"
+      ],
+      "last_checked": "2026-10-01T05:06:07Z",
+      "last_reviewed_at": "2026-09-16",
+      "last_reviewed_sha": "ad1aa7d2518a9daed4b872bb00dc6dc24a5c5694",
+      "note": "PR #1335 CLOSED UNMERGED 2026-09-17T17:03:45Z (mergedAt null), consolidated into #1333 per operator PR-hygiene policy; branch pr/authority-reads-operator-relay-set preserved. Two lane reviews at the pinned head ad1aa7d2 (= live headRefOid): issuecomment-5702184942 (cold cross-family, kimi reviewer vs deepseek author, card plebeian:t_d43504b1, APPROVED, F1-F5 hardening notes) and issuecomment-5703641291 (fresh-head review, NIT+INFO, zero new blocking findings; card t_6faa9757 run of 2026-09-16 19:13-19:36Z). GATE 2.5 (t_cc459314, worker-reviewer-glm, runs 328+502 on 2026-09-27) returned REJECTED on the fuller 3-item draft: item 3 restated standing F1-F5 (dedup fail), item 2 failed the spam bar; item 1 verified REAL and not previously raised. Items 1-2 were already published (2026-09-16T19:54:51Z, before the verdicts); item 3 never published. No further publishes: PR closed, loop closed, re-posting is the duplicate the gate rejected. Card re-run 2026-10-01 closed NO-OP.",
+      "review_card": "t_6faa9757",
+      "review_id": 5703641291,
+      "review_url": "https://github.com/PlebeianApp/market/pull/1335#issuecomment-5703641291",
+      "reviewer_model": "kimi-k3"
+    },
+    "1337": {
+      "disposition": "reviewed-open-blocked-maintainer-decision",
+      "issues_raised": [
+        "[BLOCK] src/lib/stores/cashu.ts:230,:265,:392,:405,:428,:432 call manager.wallet.getBalances/send and manager.quotes.* which @cashu/coco-core@1.0.1 removed (1.0.1 d.ts Manager:3630 has ops:3637 and no quotes; WalletApi:2921 has balances:2929 and no send/getBalances) - reproduced TypeError: manager.wallet.getBalances is not a function at cashu.ts:230:42; balances silently stay 0 while status reads 'ready'. Needs maintainer decision (migrate ops.balances / stay rc11 / accept) + retitle",
+        "[RISK] src/lib/stores/cashu.ts:130 watchers.mintQuoteWatcher and :134 processors.mintQuoteProcessor renamed in 1.0.1 to mintOperationWatcher/mintOperationProcessor -> silent no-op; no behaviour change today only because requested values equal the 1.0.1 defaults (watchExistingPendingOnStart=true, processIntervalMs=3000)",
+        "[INFO] green CI on an inert wallet: unit/prettier/footprint/security-scan/Deploy preview/e2e-grep all pass at head; the new test pins the gap as undefined so nothing can go red; mergeStateStatus BLOCKED (REVIEW_REQUIRED)",
+        "[INFO] nested @cashu/cashu-ts@3.7.2 under @cashu/coco-core vs app 2.9.0 - cross-seam object claim unverified by the new test (empty in-memory repo)"
+      ],
+      "last_checked": "2026-09-27T01:20:00+00:00",
+      "last_reviewed_at": "2026-09-26",
+      "last_reviewed_sha": "226a1be3d27a0624a25b0c927699cab88deb26bf",
+      "note": "Card asked to review branch at 9c6d0714fae5 - stale pre-rebase tip; branch is now 226a1be3 (2 force-rebases + 2 extra commits). Head 226a1be3 already carried two DeepSeek-family bot reviews (5318051671 maxime-tt, 5319210397 plebibot); no review by our identities existed there, so the gate kept this card alive. Posted a third, independent review (id 5328005901, COMMENTED, commit_id = head) citing the head SHA. First-party re-derivation: bun install --frozen-lockfile (569 pkgs) + bun test src/lib/__tests__/cashu-store-initialize.test.ts (5 pass/0 fail, TypeError reproduced). Gate 2.5: prior card t_73af477d targeted stale head c6aeb69f and never returned a verdict (GLM capacity-exhausted, offloaded to done); fresh card t_c984474a audits the posted text at 226a1be3 (post-then-verify loop closure, same pattern as t_0f863582). Full record: ~/reports/reviews/plebeian-pr-reviews-t_b6aea91b-worker-reviewer-kimi.md",
+      "review_card": "t_b6aea91b",
+      "review_url": "https://github.com/PlebeianApp/market/pull/1337#pullrequestreview-5328005901",
+      "reviewer": "felixfelix-bot (review-kimi); gate-2.5 t_c984474a dispatched to worker-reviewer-glm"
+    },
+    "1347": {
+      "disposition": "reviewed-merged",
+      "issues_raised": [
+        "[INFO] src/lib/__tests__/e2e-workflow-gate-membership.test.ts:96-109 pins alternation-term subset (invert \u2286 gate) only; no third describe-membership case for e2e/tests/collections.spec.ts, so a rename of the 'Collection Management' describe title would not be caught",
+        "[INFO] .github/workflows/e2e.yml:326 e2e-full --grep-invert omits 'Lightning Mock' / 'OG Meta Tags' / 'Test listing labels \u2014 auctions' although all three are in the per-PR gate, so those families run in both jobs (asymmetry, no demonstrated fault)"
+      ],
+      "last_checked": "2026-09-27T00:13:14+00:00",
+      "last_reviewed_at": "2026-09-20",
+      "last_reviewed_sha": "94129b495c9f738c13f79326bfdd2d0f97268306",
+      "review_card": "t_68620701",
+      "review_url": "https://github.com/PlebeianApp/market/pull/1347#pullrequestreview-5258605183",
+      "reviewer": "felixfelix-bot (review-kimi); gate-2.5 t_68620701 dispatched to worker-reviewer-glm/glm-5.3"
+    },
+    "1348": {
+      "disposition": "reviewed-merged",
+      "issues_raised": [
+        "[INFO] non-isolated failure count of the widened suite is 28 on this node (1511 pass/28 fail, identical x3, and identical under bun 1.3.4 with and without --isolate), not the '35' in the PR body and in the published review; the qualitative RED proof holds - only the exact count is host/scheduler-dependent",
+        "[INFO] src/queries/__tests__/LiveChatPanel.test.ts ('hooks order') flaked once under full-suite load while re-deriving the message-content revert; passes 1/1 in 3 solo runs at the same tree - pre-existing, unrelated to this diff",
+        "[INFO] src/ws.test.ts and src/lib/tests/newProduct.test.ts (excluded from test:unit) still run in no workflow (test:integration only globs src/lib/__tests__/*.integration.test.ts); pre-existing, unchanged by this PR - the exclusions remove nothing that ran before"
+      ],
+      "last_checked": "2026-09-27T03:20:00+00:00",
+      "last_reviewed_at": "2026-09-20",
+      "last_reviewed_sha": "047d1709f6bbaf0b746fbd370692f09b7a254a0f",
+      "note": "Re-dispatch t_f62137d1 (2026-09-27) was a NO-OP: review 5258659417 by felixfelix-bot is already published at this exact head SHA (COMMENTED, body states APPROVED, 2026-09-20T00:54:37Z) and the PR merged 2026-09-21T13:34:05Z (merge commit e8f31b4bdc9dae24d652718253314eacaf6929f4); no duplicate was posted. Re-verified first-party at 047d1709 in a detached worktree: old glob 91 files vs new glob 112 (+21); bun run test:unit 1539 pass/0 fail/112 files; old glob 1295 pass/0 fail/91 files; reverting src/lib/utils/message-content.test.ts to c9ec53b1 reproduces exactly the 5 stale own-message assertions; src/queries/messages.tsx:56 confirms event.pubkey is the field getMessageSnippet reads; prettier --check clean; without the two exclusions the widened run aborts on missing APP_RELAY_URL/APP_PRIVATE_KEY. Runner-mismatch claim verified from the live CI logs: base job 105344093063 ran bun 1.3.4 (setup-bun said latest) with 1295 tests/91 files, head job 105413629737 ran bun 1.4.2 with 1539 tests/112 files. Full record: ~/reports/reviews/plebeian-pr-reviews-t_f62137d1-worker-reviewer-kimi.md",
+      "review_card": "t_f62137d1",
+      "review_url": "https://github.com/PlebeianApp/market/pull/1348#pullrequestreview-5258659417",
+      "reviewer": "felixfelix-bot (review-kimi) published review 5258659417; t_f62137d1 re-dispatch was a NO-OP - no Gate 2.5 dispatch because nothing was published, so no cross-family verdict is claimed"
+    },
+    "1355": {
+      "disposition": "reviewed-open-approved-conflicting",
+      "issues_raised": [],
+      "last_checked": "2026-09-27T01:11:33+00:00",
+      "last_reviewed_at": "2026-09-20",
+      "last_reviewed_sha": "04d466512b88d1cd71607d130eed2add6b0ef23f",
+      "note": "NO-OP re-dispatch (card t_dad54407): review 5258737004 by felixfelix-bot is already published at this exact head SHA (COMMENTED, body states APPROVED, 2026-09-20T01:16:21Z) and the head has not moved (3 commits, tip 2026-09-18; no PR comments) - no duplicate posted. prs.1355 was absent from this state, which is why the detector had produced 8 cards for this PR (done t_5cc0c558 + 6 archived); the entry above closes the loop for head 04d4665. PR is OPEN and CONFLICTING/DIRTY against its stacked base security/1112-add-relay-bid-spam-dos-protection. Item 1-4 claims re-derived first-party at the head (subscriber.ts:218-230 /:276, spamPolicy.ts:147-148/:167, policy.ts:43/:76-78, index.ts:70-76, src/lib/auction/constants.ts:193-205). Record: ~/reports/reviews/plebeian-pr-reviews-t_dad54407-worker-reviewer-kimi.md",
+      "review_card": "t_5cc0c558",
+      "review_url": "https://github.com/PlebeianApp/market/pull/1355#pullrequestreview-5258737004",
+      "reviewer": "felixfelix-bot (review-kimi) + gate-2.5 review-glm/glm-5.3"
+    },
+    "1359": {
+      "disposition": "reviewed-open-blocked-maintainer-decision",
+      "issues_raised": [
+        "[INFO] .github/workflows/preview-deploy.yml:944-946 the 'Remove the materialised SSH key' step (if: always(), no continue-on-error) is now a hard-failure path; deliberate per the PR's fail-loudly stance",
+        "[INFO] verify step tolerates a port marker held by a congruent PR (mod 100) - only fails when port_marker=$PR; real --release-port-offset enforcement lives on the VPS side, out of scope",
+        "[INFO] PR body's 'could not exercise real teardown from this fork' is honest; the workflow_dispatch probe is the merge-time escape hatch, documented in docs/ops/preview-deploy.md"
+      ],
+      "last_checked": "2026-09-27T01:11:07+00:00",
+      "last_reviewed_at": "2026-09-20",
+      "last_reviewed_sha": "68fc573267f75ab4dc90c31394a5de71aabc5b10",
+      "note": "Card t_18bbe164 resolved NO-OP (this is the 7th card for PR #1359; state key had never been written, which is why the detector kept re-creating it). The at-head review was already published by done sibling t_d9735827 on 2026-09-20T01:39: review object 5258851197 state=APPROVED commit_id=68fc5732... (== live head) + issue comment 5746778286. No second review posted. PR is still OPEN, mergeStateStatus=BLOCKED, reviewDecision=REVIEW_REQUIRED (felixfelix-bot approval does not count for branch protection) -> maintainer decision, not a reviewer action.",
+      "review_card": "t_d9735827",
+      "review_url": "https://github.com/PlebeianApp/market/pull/1359#pullrequestreview-5258851197",
+      "reviewer": "felixfelix-bot (review-kimi, Kimi) of maxime-tt (DeepSeek); gate-2.5 worker-reviewer-glm/glm-5.3 -> APPROVED"
+    },
+    "1361": {
+      "disposition": "reviewed-open-changes-requested",
+      "last_checked": "2026-10-29T00:40:43+00:00",
+      "last_reviewed_sha": "d1a4a647ddb87dfeb90f00de3cbb33c4d42d5285",
+      "review_card": "t_5fd215b7",
+      "review_url": "https://github.com/PlebeianApp/market/pull/1361#pullrequestreview-5691384997",
+      "note": "NO-OP duplicate review dispatch 2026-10-29: card pin 79010e92aed5 is stale; live head d1a4a647 already carries at-head CHANGES_REQUESTED review 5691384997 by felixfelix-bot (2026-10-29T00:22:26Z). Earlier at-head reviews include Gate-2.5-covered 5328562296 from done sibling t_5fd215b7 plus 5331572484 and 5636361837. Nothing re-published (AACR). Gate 2.5 not dispatched for this NO-OP: no new draft and no new verdict claimed. reviews_by_us_at(head) is true; detector loop closed. Evidence: /home/c03rad0r/repos/market/artifacts/pr1361_noop/REPORT.md and /home/c03rad0r/reports/reviews/plebeian-pr-reviews-pr1361-noop-20261029-kimi.md."
+    },
+    "1363": {
+      "disposition": "reviewed-open-blocked-maintainer-decision",
+      "issues_raised": [
+        "delta 52c87c12..6f4e4ecb: no new findings (APPROVED); carried from external review 5258412105, not re-raised",
+        "[RISK] e2e/tests/login-nip46-relay.spec.ts:342-397 QR-lane test omits stubExternalImages (only :406, login test) -> placehold.co fetched for real; reportIsolation :282-290 asserts on unstubbedYadio only; fix offered as PR #1391 (OPEN, unmerged at head)",
+        "[INFO] PR body claims these specs do not run in CI for this branch: e2e-grep ran at head (e2e.yml:4-7 trigger, :157 grep has Authentication|Preview relay content); preview lane runs both files by path (preview-deploy.yml:658-660) - author-only body fix",
+        "[INFO] human sign-off outstanding on the NIP-46 relay the QR lane advertises by default (src/index.tsx:25)",
+        "[NIT] JSDoc forward citation :483 stale at head (assertion now :534)"
+      ],
+      "last_checked": "2026-09-27T23:51:00+00:00",
+      "last_reviewed_at": "2026-09-26",
+      "last_reviewed_sha": "6f4e4ecb1aedd26996996af366fc651994eaf51a",
+      "note": "Review object 5328141510 posted 2026-09-26T23:50Z at head 6f4e4ecb (COMMENTED, not APPROVE; is_own=true, reviewDecision stays REVIEW_REQUIRED). Worktree /home/c03rad0r/worktrees/t_c66d6dd2. Artifact: ~/reports/reviews/plebeian-pr-reviews-t_c66d6dd2-worker-reviewer-kimi.md",
+      "review_card": "t_c66d6dd2",
+      "review_url": "https://github.com/PlebeianApp/market/pull/1363#pullrequestreview-5328141510",
+      "reviewer": "felixfelix-bot (review-kimi); gate-2.5 t_1953c477 worker-reviewer-glm/glm-5.3 -> APPROVED"
+    },
+    "1368": {
+      "disposition": "reviewed-merged",
+      "issues_raised": [
+        "queryKeyFactory.ts:25-30 auctionKeys.byPubkeyAll added but src/publish/auctions.tsx:362,:408 still invalidate auctionKeys.byPubkey(pubkey) (browsing scope only; functionally masked by the adjacent auctionKeys.all invalidation)"
+      ],
+      "last_checked": "2026-11-28T16:07:49.732803+00:00",
+      "last_reviewed_at": "2026-09-20",
+      "last_reviewed_sha": "2ed11f669a318144607c5b7bf6ac721016d0eeb9",
+      "note": "Duplicate fleet offload 2026-11-28 (worker-reviewer-kimi): NO-OP. PR #1368 is MERGED at 2ed11f669a318144607c5b7bf6ac721016d0eeb9. felixfelix-bot review 5259190225 (COMMENTED, commit_id == head, body APPROVED, no change requests) was published 2026-09-20T03:00:22Z and records the prior Gate 2.5 glm-5.3 APPROVED-WITH-NITS audit. Original card t_30d10b56 is done; no new draft existed, so Gate 2.5 was not redispatched and no duplicate review was posted. Manager reviews_by_us_at(head)=true and needs_review=false. This run inspected the actual 09e42ae46..2ed11f66 delta, confirmed the existing non-blocking byPubkeyAll nit, and observed the non-skipped head checks green. Evidence: /home/c03rad0r/repos/market/artifacts/pr1368_noop_20261128/PROGRESS.md and root REPORT.md.",
+      "review_card": "t_30d10b56",
+      "review_url": "https://github.com/PlebeianApp/market/pull/1368#pullrequestreview-5259190225",
+      "reviewer": "felixfelix-bot (review-kimi) + gate-2.5 review-glm/glm-5.3"
+    },
+    "1380": {
+      "disposition": "reviewed-open-changes-requested-docs",
+      "last_checked": "2026-10-29T03:58:51.950205+00:00",
+      "last_reviewed_at": "2026-10-29",
+      "last_reviewed_sha": "a5b9f50e0651b124f44679579a50102b4d4e34e1",
+      "note": "Live-head delta-closure review (card pin e75ab27e stale; prior lane coverage 3a44fa6a). Published felixfelix-bot review 5692663369 at a5b9f50e (COMMENT state; body CHANGES_REQUESTED). Auditor-scoping and bounded fail-closed retry verified; new browser Failed to fetch classifier passes in CI. No new code defect. Two existing documentation Required items carried, not re-filed: ADR:317 causal sentence and stale PR-body evidence. Exact-head focused tests with --isolate: 15 pass / 0 fail; seven non-skipped checks green including e2e-grep. Gate 2.5 cold worker-reviewer-glm/glm-5.3 audit APPROVED (REAL/DEDUP/SPAM-AACR/MISSED/PUBLISHABILITY PASS); publication calibrations folded. Evidence: /home/c03rad0r/worktrees/pr1380-delta-review/REPORT.md and artifacts/pr1380_review/.",
+      "review_card": "t_f91d0f61",
+      "review_url": "https://github.com/PlebeianApp/market/pull/1380#pullrequestreview-5692663369",
+      "review_id": 5692663369,
+      "issues_raised": [
+        "[RISK] Existing required item (reviews 5332383772/5332383971), deduplicated: docs/adr/ADR-0004-auction-settlement-descriptor.md:317 says both path-release reads run when verdicts are absent; empty verdicts leave bids pending and the winner guard throws before the second read.",
+        "[RISK] Existing required item (same reviews), deduplicated: PR body old base and unit/e2e evidence must be re-anchored to a5b9f50e; no new code defect found.",
+        "[INFO] Proposed bounded-read ADR amendment still needs maintainer sign-off."
+      ],
+      "reviewer_model": "glm-5.3"
+    },
+    "1381": {
+      "disposition": "reviewed-open-approved",
+      "issues_raised": [],
+      "last_checked": "2026-10-29T02:59:23.754247+00:00",
+      "last_reviewed_at": "2026-10-29",
+      "last_reviewed_sha": "017e38ffe7d0d6e11ea6b2fd4f227d825428cd41",
+      "note": "Delta-closure review at live head 017e38ff (3 commits beyond previously reviewed 5788bdc9). Review published as PR review 5692327737. Gate 2.5 cold audit unavailable: worker-reviewer-glm lane returned HTTP 503 (no lane declares model tier/review-glm), worker-reviewer-qwen lane returned HTTP 503 (capacity_exhausted). Delta is 3 quality-improvement commits (test hardening + docs), no new findings.",
+      "review_card": "t_ce1553f7",
+      "review_id": "5692327737",
+      "review_url": "https://github.com/PlebeianApp/market/pull/1381#pullrequestreview-5692327737"
+    },
+    "1382": {
+      "disposition": "reviewed-open-approved",
+      "last_checked": "2026-09-27T03:49:37+00:00",
+      "last_reviewed_at": "2026-09-27",
+      "last_reviewed_sha": "26a382b1feb8275c0315611a1798a0bbab4ee22d",
+      "note": "Cross-family review published at the live head (card pin d541ed6b was an ancestor of the head, so no reviewed commit was rewritten). APPROVED, 3 findings, all non-gating (2x[INFO], 1x[NIT]); no change requests. Gate 2.5 cold audit by worker-reviewer-glm (tier/review-glm): round 2 REJECTED with 3 text-only fixes, applied; round 3 delta re-audit APPROVED, published byte-identical to the approved draft.",
+      "review_card": "t_1ae0c852",
+      "review_url": "https://github.com/PlebeianApp/market/pull/1382#pullrequestreview-5328737171",
+      "reviewer": "felixfelix-bot (automated; drafted tier/review-kimi, audited tier/review-glm)"
+    },
+    "709": {
+      "disposition": "reviewed-changes-requested",
+      "last_checked": "2026-09-27T00:53:48.625901+00:00",
+      "last_reviewed_sha": "e721b7f93f4474eca2235f5bb3fdf26f66494b55",
+      "note": "round-5 review published at head e721b7f9 (2 BLOCK + 2 RISK, new only); PR still blocked by rounds 1-4 and now CONFLICTING with master",
+      "review_card": "t_7c22604d",
+      "review_url": "https://github.com/PlebeianApp/market/pull/709#pullrequestreview-5328305989"
+    },
+    "1304": {
+      "disposition": "reviewed-open-approved",
+      "last_checked": "2026-10-01T11:28:21+00:00",
+      "last_reviewed_at": "2026-09-15",
+      "last_reviewed_sha": "694ffd653da7c9e7c532cf983c0ed60fc77be4a4",
+      "review_url": "https://github.com/PlebeianApp/market/pull/1304#pullrequestreview-5207878528",
+      "note": "Loop closed at head 694ffd65 by felixfelix-bot review 5207878528 (2026-09-15, advisory/non-blocking, 'no blocking concerns', 5 CI checks green). Head unchanged since 2026-09-15 (pin 78af5d09 of card t_670ce6dd is an ancestor). Prior lane coverage: comments 5645210066/5648826376 (2026-09-12 synthesis + cold review), 5652010731 (2026-09-13 addendum), 5710438013 (2026-09-17 dependency-state review). G2.5 card t_c5261493 REJECTED a phantom stale-pin draft (pin e95f47a0, no parent draft ever existed) - that verdict does NOT cover the published review text and none is claimed. Key was absent -> detector churn (6 cards: t_215d9707 t_a196f598 t_c5261493 t_f69465cf t_f955590d t_670ce6dd). No contribution PR: published review has no BLOCK/RISK findings. review_card unknown - published off-board (opencode/hermes pipeline), proven by t_c5261493 audit. Written by t_670ce6dd NO-OP close 2026-10-01."
+    },
+    "1132": {
+      "disposition": "reviewed-open-commented-delta-zero-findings",
+      "issues_raised": [],
+      "last_checked": "2026-10-01T11:33:50+00:00",
+      "last_reviewed_at": "2026-10-01",
+      "last_reviewed_sha": "5382a05ba6c3dca00041ed0cbf481e108bbfbad2",
+      "note": "Delta review of PR #1132 (turizspace, external) at the live head 5382a05b. Card t_a6bf9ef4 pinned b492322c682d (ancestor of head); our lane review of record was the COMMENTED review at b492322c (2026-09-19). Delta = fa334957 (master merge, payload byte-identical per the 2026-09-22 reviews) + abfa7bfa (Resolve implementation, 6 files +37/-51: e2e gate alternation + guard extension, CartContent shipping/total rows, dead getPublishCurrency + unused currencyMode param removed) + 5382a05b (checkout-shipping.spec.ts asserts the reachable terminal state). Zero new issues: a draft [NIT] on negative drawer Subtotal was refuted in Gate 2.5 round 1 (store identity totalInSats = subtotal + shipping at cart.ts:1343 makes the rendered difference always the non-negative subtotal; checkout.tsx:49 reads the same fields) and dropped. CI at head re-verified green this run (e2e-grep/unit-integration/prettier/security-scan/footprint success; e2e-full skipped per config), closing plebibot 2026-09-23 \"CI unverified\" note. Open thread items NOT re-raised: stale PR description (merge condition), inert recordBuyerVideo line, ungated Product Management describe, e2e.yml comment placement; human CHANGES_REQUESTED (maximotodev 2026-09-06 @ 3b688df2) still uncleared. Posted as review 5378649017 (COMMENTED, commit_id = head). Gate 2.5: r1 REJECTED (draft [NIT] refuted by store identity totalInSats=subtotal+shipping at cart.ts:1343; dropped), r2 APPROVED by worker-reviewer-glm (tier/review-glm); published body = approved draft + GitHub trailing newline. NIP-29 notice ba2099e6 posted to PR Reviews channel.",
+      "review_card": "t_a6bf9ef4",
+      "review_url": "https://github.com/PlebeianApp/market/pull/1132#pullrequestreview-5378649017",
+      "reviewer": "felixfelix-bot (review-kimi); gate-2.5 cold audit by worker-reviewer-glm (tier/review-glm)"
+    },
+    "1226": {
+      "last_reviewed_sha": "247f9a25156832b66559d30648789d80efb9da00",
+      "review_id": 5190708581,
+      "review_url": "https://github.com/PlebeianApp/market/pull/1226#pullrequestreview-5190708581",
+      "review_urls": [
+        "https://github.com/PlebeianApp/market/pull/1226#pullrequestreview-5190708581"
+      ],
+      "review_card": "unknown (posted 2026-09-13T12:49Z by c03rad0r, ~1h after t_d18bf9c5 was created; loop verified closed by t_d18bf9c5)",
+      "disposition": "closed-superseded-reviewed-at-head",
+      "last_checked": 1795890674,
+      "note": "Re-fired review dispatch 2026-11-28 (fleet-offload, worker-reviewer-kimi, no kanban card): PR #1226 CLOSED unmerged 2026-09-19 (superseded by #1361, close comment 5745160243). Head 247f9a25 unmoved; our lane's APPROVED review 5190708581 (c03rad0r, commit_id==head) re-verified live 2026-11-28. Successor #1361 OPEN at d1a4a647 carries the patch (orderSettlementStatusView.ts blob 239a141a byte-identical). Review tree retired by t_68bf065d (done). Thread quiescent since 2026-10-29. Nothing published (dead PR \u2014 duplicate/AACR). Prior closes: t_d18bf9c5, t_62f36501 (both done)."
+    },
+    "1284": {
+      "disposition": "merged-reviewed-comment-only",
+      "last_checked": "2026-11-28T17:59:33Z",
+      "last_reviewed_sha": "22a1cebd647c6b59d929725f5d288a8c4326a4ce",
+      "note": "[2026-11-28 re-fire NO-OP] Card t_0994ac50 re-fired with identical pin 5963fc77; re-verified merged state and review-of-record 5317551633 at head 22a1cebd (citations re-resolved first-party, CI 7 green at head, merge commit a3a76b6c in origin/auctions). Nothing published. Evidence: artifacts/pr1284_refire_20261128/. PR #1284 (hkarani, base auctions) MERGED 2026-09-25T12:32:41Z at head 22a1cebd via merge commit a3a76b6c (merged by hkarani). Our lane's coverage at the merged head: felixfelix-bot delta review 5317551633 (COMMENTED, commit_id==22a1cebd, submitted 2026-09-25T12:23:35Z = 9 min before merge; model deepseek-flash; supersedes felixfelix-bot 5219592081 at 61f6d307 where c03rad0r also APPROVED 5220998136). URLs: https://github.com/PlebeianApp/market/pull/1284#pullrequestreview-5317551633 + #pullrequestreview-5219592081 + #pullrequestreview-5220998136. Loop CLOSED - no review owed; merged PRs are outside get_open_prs() so the gate never re-dispatches. Key was absent until 2026-10-01 (t_0994ac50) = root cause of 13-card churn for this PR. Sibling cards for operator triage: ready t_15b38bcf (draft @ 5963fc77 - stale, head moved then merged), ready t_3ead2add (publish-if-G2.5-approved - superseded, review already at merged head), ready t_75341e70 (dedup recon A; recon B already commented), blocked t_84b7c185, blocked t_cb288450."
+    },
+    "1288": {
+      "last_reviewed_sha": "fb0b620364109ab8292c5849daefd5322837d78c",
+      "review_card": "t_02d25773 (NO-OP; review pre-existed card run; re-fired 2026-11-28 NO-OP again)",
+      "review_url": "https://github.com/PlebeianApp/market/pull/1288#pullrequestreview-5190698119",
+      "review_id": 5190698119,
+      "disposition": "merged-reviewed-approved-at-head",
+      "last_checked": "2026-11-28T18:11:10Z",
+      "note": "PR #1288 merged 2026-09-13T14:10Z (merge 7ecd735b). APPROVED review by c03rad0r id 5190698119 at head fb0b620364109ab8292c5849daefd5322837d78c (submitted 12:45Z, same day). Card t_02d25773 NO-OP closed 2026-10-01, re-fired 2026-11-28: re-verified head unmoved, review-of-record still at head, CI 5 green + e2e-full skipped at fb0b6203, no PR activity since 2026-09-15. No second review published (merged PR)."
+    },
+    "1247": {
+      "last_reviewed_sha": "3731b31044989b5db74594101e52ae5f3da3c57b",
+      "review_id": 5190703940,
+      "review_url": "https://github.com/PlebeianApp/market/pull/1247#pullrequestreview-5190703940",
+      "review_urls": [
+        "https://github.com/PlebeianApp/market/pull/1247#pullrequestreview-5190703940"
+      ],
+      "review_card": "unknown (posted 2026-09-13T12:47:35Z by c03rad0r, predates sibling cards t_4c0cc452/t_c4d1b4b3; loop verified closed by t_c4d1b4b3)",
+      "disposition": "merged-reviewed-approved-at-head",
+      "last_checked": 1790856032,
+      "note": "PR #1247 MERGED 2026-09-13T14:11:08Z (merge commit bfd66fc7f67a8aee4fca94f01c1cd7cfdce9c937) into auctions; head 3731b310 unmoved. Our lane's APPROVED review by c03rad0r (id 5190703940, commit_id==head, submitted 2026-09-13T12:47:35Z, ~84min before merge; earlier COMMENTED 4992427151 + APPROVED 5084310141 at prior head 94ae193d). G2.5 sibling t_77cf9c55 REJECTED an earlier draft (wrong diff basis: findings targeted code byte-identical at 94ae193d post-rebase) - that draft was never published, no duplicate exists. Post-merge adversarial COMMENTED review 5191402348 by maximotodev (2026-09-13T16:49Z) raises 2 P1s incl. app mute filtering on kind-1023/30440/1024/1025 pipelines; follow-up spec PR #1288 (app mute lists MUST NOT affect bids) closed by t_02d25773. State key was ABSENT (root cause of card churn); written by t_c4d1b4b3 NO-OP close 2026-10-01."
+    },
+    "1384": {
+      "disposition": "reviewed-open-blocked-findings",
+      "last_checked": "2026-10-29T01:45:11.165415+00:00",
+      "last_reviewed_at": "2026-09-27",
+      "last_reviewed_sha": "378a96b95081d3a1a4369cbd8e555b97a337e1d2",
+      "review_card": "t_8abf83e1",
+      "review_url": "https://github.com/PlebeianApp/market/pull/1384#pullrequestreview-5331709479",
+      "note": "NO-OP duplicate review dispatch 2026-10-29: card pin 843abaa5cbd4 is a stale pre-rebuild commit (ancestor of this lane's published head 042d272b, felixfelix-bot comment 5801210593 2026-09-23; delta review 5311618021 at cd990b7b 2026-09-24). The branch was rebuilt; the pin is not in the live commit list (compare 843abaa5...378a96b9: diverged, ahead 163/behind 25). Live head 378a96b95081 already carries the at-head review-of-record: felixfelix-bot review 5331709479 (ds family, 2026-09-27T19:29:35Z, COMMENT, 2 BLOCKs + P1-P7), which re-classified all 11 threads from the earlier glm reviews at the rebuilt head. Nothing re-published (AACR). Gate 2.5 not dispatched: no new draft, no new verdict claimed. reviews_by_us_at(head) is true; needs_review false; detector loop closed by this entry (prs.1384 was previously absent). Evidence: /home/c03rad0r/repos/market/artifacts/pr1384_review/REPORT.md"
+    },
+    "1317": {
+      "disposition": "merged",
+      "last_checked": "2026-10-29T04:22:00Z",
+      "last_reviewed_sha": "cfef7525e9bebbe1204f7b68d6fdfca6b379714f",
+      "note": "PR #1317 (feat/1050-auction-winning-modal) MERGED 2026-09-16T08:42:44Z via merge commit 8c634c15; Franchovy APPROVED 08:42:30Z at head cfef7525e9. Delta 9a4c4e36..cfef7525 (19 commits, 12 files, +1105/-164) closes maxime-tt's 5 required findings (comment 5679431492): computeValidatedBids winner resolution, queue scoped via bidderPubkey+retainForBidder/clear, hasValidatedPathReleaseForAuctionWin, terminalRootEventIds terminal-only, shouldUseNonBlockingAuctionWinPrompt for competing surfaces. Delta review-of-record = felixfelix-bot comment 5700061320 + APPROVED review 5224768310 (qualified: no new issues beyond those raised in review 5219729164 at this head; 6 findings incl. #1323 P2s). Cold cross-family audit (worker-reviewer-glm, card t_e5bfd820): APPROVED, artifact plebeian-pr-reviews-t_e5bfd820-glm.md + board attachments/t_e5bfd820/. Follow-up #1323 (the two P2 fixes) MERGED 09:40:59Z."
+    },
+    "1319": {
+      "disposition": "reviewed-open-commented-noop",
+      "issues_raised": [],
+      "last_checked": "2026-10-29T03:40:50.982968+00:00",
+      "last_reviewed_at": "2026-10-29",
+      "last_reviewed_sha": "5067affba283597207a628cec177535a0d9ecf28",
+      "note": "NO-OP: review already published by felixfelix-bot at pinned head 5067affba283. Review id 5258236911 (COMMENTED). Docs-only PR: ADR-0002 I2 update + new handover doc for NIP-46 signer identity separation. 2 NITs + 1 INFO found (stale hash reference, forward-looking patterns not on master, ADR delta smaller than stat suggests). Zero BLOCK/RISK. All code patterns verified against PR #1290 head 2817bb5a.",
+      "review_card": "t_NOOP_1319",
+      "review_url": "https://github.com/PlebeianApp/market/pull/1319#pullrequestreview-5258236911",
+      "reviewer": "felixfelix-bot (review-kimi)"
+    },
+    "1422": {
+      "disposition": "merged-reviewed-approved",
+      "issues_raised": [
+        "[INFO] src/lib/utils/blacklistFilters.ts:51 isProductEventBlacklisted spam early-return has zero production callers (only the never-imported useBlacklistFilters re-export at :129); product-detail badge reads the blacklist store directly (src/routes/products.$productId.tsx:467), so the PR body claim that the badge is unchanged is TRUE and plebibot review 5554414250 contrary Required item is refuted.",
+        "[INFO] Root AGENTS.md:120 e2e+video rule: PR ships unit coverage only, same as its production twin #1421 (same 3 files, no e2e spec, both maintainer-merged); parity holds for an exact-match data-shaped hotfix cherry-pick; unit tests cover both blacklist-unloaded and -loaded states."
+      ],
+      "last_checked": "2026-10-29T07:46:49Z",
+      "last_reviewed_at": "2026-10-29",
+      "last_reviewed_sha": "80636869de0738bf3049d223c6a3893fa17785e6",
+      "note": "Post-merge review-of-record published by felixfelix-bot as PR review (COMMENTED, commit_id==head 80636869de07) citing the head SHA; body states APPROVED, zero change requests, 2 non-blocking INFO. PR #1422 MERGED 2026-10-17T10:26:05Z via d4757b40, reviewDecision APPROVED (Franchovy). Lane had NO prior review at this head (only plebibot 5554414250 + Franchovy 5557384104), so this dispatch was a real review, not a dedup NO-OP. First-party verification: patch-id --stable 41014dbe==b3a0bbb3==58791985064f920ef6a632384f60a738cc9c313c; all 3 blobs byte-identical to production tip 14879606; funnel census at master head holds (products.tsx :151/:196/:272/:452/:1035, collections.tsx :112/:148, useStreamingProducts.ts:73, ProfilePage.tsx:80->productsByPubkeyQueryOptions); featured shelf = operator-curated coords path out of scope; spamRules.test.ts 9/9 pass; test:unit 659 tests with 81 host-preexisting failures identical at base 68b1b7b9 (0 PR-caused); tsc 0 errors in changed files; prettier clean; check-runs at head 7 success/3 skipped/0 fail; footprint guard 114==baseline OK. Gate 2.5: assigned reviewer worker-reviewer-ds profile absent on node, discharged as independent fresh-context delegate audit of the draft (same-family, disclosed in review body; no cross-family token claimed). Evidence: /home/c03rad0r/repos/market/artifacts/pr1422_review/ (fork branch review/pr1422-glm-20261029).",
+      "review_card": "fleet offload review:glm gate2:ds 2026-10-29 (cardless offload dispatch)",
+      "reviewer": "felixfelix-bot (review-glm, glm-5.3); gate-2.5 fresh-context delegate audit (disclosed same-family)",
+      "review_id": 5694363189,
+      "review_url": "https://github.com/PlebeianApp/market/pull/1422#pullrequestreview-5694363189",
+      "reviewer_model": "glm-5.3"
+    },
+    "1410": {
+      "disposition": "merged-reviewed-approved",
+      "issues_raised": [
+        "[INFO] src/lib/__tests__/preview-deploy-workflow-guard.test.ts:87 discovery filter is .yml-only; a future *.yaml packaging workflow would escape both discovery and the hard-coded pin. Zero .yaml files exist today \u2014 latent hardening, not a defect.",
+        "[INFO] deploy-relay.yml stages relay-package/ with no package.json/bun.lock (shell scripts, config, caddyfiles only), so it correctly stays out of the guard scope; noted so nobody 'fixes' it later."
+      ],
+      "last_checked": "2026-10-29T08:36:05Z",
+      "last_reviewed_at": "2026-10-29",
+      "last_reviewed_sha": "bbe43a56598c8d0dd6adb1bfba75a3f55d6f1b9d",
+      "note": "Post-merge review-of-record published by felixfelix-bot as PR review (COMMENTED, commit_id==head bbe43a56598c) citing the head SHA; body states APPROVED, zero change requests, 2 non-blocking INFO. PR #1410 MERGED 2026-10-06T15:59:59Z via 68b1b7b9d4 (true merge \u2014 head is ancestor of master and master carries all three cp lines today), reviewDecision APPROVED (Franchovy 5430373074). Lane had NO prior review at this head (only plebibot 5430024165 + Franchovy 5430373074), so this dispatch was a real review, not a dedup NO-OP. First-party verification at head: guard 32 pass/0 fail/97 expect() calls; regression control (revert 3 cp lines) reproduces 31/1 with the failure naming exactly the three workflows; incident error string confirmed in run 37336956656 log-failed at 78c10f48bb; preview-deploy.yml:118 had the line on base while deploy/deploy-auctionsdev/release had 0 hits at base; server-side bun install --production at deploy.yml:223, release.yml:250, deploy-auctionsdev.yml:188; diff e989381b..bbe43a56 across the 4 changed files is empty (merge-forward unchanged); required checks at head all green; post-merge staging acceptance RESOLVED \u2014 Deploy to Staging succeeded at merge commit 68b1b7b9d4 2026-10-06T16:09Z (run 37493417057), patch error did not recur. The one failed Tear down preview at head is a pre-existing teardown-job defect (ssh-prepare.sh run without checkout, exit 127; script exists at base), unrelated to this diff. Gate 2.5: assigned reviewer worker-reviewer-ds profile absent on node, discharged as independent fresh-context delegate cold audit of the draft (same-family, disclosed; no cross-family token claimed); verdict APPROVE_DRAFT_W_AMENDMENTS (one wording correction applied before posting). Evidence: /home/c03rad0r/repos/market/artifacts/pr1410_review/ (fork branch review/pr1410-glm-20261029).",
+      "review_card": "t_29774673",
+      "reviewer": "felixfelix-bot (review-glm, glm-5.3); gate-2.5 fresh-context delegate audit (disclosed same-family)",
+      "review_url": "https://github.com/PlebeianApp/market/pull/1410#pullrequestreview-5694825411",
+      "review_id": 5694825411,
+      "reviewer_model": "glm-5.3"
+    },
+    "1208": {
+      "disposition": "open-reviewed-approved-dedup-noop",
+      "last_checked": "2026-10-29T08:58:19Z",
+      "last_reviewed_at": "2026-10-29",
+      "last_reviewed_sha": "055b6575eab0d21cd098d5f13defa03796395309",
+      "note": "NO-OP dedup close (card plebeian-pr-reviews:t_2d650d80, 2026-10-29): the lane's review-of-record already sits at the live head \u2014 felixfelix-bot COMMENTED review 4936193369 (2026-08-14, substantive 7-point review: validation-before-signer ordering, no-leak error mapping, degraded mode, snapshotInput NIT, #1136 stack dep, 2556 test lines, deterministic representative selection) AND felixfelix-bot APPROVED review 4981203529 (2026-08-20, 'Re-reviewed \u2014 no new issues beyond existing feedback. Ready to merge.'), both commit_id == head 055b6575; maintainer Franchovy APPROVED at same head; reviewDecision=APPROVED. Per fleet rule a felixfelix-bot review at the live head IS the review-of-record: dedup, never re-post \u2014 zero GitHub writes this run. First-party re-verification at head (worktree /tmp/wt1208): PR delta vs merge-base 075def1f = 6 files +3439/-3 (cumulative 8/+4465 includes 2 files landed via #1136, already in origin/master); PR tests 141 pass/0 fail (4 files); full unit suite 322 pass/0 fail/1211 expect() across 21 files; prettier clean; CI at head 5 success + 1 skipped (e2e-full); zero @nostr-dev-kit in changed files; no console/TODO residue. Card was created 2026-10-05 solely because this prs['1208'] entry was absent. Gate 2.5: assigned reviewer worker-reviewer-ds profile absent on node, discharged as independent fresh-context delegate audit of the dedup decision \u2014 AUDIT_VERDICT: CONFIRMED, 7/0 (artifacts/pr1208_noop_20261029/audit-1208.md, fork branch review/pr1208-noop-20261029). mergeStateStatus=BLOCKED (maintainer: needs rebase for new CI) \u2014 merge-state note only, no new findings.",
+      "review_card": "plebeian-pr-reviews:t_2d650d80",
+      "reviewer": "felixfelix-bot (review-glm, glm-5.3); gate-2.5 fresh-context delegate audit (disclosed same-family)",
+      "reviewer_model": "glm-5.3"
+    },
+    "1200": {
+      "disposition": "open-changes-requested-dedup-noop",
+      "last_checked": "2026-10-29T09:36:20Z",
+      "last_reviewed_at": "2026-10-29",
+      "last_reviewed_sha": "6b8aeb6ea1b4f2d7f9704e2d2d34e43cc87eff93",
+      "note": "NO-OP dedup close (card plebeian-pr-reviews:t_3b93223b, 2026-10-29): the lane's review-of-record already sits at the live head \u2014 felixfelix-bot CHANGES_REQUESTED review 4981547214 (2026-08-20, commit_id == head 6b8aeb6e) carrying 4 new items (RISK exit-75 vs 70 invisible to the workflow caller \u2014 no id/continue-on-error on the installer step; NIT check_growth messages lack context prefix; NIT validate_payload extracted but untested; NIT rollback() du/df I/O during service downtime), PLUS felixfelix-bot consolidated issue comment 5354414353 (2026-08-20) carrying the 8 consolidated items (BLOCK observe() untested/un-testable via the readiness_now/readiness_sleep seams the PR itself introduces; RISK workflow public-endpoint sleep 5, no upper bound on RELAY_READINESS_SECONDS, observe() on bash SECONDS; NIT -n 1000 journal tail, stale elapsed, no shellcheck CI, grep-based wiring test) \u2014 12 distinct open items total, all verified still present in code at head. The comment supersedes felixfelix-bot's own earlier APPROVED review 4851923082 (2026-08-04). Earlier history: maxime-tt COMMENTED 4852408282 (8 items, 2026-08-04), Franchovy CHANGES_REQUESTED 4852771391 (2026-08-04). Fixes were offered as contribution PR maximotodev/market#10 (comment 5604800185, 2026-09-09) \u2014 live check 2026-10-29: still OPEN, never merged, head unchanged since 2026-07-30. Per fleet rule a felixfelix-bot review at the live head IS the review-of-record: dedup, never re-post \u2014 zero GitHub writes this run. First-party re-verification at head (worktree /tmp/wt1200): bash -n clean; readiness test 33/33 pass rc=0; shellcheck 15\u00d7SC2015 info-only; carried items confirmed still open at head (observe() SECONDS+bare sleep at install-staging-relay.sh:629/:631/:651, workflow sleep 5 at deploy-relay.yml:152/:219, validate_config :53-58 no upper bound, -n 1000 journal tails :583/:589, stale elapsed :572, zero shellcheck refs in .github/, zero observe_case in test file); CI at head 5 success + 1 skipped (e2e-full). One new INFO-grade observation recorded in the artifact report only (not posted, dedup): the readiness test is not wired into any pull_request-triggered workflow (deploy-relay.yml runs it only on master push / dispatch; ci-unit.yml does not reference it), so the 33 tests never run on PR branches. Card was created 2026-10-05 solely because this prs['1200'] entry was absent. Gate 2.5: assigned reviewer worker-reviewer-ds profile absent on node, discharged as independent fresh-context delegate cold audit of the draft verdict (disclosed same-family) \u2014 AUDIT_VERDICT: CONFIRMED_W_AMENDMENTS, 3 amendments applied before this gate-state write (see artifacts/pr1200_review/audit-1200.md, fork branch review/pr1200-noop-20261029).",
+      "review_card": "plebeian-pr-reviews:t_3b93223b",
+      "reviewer": "felixfelix-bot (review-glm, glm-5.3); gate-2.5 fresh-context delegate audit (disclosed same-family)",
+      "reviewer_model": "glm-5.3"
+    },
+    "459": {
+      "last_reviewed_sha": "db60d4d7ec896944e79ed2734f42b7ec670a156e",
+      "last_checked": "2026-10-29T10:02:37Z",
+      "disposition": "open-reviewed-request-changes",
+      "note": "PR #459 (BenGWeeks, feat/product-social-preview) OPEN at head db60d4d7 \u2014 formal REQUEST_CHANGES review posted by felixfelix-bot citing head SHA (blocks: useDocumentMeta hook called after conditional early returns :390 vs :258/:267/:289 \u2014 rules-of-hooks crash on direct-link; head commit's price/currency guard dead code :231/:396 vs :117). Superseded by MERGED #1232 (same feature, SSR impl, gate state prs.1232); maintainer maxime-tt comment 5310184633 recommends closing in favor of #1232. Prior felixfelix-bot reviews at this head were COMMENTED-only (4745911927/4745913371 byte-identical dup, 4745927618, 4745940450). Gate 2.5: cold audit run as fresh-context subagent (worker-reviewer-ds absent on node)."
+    },
+    "399": {
+      "disposition": "open-changes-requested-blocked-findings",
+      "last_checked": "2026-10-29T11:01:19Z",
+      "last_reviewed_at": "2026-10-29",
+      "last_reviewed_sha": "f0bf563f80fa126da83226b6181716f0c68a1b32",
+      "review_card": null,
+      "review_id": "5696417699",
+      "review_url": "https://github.com/PlebeianApp/market/pull/399#pullrequestreview-5696417699",
+      "reviewer": "felixfelix-bot (review-glm, glm-5.3); gate-2.5 fresh-context delegate audit (disclosed same-family)",
+      "reviewer_model": "glm-5.3",
+      "issues_raised": [
+        "[BLOCK] src/components/sheet-contents/products/tabs.tsx:97-105 \u2014 handleBitcoinPriceChange's new sats->fiat store sync writes fiatPrice:'0.00' when exchange rates are unavailable (convertSatsToCurrency returns 0 at :48/:51-52); fiat-mode publish prefers it via string-truthiness (src/lib/stores/product.ts:391 `finalPrice = state.fiatPrice || state.price`) and nothing downstream rejects it (src/publish/products.tsx:117-118/:169-170 non-empty+numeric only; ProductFormContent.tsx:47-53 publish gating has no price check) \u2014 product publishes as free. Introduced by this diff (base wrote only price to the store). Merged takeover #1231 added the hasExchangeRates guard for this exact hole (commit 480410ec).",
+        "[RISK] src/components/sheet-contents/products/tabs.tsx:204-212 \u2014 load effect gates only on exchangeRates truthiness; empty/partial rates map passes, convertCurrencyToSats returns 0 (tabs.tsx:61) and stores price:'0'. Gate is !price (:205) so a landed '0' is truthy forever and the effect never repairs it when rates arrive. Master's successor: Object.keys().length>0 gate + deriveSatsPriceFromFiat (src/lib/utils/productPriceResolution.ts) which treats '0'-next-to-positive-fiat as unresolved and repairs.",
+        "[INFO] src/lib/stores/product.ts:391 \u2014 `state.fiatPrice || state.price` string-truthiness fallback is the BLOCK enabler; successor's resolvePublishPrice (productPriceResolution.ts:119-137) fails closed instead.",
+        "[INFO] Superseded: cherry-picked takeover #1231 MERGED 2026-08-18 (8841cc8d, on master) carrying BenGWeeks c8b4d646+7915135a plus hardenings 480410ec (rates guard) and 2b51b504 (fail-closed publish); issue #379 closed; maxime-tt 2026-08-16 directed closure in favor of #1231. Recommendation: close as superseded \u2014 a rebase would re-apply only Ben's two commits and drop both hardenings, reintroducing the BLOCK into master's lineage."
+      ],
+      "note": "First formal review verdict on #399 (prior felixfelix-bot entries were 4x COMMENTED analysis, 2026-07-21, no APPROVED/CHANGES_REQUESTED; copilot+author comments only otherwise). Published as felixfelix-bot CHANGES_REQUESTED review PRR_kwDOOFRvT88AAAABU4hvow (2026-10-29T10:43:36Z, commit_id == head f0bf563f80fa) citing the head SHA. PR OPEN, mergeable CONFLICTING, branch unchanged since 2026-02-03. Root-cause fix in the diff is correct (product.ts:228 price guard; tabs.tsx:203-212 load derivation) \u2014 the BLOCK is the unguarded sats->fiat store sync the same change adds. Gate 2.5: assigned reviewer worker-reviewer-ds profile absent on node (profiles hold glm/kimi/qwen only), discharged as independent fresh-context delegate cold audit of the draft (same-family, disclosed; no cross-family token claimed); AUDIT_VERDICT: APPROVE_DRAFT_W_AMENDMENTS, all 10 claims CONFIRMED, amendments applied before posting (full file paths; sticky-'0' aggravation folded into RISK). Evidence: /home/c03rad0r/repos/market/artifacts/pr399_review/ (fork branch review/pr399-glm-20261029)."
+    },
+    "1409": {
+      "last_reviewed_sha": "8cf24b9ec134844ef6ebca5d87393a59e8fd0ee7",
+      "last_checked": "2026-10-29T11:02:20Z",
+      "disposition": "merged-reviewed-approved",
+      "note": "PR #1409 (maximotodev, docs/adr0017-accepted-status) MERGED at head 8cf24b9e (2026-10-05T23:02:47Z, merge commit 614ff3a0) \u2014 post-merge fleet review-of-record posted by felixfelix-bot as COMMENTED review citing head SHA, body states APPROVED, zero change requests. Docs-only status flip (ADR-0017 Proposed->Accepted in ADR:5 + README:25), ratification wording matches #1407's Franchovy APPROVED (5417034899, 2026-10-05T15:38Z) + merge (15:48Z); 7 choices byte-identical to base. Gate 2.5: true cross-family cold audit \u2014 kimi family (worker-reviewer-kimi profile, kimi-k2.7-code) audited the draft before posting; verdict in artifacts/pr1409_review/audit/audit-verdict.md."
+    },
+    "1369": {
+      "disposition": "merged-reviewed-approved-dedup-noop",
+      "issues_raised": [],
+      "last_checked": "2026-11-28T16:10:42.355896+00:00",
+      "last_reviewed_at": "2026-09-20",
+      "last_reviewed_sha": "92bb788bd7098cd95e6ad25e55aa2ec25c7883a5",
+      "note": "NO-OP duplicate/merged dispatch 2026-11-28. Brief pin 56258b55e2805895c941eb879f7a3ea1308bc0c5 is a real pre-rebase head already covered by felixfelix-bot COMMENTED review 5259124263: body states APPROVED and records successful worker-reviewer-glm/glm-5.3 Gate 2.5. PR #1369 MERGED 2026-09-25T16:05:40Z via 08d0e92e96f79a19d7f41be353beacab940c59ff at live head 92bb788bd7098cd95e6ad25e55aa2ec25c7883a5. At-head lane review 5340074258 (COMMENTED, no change requests) separately discloses its fresh Gate 2.5 attempt failed HTTP 401; this record does not attribute that later review to the earlier successful audit. Franchovy APPROVED review 5318468385 at live head. Nine PR-owned blobs byte-identical between live head and merge commit. No new review/comment posted (AACR dedup). Gate 2.5 not dispatched this run: no new draft, no new verdict claimed. Evidence: /home/c03rad0r/repos/market/artifacts/pr1369_noop_20261128/REPORT.md",
+      "review_card": "fleet-offload PR #1369 duplicate review 2026-11-28 (no card id supplied)",
+      "review_id": 5340074258,
+      "review_url": "https://github.com/PlebeianApp/market/pull/1369#pullrequestreview-5340074258",
+      "review_urls": [
+        "https://github.com/PlebeianApp/market/pull/1369#pullrequestreview-5259124263",
+        "https://github.com/PlebeianApp/market/pull/1369#pullrequestreview-5340074258",
+        "https://github.com/PlebeianApp/market/pull/1369#pullrequestreview-5318468385"
+      ],
+      "pin_sha": "56258b55e2805895c941eb879f7a3ea1308bc0c5",
+      "reviewer_model": "kimi-k3.1 (configured review-kimi fallback); historical Gate 2.5 at pin: glm-5.3"
+    }
+  }
+}

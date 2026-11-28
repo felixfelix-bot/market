@@ -1,6 +1,32 @@
 # PROGRESS.md — session task log (evidence branch review/pr1368-noop-kimi-20261128)
 
-## PR #1291 Review Re-fire NO-OP — 2026-11-28 (current task)
+## PR #1226 Review Re-fire NO-OP — 2026-11-28 (current task)
+
+Finding: re-fired review dispatch (fleet-offload, no kanban card; pin
+247f9a25 == live head) → Status: NO-OP dedup close. PR #1226 CLOSED unmerged
+2026-09-19 (superseded by #1361 per author close comment 5745160243); head
+UNMOVED; our lane's APPROVED review 5190708581 (c03rad0r, commit_id==head,
+2026-09-13T12:49Z, not dismissed) re-verified live this run; consolidated
+CHANGES_REQUESTED 5635730808 (2026-10-24) + two COMMENTED reviews also at this
+head; successor #1361 OPEN at d1a4a647 carries the patch
+(orderSettlementStatusView.ts blob 239a141a byte-identical, re-verified) and
+its review leg runs there (felixfelix-bot REQUEST_CHANGES 5691384997 at
+d1a4a647); #1226 card tree retired (t_68bf065d done, 16 cards archived;
+prior NO-OP closes t_d18bf9c5 + t_62f36501); thread quiescent since
+2026-10-29. Nothing published to GitHub (dead PR — duplicate/AACR noise); no
+new findings possible (all 9+ prior issues public on the thread). Gate 2.5:
+not dispatched — no draft, no verdict claimed. Gate state prs.1226 refreshed
+(last_checked + re-fire note; backup .bak-1226refire; 50→50 keys, sibling 1291
+intact) → Files touched:
+`artifacts/pr1226_refire_20261128/{REPORT.md,PROGRESS.md}`,
+`artifacts/pr1226_refire_20261128/raw/*.json`, `PROGRESS.md`, `REPORT.md`.
+Reviewed head for the next sweep:
+`247f9a25156832b66559d30648789d80efb9da00`.
+
+Full report for the current task:
+`artifacts/pr1226_refire_20261128/REPORT.md`.
+
+## PR #1291 Review Re-fire NO-OP — 2026-11-28 (prior task)
 
 Finding: re-fired card (task body == t_81c17a8f's body verbatim; that card
 done since 2026-10-01 with a NO-OP result, pin a7ee2453; sibling t_900a58df
