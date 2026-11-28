@@ -52,6 +52,7 @@ The checkout began dirty with unrelated files and another worker later switched 
 - The first `bunx prettier` invocation in this fresh worktree resolved/downloaded a missing dependency and wrote the worktree-local lockfile. That generated lockfile was deliberately excluded; only the five authored evidence files are committed.
 
 - Close-out commit `ce5fc60ba833e9f2bb2e0c2bfc17fb39b95bcc54` was pushed and confirmed by `git ls-remote` as the remote branch tip. The isolated worktree was clean; the final bookkeeping-only commit below records that observed result.
+- Post-handoff verification at 2026-11-28T16:18:31Z: `bun run build` passed in 4129.68ms after linking the existing `node_modules` into this isolated worktree. The first attempt had failed because `tsr` was not installed there. `bun run format` exited 0 but reformatted 81 files, mostly unrelated baseline artifacts; those formatter side effects were reverted. Subsequent `bun run format:check` fails on those 81 pre-existing files. The scoped authored Markdown/JSON check passes, and `python3 -m py_compile artifacts/pr1368_noop_20261128/update_gate_state.py` passes. The only resulting source-control change is formatting-only `raw/preflight.json`, committed as `0188e23f9` and pushed.
 
 ## Remaining
 
