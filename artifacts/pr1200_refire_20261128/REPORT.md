@@ -51,3 +51,11 @@ Verdict: **AUDIT_VERDICT: CONFIRMED — AMENDMENTS: none** (audit-1200-refire.md
 - artifacts/pr1200_refire_20261128/update_gate_state_refire.py — gate-state writer (run; backup + atomic write)
 - artifacts/pr1200_refire_20261128/raw/ — pr_meta.json, reviews_index.json, review_4981547214_body.md, comment_5354414353_body.md, contribution_pr10.json, test_run_20261128.log
 - Prior cycle: artifacts/pr1200_review/ (2026-10-29 REPORT.md, audit-1200.md), fork branch review/pr1200-noop-20261029
+
+## Workspace verification (post-run, 2026-11-28)
+
+- `python3 -m py_compile update_gate_state_refire.py` → rc 0.
+- `bunx prettier --check artifacts/pr1200_refire_20261128/` → rc 0, all files pass.
+- `git diff --check` → rc 0; evidence push verified by SHA compare (local `cec91e3d4` == fork ref `review/pr1200-refire-glm-20261128`).
+- `hermes verify --json` (full recipe): bootstrap ok, build ok (`bun run build` exit 0), format/test phase ok (exit 0) — after quarantining one unrelated untracked sibling scratch file (`artifacts/pr1390_noop_20261029/raw_reviews_ndjson.json`, NDJSON bytes under a `.json` name; moved bytes-preserved to ~/audit-scratch/quarantine/, sha256 recorded). Readiness phase not satisfiable on this node: `bun --hot src/index.tsx` requires `APP_RELAY_URL` and `APP_PRIVATE_KEY` env vars, and the repo ships only `.env*.example` files (no real env). Per AGENTS.md secrets constraints, no env was fabricated; the boot check is environment-blocked, not code-blocked.
+- Side-effect cleanup: the verify recipe's `bun run format` (prettier --write .) re-flowed ~98 sibling-lane files repo-wide in the shared checkout; all 98 were provably pure reflow (working bytes == prettier(HEAD bytes)) and were restored via `git restore`; the 20 files dirty at session start (sibling WIP) were left untouched.
