@@ -1,101 +1,96 @@
-# REPORT — PR #1226 Retirement Reverification (2026-11-28)
+# REPORT — PR #1284 review re-fire at 22a1cebd — NO-OP dedup close (2026-11-28)
+
+Card: plebeian-pr-reviews:t_0994ac50 — "Review PR #1284: feat(config):
+self-hosting instance configuration foundation (hkarani, base auctions)" —
+assignee worker-reviewer-kimi (me). Status `done` since 2026-10-01 (NO-OP
+close by this lane). Re-fired 2026-11-28 with the identical pinned head
+`5963fc77` and the identical 2026-09-13 live-check text.
 
 ## Result
 
-**Decision remains (A): retire the tree. It was already retired on 2026-10-29; this run is a verified no-op.**
+**NO-OP dedup — the review-of-record at the merged head already exists and
+stands; nothing re-published.** The card's premise ("we have no review at the
+CURRENT tip") was false when the card was created and is false now:
 
-The previous worker archived 16 cards on `plebeian-pr-reviews`, including the four cards this dispatch explicitly requested: `t_54658dfb`, `t_2aefcf2f`, `t_219a189a`, and `t_54b4f69d`. Operator-action card `t_68bf065d` is `done`. No board or GitHub writes were needed or performed in this run.
+- Task step 1 (re-verify the head): live head is `22a1cebd`, not the card
+  pin `5963fc77`. The PR **MERGED 2026-09-25T12:32:41Z** (merge commit
+  `a3a76b6c`, merged by `hkarani`, base `auctions`), so the tip is final.
+- Our account's review already stands at that exact head: felixfelix-bot
+  review **5317551633** (COMMENTED, `commit_id == 22a1cebd`,
+  2026-09-25T12:23:35Z — 9 minutes before the merge, ~20K-char delta review
+  covering R-A/R-B/R-C). It supersedes our reviews at `61f6d307`
+  (felixfelix-bot 5219592081 + c03rad0r APPROVED 5220998136).
+- The card pin `5963fc77` is **not an ancestor** of the head — the branch was
+  rewritten mid-review (the #1313 merge commit was replaced by ordinary
+  commit `67a76087`; `rev-list 61f6d307...22a1cebd` = 12/230). The card's
+  2026-09-13 "live check" snapshot is 2.5 months stale.
+- Review coverage at the current tip therefore exists; the merged-PR
+  obligation is discharged. A second review on a merged PR is duplicate
+  noise (AACR) and cannot change any outcome. Nothing was posted to
+  PlebeianApp/market.
 
-## Live Verification
+## Live re-verification this run (2026-11-28)
 
-### GitHub
+- `gh api .../pulls/1284` → state closed/merged, head `22a1cebd`,
+  `updated_at` frozen at 2026-09-25T15:54:31Z.
+- `gh api .../pulls/1284/reviews` → 10 reviews; the only one at
+  `22a1cebd` by our accounts is 5317551633 (felixfelix-bot, COMMENTED).
+- Lineage (local git): `merge-base --is-ancestor 5963fc77 22a1cebd` → NO;
+  `merge-base --is-ancestor a3a76b6c origin/auctions` → YES (tip `6be7496cc`).
+- CI at head: 7 check-runs success (unit-integration, e2e-grep, prettier,
+  footprint, instance-literals, security-scan, auctions-surface) +
+  e2e-full skipped.
+- Zero post-review activity: no reviews after 2026-09-25T12:23:35Z; last
+  issue comment is our post-merge note 5835344809 (which converted the
+  round-3 findings into open issues #1392-#1395, maintainer-owned).
 
-`gh pr view 1226 --repo PlebeianApp/market` returned:
+## First-party citation re-check
 
-- State: `CLOSED`; closed at `2026-09-19T20:43:54Z`.
-- Draft: `true`; merged at: `null`.
-- Head: `247f9a25156832b66559d30648789d80efb9da00`.
-- Review requests: `[]`.
-- Aggregate review decision: `APPROVED`; this is not evidence that the latest review was an approval.
+All `file:line` citations of review 5317551633 re-resolved at the head via
+`git show 22a1cebd:<path>` — setup.tsx `ensureOwnerSigner` client-side gate
+(R-A), ImageUploader compact-mode missing server selector + nostrcheck.me
+default (R-C), R-B zero-test-coverage greps (empty), CI greps and seed
+assumptions — all verified. Bonus: `instance-config.ts:101`
+`optionalBoolean` now trims, confirming the #1313 finding-3 fix is in-tree.
 
-`gh api repos/PlebeianApp/market/pulls/1226/reviews` independently confirmed these already-public reviews at that head:
+## Actions taken
 
-- `5591466473`, `COMMENTED`, 2026-10-20T20:42:50Z.
-- `5591468909`, `COMMENTED`, 2026-10-20T20:43:00Z.
-- `5635730808`, `CHANGES_REQUESTED`, 2026-10-24T00:09:49Z. This is the consolidated correctness/security verdict: https://github.com/PlebeianApp/market/pull/1226#pullrequestreview-5635730808
+1. Raw evidence snapshotted → `artifacts/pr1284_refire_20261128/raw/`
+   (pr_meta.json, reviews.json, review_5317551633.json, checkruns_head.json).
+2. Gate state `prs.1284` refreshed: backup `.bak_t_0994ac50_20261128`,
+   `last_reviewed_sha == 22a1cebd…` re-asserted, `last_checked` =
+   2026-11-28T17:59:33Z, re-fire note prepended (fresh json.load +
+   os.replace; 50 prs keys preserved, post-write assert).
+3. Re-fire section appended to the durable artifact
+   `~/reports/reviews/plebeian-pr-reviews-t_0994ac50-kimi.md`.
+4. Kanban comment posted on `t_0994ac50` (card body immutable post-close;
+   comments are the only writeback).
+5. Evidence committed and pushed to the fork evidence branch.
 
-The successor #1361 remains open and non-draft at `d1a4a647ddb87dfeb90f00de3cbb33c4d42d5285`. The prior report records its corresponding re-verified review as `5691384997`.
+## GitHub writes: NONE to PlebeianApp/market (deliberate)
 
-### Board
+Task step 5 (reply in-thread) has no target — zero reviewer comments arrived
+after our 2026-09-25 review; the in-thread items our review answered were
+converted to issues #1392-#1395 by the post-merge note. The dispatch freeze
+was respected untouched.
 
-All 16 nonterminal cards archived by the prior worker remain `archived`; none has been reactivated. In particular:
+## Loop note
 
-| Card         | Role            | Live status |
-| ------------ | --------------- | ----------- |
-| `t_54b4f69d` | review root     | archived    |
-| `t_719e6be2` | context         | archived    |
-| `t_54658dfb` | correctness     | archived    |
-| `t_2aefcf2f` | security        | archived    |
-| `t_219a189a` | reconcile/post  | archived    |
-| `t_68bf065d` | operator action | done        |
+Fourth cycle on this PR: 2026-09-12 review at pin + contrib PR #1313 →
+2026-09-16/17 reviews + approval at 61f6d307 → 2026-09-25 delta review at
+merged head → 2026-10-01 NO-OP close (prs.1284 key written — root cause of
+the 13-card churn) → 2026-10-29 duplicate-publish NO-OP → this re-fire,
+closed by documentation. The state key has pointed at the merged head since
+2026-10-01; whatever re-fired this dispatch is upstream of the card
+(scheduler re-queue on freeze lift), not missing evidence.
 
-The other 11 archived cards are `t_0fb86800`, `t_173c0c00`, `t_39a83ab3`, `t_4d410c55`, `t_508d64b1`, `t_70ba64ac`, `t_8452b87b`, `t_a32200ac`, `t_bb035076`, `t_bc593435`, and `t_fe2daa8b`. `t_62f36501` and `t_d18bf9c5` remain `done`, as intended. Full machine-readable status output is in `artifacts/pr1226_retire/reverification_20261128_cards.json`.
+## Remaining steps
 
-The original retirement's Git history is present locally and on the bot fork:
+None. Full report with the complete citation table:
+`artifacts/pr1284_refire_20261128/REPORT.md`.
 
-- `7a3ab2068`: decision, evidence, and 16-card retirement record.
-- `49f94b7b1`: full report and zero-write attestation.
-- `1e1ecabc7`: full report mirrored under `artifacts/pr1226_retire/`.
-- `git ls-remote fork refs/heads/review/pr1272-noop-20261029` returned `1e1ecabc72f42fb0b200df9b22c583b487f0ba0a`.
-
-## Correction to the Dispatch Premises
-
-The original prompt is stale in more than its card statuses:
-
-1. The claimed `attachments/t_719e6be2/pr1226-reviewer-brief.md` (29,395 B) was not present when retirement was evaluated. The prior worker recorded zero matching task-attachment rows and no matching file in its filesystem search.
-2. The tree contained 19 cards, not five. Retiring only the four requested cards plus context would have left other #1226 cards live.
-3. A consolidated verdict was not a future maintainer-trust cost. It had already been posted on 2026-10-24 as review `5635730808`.
-
-The prior worker did not rely on the missing brief. It verified retention through the public #1226 review, the successor #1361 review, and `artifacts/pr1226_review/verdict_1361.md`. This makes option (B) redundant and option (C) unnecessary. Option (A) remains correct.
-
-## Actions in This Run
-
-1. Loaded the PR-verification and Hermes/kanban workflow guidance.
-2. Inspected git status and existing artifacts before making changes.
-3. Re-read live PR #1226 metadata and the relevant public review records.
-4. Read all 19 #1226 card records individually through `hermes kanban show --json`, including the completed operator action.
-5. Confirmed the original retirement commits and fork remote ref.
-6. Wrote a fresh machine-readable card-state snapshot and full verification report. No code was changed.
-7. Committed and pushed the isolated documentation evidence to the bot-owned fork.
-
-Two attempts to parse the full `kanban list --archived --json` response failed because that response was not valid JSON. This did not block verification: per-card `show --json` succeeded for all 19 records and is the evidence used above.
-
-## Verification and Delivery
-
-- `git diff --check`: passed for the evidence commit.
-- Scoped Prettier check on the new evidence and root `PROGRESS.md`: passed.
-- `bun run format:check`: failed on the existing repository-wide baseline. It reports many pre-existing artifact warnings and a parse error in unrelated `artifacts/pr1390_noop_20261029/raw_reviews_ndjson.json` (NDJSON content under a `.json` extension). The two new evidence files were subsequently formatted and pass the scoped check. No unrelated files were reformatted.
-- Evidence commit observed: `7b0516499187c856baaa8d4be0408dfcc8a3a06c` (`docs(pr1226): verify completed review-tree retirement`).
-- Push observed: `1eefd3c90..7b0516499` to `fork/review/pr1368-noop-kimi-20261128`.
-- Read-back observed: `git ls-remote fork refs/heads/review/pr1368-noop-kimi-20261128` returned exactly `7b0516499187c856baaa8d4be0408dfcc8a3a06c`.
-- No application tests or build run: documentation-only task, with no application-code change.
-
-## Safety and Scope
-
-- Board mutations in this run: **zero**.
-- GitHub mutations in this run: **zero**. No comment, review, PR, merge, close, label, or workflow action. The authorized fork-branch push is the only remote write.
-- No archive purge was used. Existing archives retain comments, results, and run history.
-- `market t_c9b109fb` is a separate fix-leg card on another board and was not inspected or changed in this run. The prior report flags it for a separate operator decision.
-- Unrelated existing worktree modifications are left untouched. The original root `REPORT.md` belonged to the completed PR #1412 task and was replaced only for this dispatch's required worktree-root handoff; its content remains in commit `1eefd3c90`.
-
-## Files
-
-- `artifacts/pr1226_retire/REVERIFICATION_20261128.md` — detailed verification report in the evidence commit.
-- `artifacts/pr1226_retire/reverification_20261128_cards.json` — live board evidence.
-- `artifacts/pr1226_retire/PROGRESS_20261128.md` — compact handoff summary.
-- `PROGRESS.md` — worktree-root progress record for this dispatch.
-- `REPORT.md` — this full worktree-root report.
-
-## Remaining Steps
-
-None for the requested PR #1226 review-tree retirement. Any decision about the separate `market t_c9b109fb` fix leg is outside this dispatch.
+reviewer_model: kimi-k3
+review_tier: tier/review-kimi
+at_head_review_url: https://github.com/PlebeianApp/market/pull/1284#pullrequestreview-5317551633
+reviewed_head_sha: 22a1cebd647c6b59d929725f5d288a8c4326a4ce
+tags: docs, no-code
