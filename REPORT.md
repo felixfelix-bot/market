@@ -51,6 +51,8 @@ The checkout began dirty with unrelated files and another worker later switched 
 - Final live read-back: PR #1368 remains MERGED at the pinned head; review 5259190225 remains COMMENTED at that head and its body contains both `**APPROVED**` and `glm-5.3`. Manager gate state still has the matching SHA.
 - The first `bunx prettier` invocation in this fresh worktree resolved/downloaded a missing dependency and wrote the worktree-local lockfile. That generated lockfile was deliberately excluded; only the five authored evidence files are committed.
 
+- Close-out commit `ce5fc60ba833e9f2bb2e0c2bfc17fb39b95bcc54` was pushed and confirmed by `git ls-remote` as the remote branch tip. The isolated worktree was clean; the final bookkeeping-only commit below records that observed result.
+
 ## Remaining
 
-1. Commit and push this close-out edit; verify the second remote SHA. No review, code, test, or detector work remains.
+None. Review coverage, detector state, code inspection, evidence commit, and push are complete. The final bookkeeping-only commit records this status; no review, code, test, or detector work remains.

@@ -15,7 +15,7 @@ finding -> status -> files touched
 - [verified] Inspected actual 27-file delta and independently confirmed admission/feed/bidder/order paths and the one existing non-blocking nit -> no new findings -> /home/c03rad0r/worktrees/pr1368-evidence-kimi/artifacts/pr1368_noop_20261128/PROGRESS.md
 - [verified] Gate state already has matching last_reviewed_sha; manager reviews_by_us_at=true and needs_review=false -> preserved SHA; evidence note refreshed with backup and atomic replace -> manager state, /home/c03rad0r/worktrees/pr1368-evidence-kimi/artifacts/pr1368_noop_20261128/update_gate_state.py
 - [verified] Scoped Prettier and diff checks passed; another worker switched the original shared branch -> moved only the five scoped evidence files to isolated worktree /home/c03rad0r/worktrees/pr1368-evidence-kimi on review/pr1368-evidence-kimi-20261128 -> first commit 330e23daee300fc4007be2927373f3cf17651994 pushed and confirmed by git ls-remote at 2026-11-28T16:13:38Z
-- [verified] Final GitHub read-back: PR MERGED at the pinned head; review 5259190225 COMMENTED at that head with APPROVED and glm-5.3 in body; detector needs_review=false -> no duplicate publication -> final close-out commit/push in progress
+- [verified] Close-out commit ce5fc60ba833e9f2bb2e0c2bfc17fb39b95bcc54 pushed and confirmed as remote tip; isolated worktree clean -> review coverage, detector state, code inspection, evidence commit and push complete; final bookkeeping-only edit only -> /home/c03rad0r/worktrees/pr1368-evidence-kimi/REPORT.md
 
 2026-10-29T10:47:30Z · worker-reviewer-glm · PR #1409 review (fleet offload, gate1 glm + gate2 kimi)
 
