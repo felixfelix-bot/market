@@ -1,42 +1,57 @@
-# REPORT — PR #459 review re-fire at db60d4d7 — NO-OP dedup close (2026-11-28)
+# REPORT — PR #1413 `instance-literals` CI unblock — NO-OP (2026-12-20)
 
-Full report: `artifacts/pr459_noop_20261128/REPORT.md`.
+Full report: `artifacts/pr1413_noop_20261220/REPORT.md`.
 
-Fleet-offload review dispatch (reviewer:glm gate2:ds) for PR #459
-"feat: add Open Graph meta tags for product social previews" (BenGWeeks),
-brief pin `db60d4d7ec896944e79ed2734f42b7ec670a156e`.
+Fleet-offload dispatch (external author hkarani): unblock CI on PR #1413
+"feat:cms spike", failing check `instance-literals`. Head
+`f9265c6326980bace998dbe31d18e41da1b3909d`.
 
-The premise "review this head and post a review" is already satisfied:
+The premise "diagnose and post a fix" is already satisfied, and the PR is
+closed — so this run made **zero GitHub writes**.
 
-- The live head IS the pin (compare identical, ahead:0 behind:0); PR OPEN,
-  reviewDecision REVIEW_REQUIRED, labels Needs Refresh / rebase-needed /
-  more-than-1-month-behind.
-- The lane's review-of-record stands at the exact live head: felixfelix-bot
-  review **5695870945** (CHANGES_REQUESTED, commit_id == head, 2026-10-29,
-  body cites the head SHA; 2 BLOCK + 2 RISK + 2 INFO + 2 NIT). Per the fleet
-  rule a felixfelix-bot review at the live head IS the review-of-record:
-  dedup, never re-post. Zero GitHub writes this run.
-- Re-verified first-hand this run (not carried from the record): both
-  blockers hold at head bytes — `useDocumentMeta` at
-  products.$productId.tsx:390 after early returns :258/:267/:289
-  (rules-of-hooks crash on direct-link); the head commit's price/currency
-  guard :117 dead code (:231 price → `0`, :396 currency → `'SATS'`, unpriced
-  products advertise "0 SATS"). Superseder #1232 MERGED 2026-09-14; branch
-  826 commits behind master, 1 conflict in the same file; maintainer
-  maxime-tt recommends closing in favor of #1232.
-- Thread quiescent: zero events after 2026-08-30, zero reviews after ours,
-  zero comments after 2026-09-17; CI at head = a single prettier pass.
+- Finding CONFIRMED first-hand at the head, not carried from the earlier
+  report: a clean `git archive` extract of `f9265c63` makes
+  `scripts/check-instance-literals.sh` exit 1 with `76 occurrence(s)
+(baseline: 71)` / `::error::ADR-018 instance-literal footprint increased from
+71 to 76.` The five additions are 1x `Plebeian Market` in
+  `src/config/storefrontThemes.ts` and 2x `plebeian-market` in each of
+  `src/queries/nip05.tsx` and `src/queries/vanity.tsx`.
+- Exact fix (unchanged from what was published): make the default theme
+  description instance-neutral, and replace the four
+  `handlerId || 'plebeian-market-handler'` fallbacks with
+  `handlerId || DEFAULT_INSTANCE_CONFIG.handlerId` imported from
+  `@/lib/instance-config`. `DEFAULT_INSTANCE_CONFIG.handlerId` is
+  `'plebeian-market-handler'` (`src/lib/instance-config.ts:80`), so behavior is
+  identical and the guard returns to 71. Do not raise the baseline.
+- Already delivered by this lane on 2026-11-28, before this run: diagnostic
+  comment **7242605052** (check name + exact fix) and fenced-diff patch
+  fallback **7242663126**. Per the fleet dedup rule, no re-post.
+- PR is **CLOSED** (2026-12-11T14:00:58Z, ChiefmonkeyArt, not merged) and head
+  branch `feat/cms-spike` was deleted at 14:01:14Z; `git ls-remote origin
+refs/heads/feat/cms-spike` returns empty and only `refs/pull/1413/head`
+  survives. The brief's `hkarani:<headRef>` target never existed — the head
+  always lived in `PlebeianApp/market` — and a cross-fork PR cannot target a
+  deleted branch.
+- No write credentials in this environment, verified rather than assumed: `gh
+auth status` reports the stored felixfelix-bot token invalid (both
+  `oauth_token`s → API 401), `git push --dry-run` is rejected by all three
+  remotes (`origin`, `c03rad0r`, `fork`) with "Invalid username or token", and
+  an unauthenticated comment POST returns 401. No hook bypass was attempted.
+- Re-validated the published patch instead of trusting it: it applies cleanly
+  (`patch -p1`, 3/3 files, no fuzz or rejects) to a fresh extract of the head
+  and takes the guard to `71 occurrence(s) (baseline: 71)` / `OK`.
+- Sibling failures at the same head, explicitly out of this card's scope:
+  `footprint` (NDK imports 147→150, a separate ADR-0002 guard, reproduced
+  locally) and `e2e-grep` (failed at the "Install Playwright browsers" step —
+  CI infrastructure, not code). `prettier`, `unit-integration`,
+  `security-scan`, `auctions-surface` passed; `e2e-full` was skipped.
 
-Gate state `prs.459` (home:
-`~/.hermes/profiles/manager/state/plebeian-pr-review-state.json`) already
-carries `last_reviewed_sha` == live head from the 2026-10-29 run; refreshed
-`last_checked` → 2026-11-28T20:46:14Z + NO-OP note this run (backup +
-atomic replace + read-back). GATE 2.5 not re-dispatched: no new draft, no
-new verdict claimed; the prior run's cold audit (CONFIRMED_W_AMENDMENTS,
-disclosed same-family delegate; worker-reviewer-ds profile absent on node)
-stands.
+Evidence: `artifacts/pr1413_noop_20261220/` (guard output at head and after
+patch, slimmed PR/comment/check-run metadata). The earlier patch workspace is
+untouched at `/home/c03rad0r/repos/market-pr1413-ci` (branch
+`ci/pr1413-instance-literals-felixfelix`).
 
-Evidence: `artifacts/pr459_noop_20261128/` (raw live-API JSON, gate-state
-updater), prior run `artifacts/pr459_review/` (published review body
-verbatim, cold-audit workspace), mirror
-`~/reports/reviews/plebeian-pr-reviews-pr459-noop-20261128-glm.md`.
+Nothing further can be done by this worker while the PR is closed. If it is
+ever reopened: apply `artifacts/pr1413-instance-literals.patch`, re-run
+`instance-literals`, then address `footprint` and the `e2e-grep` Playwright
+install failure separately.

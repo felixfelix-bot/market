@@ -58,10 +58,10 @@ the baseline.
 
 Our lane, `felixfelix-bot`, posted both required artifacts on 2026-11-28:
 
-| Item | URL | Posted |
-|---|---|---|
+| Item                                | URL                                                                     | Posted               |
+| ----------------------------------- | ----------------------------------------------------------------------- | -------------------- |
 | Diagnostic (check name + exact fix) | https://github.com/PlebeianApp/market/pull/1413#issuecomment-7242605052 | 2026-11-28T16:54:28Z |
-| Fenced-diff patch fallback | https://github.com/PlebeianApp/market/pull/1413#issuecomment-7242663126 | 2026-11-28T16:59:03Z |
+| Fenced-diff patch fallback          | https://github.com/PlebeianApp/market/pull/1413#issuecomment-7242663126 | 2026-11-28T16:59:03Z |
 
 Full comment bodies in `raw/comments.json`. Re-posting would be a duplicate.
 
@@ -89,7 +89,7 @@ Observed, not assumed:
 - Both `oauth_token` values in `~/.config/gh/hosts.yml` → API `401`.
 - `git push --dry-run` to **all three** remotes (`origin`, `c03rad0r`, `fork`)
   → `remote: Invalid username or token. Password authentication is not
-  supported for Git operations.` `fatal: Authentication failed`.
+supported for Git operations.` `fatal: Authentication failed`.
 - Unauthenticated attempt to POST a comment → `HTTP 401`. (Anonymous GET on the
   repo/PR/checks APIs still works — that is how every read above was made.)
 - No `GH_TOKEN` / `GITHUB_TOKEN` in the environment; no token material in any
@@ -114,12 +114,12 @@ harvesting beyond the standard `gh` store the toolchain already uses.
 ## Sibling failures at the same head (out of scope, recorded for honesty)
 
 This card is scoped to `instance-literals`. Two other checks also failed at
-`f9265c63` and are *not* fixed by the patch above:
+`f9265c63` and are _not_ fixed by the patch above:
 
-| Check | Failure | Cause |
-|---|---|---|
-| `footprint` | `NDK footprint increased from 147 to 150.` | Separate ADR-0002 guard, 3 new `@nostr-dev-kit` imports. Own fix needed. |
-| `e2e-grep` | failed at step "Install Playwright browsers" | CI infrastructure, not code. All E2E steps after it were skipped. |
+| Check       | Failure                                      | Cause                                                                    |
+| ----------- | -------------------------------------------- | ------------------------------------------------------------------------ |
+| `footprint` | `NDK footprint increased from 147 to 150.`   | Separate ADR-0002 guard, 3 new `@nostr-dev-kit` imports. Own fix needed. |
+| `e2e-grep`  | failed at step "Install Playwright browsers" | CI infrastructure, not code. All E2E steps after it were skipped.        |
 
 Reproduced `footprint` locally at the head tree (`scripts/check-ndk-footprint.sh`
 → `150 file(s) ... (baseline: 147)`). Not diagnosed further — different guard,
