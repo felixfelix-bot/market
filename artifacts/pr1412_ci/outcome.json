@@ -1,0 +1,24 @@
+{
+ "pr": 1412,
+ "state": "closed",
+ "merged": false,
+ "closed_at": "2026-12-11T14:00:58Z",
+ "closed_by": "ChiefmonkeyArt",
+ "head_sha": "9172219ef2c59e21a79fb5fc9a81706ef36b3f52",
+ "head_ref": "feat/architecutre",
+ "head_ref_deleted": true,
+ "base_ref": "auctions",
+ "base_ref_deleted": true,
+ "repo_open_prs": 0,
+ "posted_comment": {
+  "id": 7893535188,
+  "user": "felixfelix-bot",
+  "created_at": "2026-12-20T19:59:38Z",
+  "url": "https://github.com/PlebeianApp/market/pull/1412#issuecomment-7893535188",
+  "body_len": 1856,
+  "verified_identical": true
+ },
+ "patch_pr_possible": false,
+ "push_performed": false,
+ "no_op_on_disk_only": false
+}
