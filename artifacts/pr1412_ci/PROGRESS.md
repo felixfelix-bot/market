@@ -8,16 +8,16 @@ fleet already shipped the diagnostic comment on 2026-12-20.
 
 Live state re-verified this run (no trust in on-disk artifacts):
 
-| Fact | Value |
-|---|---|
-| state | `closed`, `merged=false`, `closed_at=2026-12-11T14:00:58Z` |
-| head | `feat/architecutre` @ `9172219ef2c5…` (48 commits, 415 files) |
-| head branch | **404 deleted** (`GH /branches/feat/architecutre`) |
-| base branch | `auctions` → **404 deleted** |
-| open PRs in repo | **0** |
-| hkarani open PRs | **none** (1412/1413/1420/1426 all closed) |
-| SDK on master | **absent** (`/contents/sdk/core/index.ts` → 404) |
-| comments | 4 (2 older felixfelix-bot, 1 mine @7893535188, 1 other) |
+| Fact             | Value                                                         |
+| ---------------- | ------------------------------------------------------------- |
+| state            | `closed`, `merged=false`, `closed_at=2026-12-11T14:00:58Z`    |
+| head             | `feat/architecutre` @ `9172219ef2c5…` (48 commits, 415 files) |
+| head branch      | **404 deleted** (`GH /branches/feat/architecutre`)            |
+| base branch      | `auctions` → **404 deleted**                                  |
+| open PRs in repo | **0**                                                         |
+| hkarani open PRs | **none** (1412/1413/1420/1426 all closed)                     |
+| SDK on master    | **absent** (`/contents/sdk/core/index.ts` → 404)              |
+| comments         | 4 (2 older felixfelix-bot, 1 mine @7893535188, 1 other)       |
 
 My prior comment 7893535188 is live and **byte-identical** to the local artifact
 (remote 1872 B incl. trailing newline, local 1871 B; strip-equal = True).
@@ -54,7 +54,7 @@ prescribed fix** instead of restating it. Re-derived independently:
    `src/lib/nostr/ndk-events.ts` and re-export it". `toEncryptingSigner` **never
    existed at base** — it is new in `ndkEncryptingSigner.ts` at head, so "keep"
    is wrong framing. That fuller recipe also **overshoots**: applying it drops
-   the count to **146**, tripping the guard's *decrease* branch and demanding a
+   the count to **146**, tripping the guard's _decrease_ branch and demanding a
    baseline edit that the PR does not need.
 2. The **minimal** fix is a one-line change: point `nip17OrderTransport.ts`
    at the existing seam (`ndk-events.ts`, which already does
@@ -76,6 +76,24 @@ still 404. Nothing pushed to any branch we do not own.
 The second comment was a judgement call: the PR is closed, so it is inert, but the
 wrong recipe carried our bot identity and a future reader would act on it. It is
 scoped to the single wrong item, not a re-diagnosis.
+
+## Verification (post-hoc, requested)
+
+Delta is evidence-only; no `src/`/`contextvm/`/`e2e/`/`scripts/` file touched, so
+the repo's docs-only Safe Checks apply. All PASS:
+
+- `git diff --check` — clean
+- `prettier --check artifacts/pr1412_ci/` — all files conform
+- patch applies with plain `git apply` to pristine `9172219`, guard then
+  reports `147 … (baseline: 147)`, exit 0
+- all artifact JSON parses
+
+`bun run format:check` still exits 1 on **6** files in
+`artifacts/pr1413_noop_20261220/raw/` — another lane's evidence, verified failing
+identically at my starting commit `8025f2dc5`, where the count was **126**. Not
+mine, left alone. Two real fixes came out of checking: `.prettierignore` now
+exempts verbatim posted-comment records, and the patch was regenerated with
+1 line of space-only context so `git diff --check` passes.
 
 ## Files touched
 

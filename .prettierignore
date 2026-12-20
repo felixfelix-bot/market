@@ -2,3 +2,9 @@ node_modules
 dist
 src/components/ui
 build
+
+# Verbatim records of text posted to GitHub. These must stay byte-identical to
+# what a reviewer will read on the PR, so they are not reformatted.
+artifacts/**/posted_comment_*.md
+artifacts/**/correction_comment.md
+artifacts/**/comment.md

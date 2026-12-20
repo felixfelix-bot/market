@@ -2,10 +2,8 @@ diff --git a/src/lib/orders/nip17OrderTransport.ts b/src/lib/orders/nip17OrderTr
 index 303d4443a..41d5634a1 100644
 --- a/src/lib/orders/nip17OrderTransport.ts
 +++ b/src/lib/orders/nip17OrderTransport.ts
-@@ -1,5 +1,5 @@
+@@ -1,3 +1,3 @@
  /** @deprecated Import NIP-17 order transport from `@sdk/commerce/messaging`. */
 -import type { NDKSigner } from '@nostr-dev-kit/ndk'
 +import type { NDKSigner } from '../nostr/ndk-events'
  import type { Event } from 'nostr-tools'
- import {
- 	publishNip17OrderTransportMessage as sdkPublishNip17OrderTransportMessage,

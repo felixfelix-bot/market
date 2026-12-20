@@ -17,12 +17,12 @@ prescribed fix**. All eight factual claims held. The one thing that did not was
 
 ## What was shipped to GitHub
 
-| Action | Detail |
-|---|---|
-| Comment (new) | [7893876994](https://github.com/PlebeianApp/market/pull/1412#issuecomment-7893876994) — correction to the footprint fix recipe, with a tested 1-line diff |
-| Comment (pre-existing) | 7893535188 — verified live and byte-identical to its artifact; content re-derived and confirmed |
-| PR state after | `state=closed`, `merged=false`, `closed_at=2026-12-11T14:00:58Z`, `head sha 9172219ef2` — **all unchanged**; comments 4 → 5 (only my new one) |
-| Head branch after | still 404 deleted (not recreated) |
+| Action                 | Detail                                                                                                                                                    |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Comment (new)          | [7893876994](https://github.com/PlebeianApp/market/pull/1412#issuecomment-7893876994) — correction to the footprint fix recipe, with a tested 1-line diff |
+| Comment (pre-existing) | 7893535188 — verified live and byte-identical to its artifact; content re-derived and confirmed                                                           |
+| PR state after         | `state=closed`, `merged=false`, `closed_at=2026-12-11T14:00:58Z`, `head sha 9172219ef2` — **all unchanged**; comments 4 → 5 (only my new one)             |
+| Head branch after      | still 404 deleted (not recreated)                                                                                                                         |
 
 Every write went through **x280**, which holds the only live `felixfelix-bot`
 session. Nothing was pushed to `feat/architecutre`, `auctions`, or any hkarani ref.
@@ -58,7 +58,7 @@ Set delta **+2 / −1**:
 
 **The published fix recipe was wrong.** I applied it verbatim (move
 `toEncryptingSigner` into `ndk-events.ts` + re-export, and repoint
-`nip17OrderTransport.ts`): result **146**, guard exit 0 — but via the *decrease*
+`nip17OrderTransport.ts`): result **146**, guard exit 0 — but via the _decrease_
 branch, which instructs you to lower `scripts/ndk-baseline.txt`. That is churn
 the PR does not need, and it is not what a fix should do.
 
@@ -89,13 +89,13 @@ Secondary wording error corrected: `toEncryptingSigner` **did not exist at base
 
 Counts re-derived from the real job log (`raw/logs/unit-integration.log`):
 
-| Count | Specifier |
-|---|---|
-| 23 | `applesauce-loaders/loaders` |
-| 17 | `@sdk/core/nostr/eventLike` |
-| 5 | `applesauce-common/helpers/gift-wrap` |
-| 2 | `@sdk/core/nostr/nip17Relays` |
-| 1 | `applesauce-common/helpers/relay-list` |
+| Count | Specifier                              |
+| ----- | -------------------------------------- |
+| 23    | `applesauce-loaders/loaders`           |
+| 17    | `@sdk/core/nostr/eventLike`            |
+| 5     | `applesauce-common/helpers/gift-wrap`  |
+| 2     | `@sdk/core/nostr/nip17Relays`          |
+| 1     | `applesauce-common/helpers/relay-list` |
 
 Head `package.json` declares only `applesauce-core`, `-relay`, `-signers` —
 **no `applesauce-common`, no `applesauce-loaders`**. And `sdk/core/nostr/` does
@@ -111,7 +111,7 @@ alone leaves the suite red.
 `[warn] Code style issues found in 99 files` — distribution **93 `sdk/` + 6
 `method/`**, matching the comment. All are files this PR adds.
 
-Counting caveat worth recording: `prettier.log` embeds ANSI escapes *inside* the
+Counting caveat worth recording: `prettier.log` embeds ANSI escapes _inside_ the
 `[warn]` marker, so `grep -c '[warn] sdk/'` returns 0 and a naive
 `grep -oE 'sdk/[^ ]*\.ts'` returns 84 (it silently drops the `.md` files under
 `method/`). You must strip `\x1b\[[0-9;]*[A-Za-z]` before counting. I initially
@@ -125,6 +125,49 @@ recipe carries our bot identity and a future reader would act on it. I posted on
 concise self-correction (7893876994) and kept it to the single wrong item rather
 than restating the diagnosis. No new diagnosis was posted, and nothing was
 duplicated from 7893535188.
+
+## Verification
+
+This delta is **evidence artifacts only** — no file under `src/`, `contextvm/`,
+`e2e/`, or `scripts/` is touched (`git diff --name-only 8025f2dc5 HEAD` filtered
+to non-`artifacts/pr1412_ci/` paths is empty). So the repo's own Safe Checks for
+docs-only changes apply, not `bun run build`:
+
+| Check               | Command                                    | Result                                                              |
+| ------------------- | ------------------------------------------ | ------------------------------------------------------------------- |
+| Whitespace          | `git diff --check`                         | **PASS** (clean)                                                    |
+| Formatting, my dir  | `prettier --check artifacts/pr1412_ci/`    | **PASS** (all files conform)                                        |
+| Formatting, CI gate | `bun run format:check`                     | **exits 1**, but on 6 pre-existing files outside my dir (see below) |
+| Patch applies       | `git apply` on pristine `9172219` worktree | **PASS** — plain apply, no flags                                    |
+| Guard after patch   | `bash scripts/check-ndk-footprint.sh`      | **PASS** — `147 … (baseline: 147)`, exit 0                          |
+| JSON validity       | `json.load` on all artifacts               | **PASS**                                                            |
+
+`bun run format:check` residual failure is **pre-existing and not mine**: at my
+starting commit `8025f2dc5` it already failed on **126** unformatted artifact
+files. It now fails on **6**, all in `artifacts/pr1413_noop_20261220/raw/` (a
+different lane's evidence), which I verified fail identically at `8025f2dc5` —
+so I left them alone rather than reformatting another lane's records.
+
+Two fixes came out of running these checks:
+
+1. **`.prettierignore`** — the verbatim records of posted comments
+   (`comment.md`, `posted_comment_*.md`, `correction_comment.md`) are exempted.
+   Prettier rewrites `*decrease*` → `_decrease_`; harmless in Markdown, but it
+   silently breaks a byte-identity claim about text a reviewer reads on GitHub.
+   A faithful record should stay faithful. The already-committed
+   `posted_comment_7893535188.md` was in this same state.
+2. **Patch context** — `minimal-footprint-fix.patch` was regenerated with 1 line
+   of context. The original had 3 lines, one of which is a tab-indented
+   continuation (`\tpublishNip17OrderTransportMessage…`), so the stored diff
+   tripped `git diff --check`'s "space before tab" check on its _context_ marker.
+   `-U0` would have avoided that too but needs `git apply --unidiff-zero`, which
+   is friction for whoever applies it; 1 line of space-only context applies with
+   plain `git apply` and is clean.
+
+Not run, deliberately: `bun run build` / unit tests. They cannot exercise this
+delta (no source changed), and this checkout carries 118 unrelated modified files
+from other lanes, so any failure would be noise about someone else's work. Say
+the word if you want them run anyway.
 
 ## Auth / access
 
