@@ -1,24 +1,68 @@
 {
  "pr": 1412,
+ "title": "feat: sdk port",
+ "author": "hkarani",
+ "repo": "PlebeianApp/market",
  "state": "closed",
  "merged": false,
  "closed_at": "2026-12-11T14:00:58Z",
- "closed_by": "ChiefmonkeyArt",
  "head_sha": "9172219ef2c59e21a79fb5fc9a81706ef36b3f52",
  "head_ref": "feat/architecutre",
+ "head_ref_repo": "PlebeianApp/market",
  "head_ref_deleted": true,
  "base_ref": "auctions",
  "base_ref_deleted": true,
  "repo_open_prs": 0,
- "posted_comment": {
+ "author_open_prs": 0,
+ "sdk_on_master": false,
+ "pass": "verification (2nd pass, same lane)",
+ "prior_comment": {
   "id": 7893535188,
   "user": "felixfelix-bot",
   "created_at": "2026-12-20T19:59:38Z",
-  "url": "https://github.com/PlebeianApp/market/pull/1412#issuecomment-7893535188",
-  "body_len": 1856,
-  "verified_identical": true
+  "body_len": 1872,
+  "verified_identical_to_artifact": true,
+  "all_claims_verified": true,
+  "fix_recipe_was_wrong": true
  },
+ "correction_comment": {
+  "id": 7893876994,
+  "user": "felixfelix-bot",
+  "created_at": "2026-12-20T20:21:50Z",
+  "url": "https://github.com/PlebeianApp/market/pull/1412#issuecomment-7893876994",
+  "body_len": 1559,
+  "verified_identical_to_artifact": true,
+  "contains_patch_diff": true
+ },
+ "comments_before": 4,
+ "comments_after": 5,
  "patch_pr_possible": false,
- "push_performed": false,
- "no_op_on_disk_only": false
+ "patch_pr_blocker": "target branch feat/architecutre deleted (404); no open hkarani PR to target instead",
+ "push_to_foreign_branch": false,
+ "verified_fix": {
+  "file": "src/lib/orders/nip17OrderTransport.ts",
+  "change": "import NDKSigner from '../nostr/ndk-events' instead of '@nostr-dev-kit/ndk'",
+  "lines_changed": 1,
+  "footprint_after": 147,
+  "baseline": 147,
+  "guard_exit": 0,
+  "baseline_edit_required": false,
+  "typecheck_errors_before": 381,
+  "typecheck_errors_after": 381,
+  "patch_artifact": "artifacts/pr1412_ci/minimal-footprint-fix.patch"
+ },
+ "published_recipe_rejected": {
+  "recipe": "move both NDK imports onto ndk-events.ts",
+  "footprint_after": 146,
+  "guard_exit": 0,
+  "problem": "trips guard decrease branch; demands lowering scripts/ndk-baseline.txt (churn)",
+  "also_wrong": "toEncryptingSigner did not exist at base 6be7496cc2, so 'keep it in ndk-events.ts' is wrong framing"
+ },
+ "evidence": {
+  "branch": "review/pr459-noop-glm-20261128",
+  "remote": "felixfelix-bot/market",
+  "remote_sha": "fb36fab46f42eda5a72f3e9da9ea66c5195c65ab",
+  "local_sha": "fb36fab46f42eda5a72f3e9da9ea66c5195c65ab",
+  "verified_via": "gh api branch readback + contents readback (3129 B match)"
+ }
 }

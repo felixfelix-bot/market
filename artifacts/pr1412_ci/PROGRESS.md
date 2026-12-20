@@ -64,13 +64,18 @@ prescribed fix** instead of restating it. Re-derived independently:
 
 Patch captured at `artifacts/pr1412_ci/minimal-footprint-fix.patch`.
 
-## Blocked
+## GitHub writes made this pass
 
-Cannot post the refinement to GitHub: this node's `gh` token is invalid (401) and
-OpenBao is down; the live `felixfelix-bot` session is only on `x280`. Posting on a
-**closed** PR to re-correct a comment already published there was judged not worth
-a second unsolicited comment — the corrections are recorded here and in
-`REPORT.md` for the operator instead.
+One new comment, [7893876994](https://github.com/PlebeianApp/market/pull/1412#issuecomment-7893876994)
+— a self-correction of the footprint fix recipe, with the tested 1-line diff.
+Body verified byte-identical on readback (1559 vs 1558 B = trailing newline).
+PR state after: `closed`, `merged=false`, `closed_at=2026-12-11T14:00:58Z`,
+head sha `9172219ef2` — all unchanged; comments 4 → 5 (only mine); head branch
+still 404. Nothing pushed to any branch we do not own.
+
+The second comment was a judgement call: the PR is closed, so it is inert, but the
+wrong recipe carried our bot identity and a future reader would act on it. It is
+scoped to the single wrong item, not a re-diagnosis.
 
 ## Files touched
 
@@ -78,3 +83,5 @@ a second unsolicited comment — the corrections are recorded here and in
 - `artifacts/pr1412_ci/REPORT.md` — full report (rewritten this pass)
 - `artifacts/pr1412_ci/minimal-footprint-fix.patch` — the tested 1-line fix
 - `artifacts/pr1412_ci/verification-pass.md` — claim-by-claim audit table
+- `artifacts/pr1412_ci/correction_comment.md` — text of the posted correction
+- `artifacts/pr1412_ci/outcome.json` — machine-readable outcome

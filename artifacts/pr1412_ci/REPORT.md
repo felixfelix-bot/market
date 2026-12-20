@@ -1,63 +1,52 @@
-# PR #1412 CI unblock — REPORT
+# PR #1412 CI unblock — REPORT (verification pass)
 
-- **PR:** [PlebeianApp/market#1412](https://github.com/PlebeianApp/market/pull/1412) "feat: sdk port" by `hkarani`
-- **Head examined:** `9172219ef2c59e21a79fb5fc9a81706ef36b3f52` (`PlebeianApp:feat/architecutre` → `PlebeianApp:auctions`)
+- **PR:** [PlebeianApp/market#1412](https://github.com/PlebeianApp/market/pull/1412) — "feat: sdk port" by `hkarani`
+- **Head examined:** `9172219ef2c59e21a79fb5fc9a81706ef36b3f52` (`feat/architecutre` → `auctions`), 48 commits, 415 files
 - **Worker:** worker-reviewer-kimi, fleet offload from `c03rad0r-DQ05proplus`
 - **Date:** 2026-12-20
+- **Status:** DONE — comment-only. No patch PR possible. No push to any branch we do not own.
 
-## Outcome
+## TL;DR
 
-**Commented. No patch PR. No push to any branch.** The comment is live and verified:
-<https://github.com/PlebeianApp/market/pull/1412#issuecomment-7893535188>
+The brief was stale: **#1412 is closed and unmerged, and both its refs are
+deleted.** The fleet already posted a full CI diagnosis on it earlier in this
+same session (`7893535188`). This pass therefore did not re-diagnose — it
+**audited every claim in that published comment and empirically tested its
+prescribed fix**. All eight factual claims held. The one thing that did not was
+**my own fix recipe**, which I proved wrong and corrected in a follow-up comment.
 
-The comment-only path was not a fallback for lack of effort — **step 2 of the brief
-was not executable**, for a reason the brief could not have known: the PR is closed
-and its head branch is deleted, so GitHub has no ref to open a patch PR against.
+## What was shipped to GitHub
 
-## Why the brief was stale
+| Action | Detail |
+|---|---|
+| Comment (new) | [7893876994](https://github.com/PlebeianApp/market/pull/1412#issuecomment-7893876994) — correction to the footprint fix recipe, with a tested 1-line diff |
+| Comment (pre-existing) | 7893535188 — verified live and byte-identical to its artifact; content re-derived and confirmed |
+| PR state after | `state=closed`, `merged=false`, `closed_at=2026-12-11T14:00:58Z`, `head sha 9172219ef2` — **all unchanged**; comments 4 → 5 (only my new one) |
+| Head branch after | still 404 deleted (not recreated) |
 
-The brief describes #1412 as carrying failing CI, which was true on 2026-10-15 when
-those check runs executed. As of this run:
+Every write went through **x280**, which holds the only live `felixfelix-bot`
+session. Nothing was pushed to `feat/architecutre`, `auctions`, or any hkarani ref.
 
-| Fact | Value | How verified |
-|---|---|---|
-| PR state | `closed`, `merged=false` | `GET /pulls/1412` |
-| Closed at / by | `2026-12-11T14:00:58Z` / `ChiefmonkeyArt` | `/pulls/1412`, `/issues/1412/timeline` |
-| Head branch `feat/architecutre` | **deleted** | `GET /branches/feat/architecutre` → 404; `git ls-remote origin` has no such ref; timeline `head_ref_deleted` 14:01:11Z |
-| Base branch `auctions` | **deleted** | `/branches/auctions` → 404; timeline `base_ref_deleted` 14:00:58Z |
-| Open PRs in repo | **0** | `GET /pulls?state=open` → `[]` |
-| SDK on `master` | **absent** | `git cat-file -e origin/master:sdk/core/index.ts` fails |
+## Why step 2 of the brief was not executable
 
-So the work was closed, not landed under another PR and not merged to `master`.
+A fork→PR-head patch PR needs the target ref to exist. Both are gone:
 
-Consequence for step 2: a fork→PR-head patch PR requires the target branch to exist.
-Both the head and base are gone. Per the brief's own fallback, the diagnosis goes into
-the comment instead of a fenced diff — and I state that explicitly in the comment
-rather than implying a patch PR was optional-but-skipped.
+- `GET /branches/feat/architecutre` → **404**
+- `GET /branches/auctions` → **404**
+- `GET /pulls?state=open` → **0**; hkarani has **no** open PR (1412/1413/1420/1426 all closed)
+- `GET /contents/sdk/core/index.ts` → **404** — the SDK never landed on `master`
 
-A second reason a patch PR would have been wrong even with a live branch: **the
-failure set is not fully mechanical.** Two of the three checks contain a code-level
-component (below). Shipping a mechanical patch PR would have produced a green-ish
-diff that still left CI red — which is exactly what happened to #1425.
+There is therefore no branch and no open PR anywhere in this repo to carry a
+patch for this work. Per the brief, the diagnosis goes in the comment, which is
+where it is. This is recorded as a blocker, not a skipped option.
 
-## The three failing checks, verified at head bytes
+## Verified findings (first-hand, this pass)
 
-All three were reproduced locally (worktree at `9172219ef2c5`) or counted directly out
-of the real job logs, not inferred from check names.
+### Footprint — the substantive correction
 
-### 1. `footprint` — reproduced
-
-```
-$ bash scripts/check-ndk-footprint.sh
-NDK footprint: 148 file(s) import @nostr-dev-kit (baseline: 147)
-::error::NDK footprint increased from 147 to 148.   # exit 1
-```
-
-Guard-exact (`*.ts`/`*.tsx` under `src/`, `contextvm/`) counts measured on both sides:
-**147 at base `6be7496cc2`, 148 at head.**
-
-Exact set delta (base → head), which is where the earlier diagnosis on this PR was
-wrong — it named a single new importer:
+Guard-exact recount (`git grep -l @nostr-dev-kit` over `src/`, `contextvm/`,
+`*.ts`/`*.tsx`): **148 at head vs 147 at base**, `scripts/ndk-baseline.txt` = `147`.
+Set delta **+2 / −1**:
 
 ```
 + src/lib/nostr/ndkEncryptingSigner.ts   (NDKUser, NDKSigner)
@@ -65,15 +54,40 @@ wrong — it named a single new importer:
 - src/lib/schemas/order.ts               (type NDKKind)
 ```
 
-**Fix (mechanical, both additions removed):** keep `toEncryptingSigner` inside
-`src/lib/nostr/ndk-events.ts` and re-export it from `ndkEncryptingSigner.ts`; have
-`nip17OrderTransport.ts` import `NDKSigner` from that same seam. Guard then passes at
-147 with **no change to `scripts/ndk-baseline.txt`**. Raising the baseline is the wrong
-fix and the guard's own text says to ratchet down, not up.
+`bash scripts/check-ndk-footprint.sh` in a worktree at `9172219` → `148 … (baseline: 147)`, **exit 1**. Reproduced.
 
-### 2. `unit-integration` + `e2e-grep` — reproduced from job logs, two classes
+**The published fix recipe was wrong.** I applied it verbatim (move
+`toEncryptingSigner` into `ndk-events.ts` + re-export, and repoint
+`nip17OrderTransport.ts`): result **146**, guard exit 0 — but via the *decrease*
+branch, which instructs you to lower `scripts/ndk-baseline.txt`. That is churn
+the PR does not need, and it is not what a fix should do.
 
-Error counts parsed from the downloaded logs:
+**The minimal fix lands exactly 147 with zero baseline change:**
+
+```diff
+--- a/src/lib/orders/nip17OrderTransport.ts
++++ b/src/lib/orders/nip17OrderTransport.ts
+@@
+-import type { NDKSigner } from '@nostr-dev-kit/ndk'
++import type { NDKSigner } from '../nostr/ndk-events'
+```
+
+`ndk-events.ts` already does `export type { … NDKSigner }` at line 7, so this is
+a one-line import move. Measured: **147, exit 0**.
+
+Typecheck safety: full `tsc --noEmit` on this head gives **381 errors both with
+and without the patch** (byte-neutral), and `nip17OrderTransport.ts` contributes
+**zero** errors. Note `tsc` needs `--max-old-space-size=8000` here or it OOMs.
+
+Patch saved at `artifacts/pr1412_ci/minimal-footprint-fix.patch`.
+
+Secondary wording error corrected: `toEncryptingSigner` **did not exist at base
+`6be7496cc2`** — it is new in `ndkEncryptingSigner.ts` at head. "Keep it in
+`ndk-events.ts`" was the wrong verb; it was never there.
+
+### unit-integration / e2e-grep — published claim confirmed
+
+Counts re-derived from the real job log (`raw/logs/unit-integration.log`):
 
 | Count | Specifier |
 |---|---|
@@ -83,99 +97,64 @@ Error counts parsed from the downloaded logs:
 | 2 | `@sdk/core/nostr/nip17Relays` |
 | 1 | `applesauce-common/helpers/relay-list` |
 
-`package.json` at head declares `applesauce-core ^6.2.0`, `applesauce-relay ^6.2.0`,
-`applesauce-signers ^6.2.2` — and **neither `applesauce-common` nor
-`applesauce-loaders`**, though `sdk/core/dm/ts/adapter.ts`,
-`sdk/core/relay-config/ts/adapter.ts` and `sdk/core/event-access/ts/composition.ts`
-import from them.
+Head `package.json` declares only `applesauce-core`, `-relay`, `-signers` —
+**no `applesauce-common`, no `applesauce-loaders`**. And `sdk/core/nostr/` does
+**not exist** at head while `src/lib/nostr/eventLike.ts` is a 3-line
+`@deprecated` re-export of `@sdk/core/nostr/eventLike`. So the published
+two-halves framing is correct: declaring the two missing packages clears
+23+5+1, and **cannot** fix the 17+2, which is a deleted-module problem requiring
+the Core Nostr layer restored or the `src/` consumers re-homed. The dep bump
+alone leaves the suite red.
 
-- **Mechanical half:** declare `applesauce-common@6.2.0` and `applesauce-loaders@6.2.0`,
-  update `bun.lock`. Clears the 23 + 5 + 1 errors.
-- **Code-level half (not mechanical):** `sdk/core/nostr/` **does not exist** at head
-  (`git ls-tree -r 9172219ef2 sdk/core/` has no `nostr/` entry), yet
-  `src/lib/nostr/eventLike.ts` is a 3-line re-export of `@sdk/core/nostr/eventLike`.
-  That is the 17 + 2 errors. Requires either restoring the deleted Core Nostr layer or
-  moving the `src/` consumers onto the surviving seam, plus reconciling the NIP-17/NIP-59
-  export and relay-target regressions behind it. **No dependency bump fixes this**, and
-  the comment says so explicitly so nobody ships the bump as "CI fixed".
+### prettier — published claim confirmed
 
-### 3. `prettier` — reproduced from job log
+`[warn] Code style issues found in 99 files` — distribution **93 `sdk/` + 6
+`method/`**, matching the comment. All are files this PR adds.
 
-`[warn] Code style issues found in 99 files.` Distribution, parsed from the log:
-**93 under `sdk/`, 6 under `method/`** — all 99 are files this PR adds (`method/` does
-not exist at base `6be7496cc2`). Fix: `bun run format` over the PR-owned paths, then
-`bun run format:check`. Purely mechanical, and the least interesting of the three.
+Counting caveat worth recording: `prettier.log` embeds ANSI escapes *inside* the
+`[warn]` marker, so `grep -c '[warn] sdk/'` returns 0 and a naive
+`grep -oE 'sdk/[^ ]*\.ts'` returns 84 (it silently drops the `.md` files under
+`method/`). You must strip `\x1b\[[0-9;]*[A-Za-z]` before counting. I initially
+got 84 and had to correct myself; the 99/93/6 figures are from the ANSI-stripped
+pass.
 
-## Prior work on this PR (not duplicated)
+## Judgement call: posting a second comment
 
-- `felixfelix-bot` already diagnosed this same check set on 2026-10-26
-  (comment [6424780444](https://github.com/PlebeianApp/market/pull/1412#issuecomment-6424780444))
-  and opened the mechanical patch PR
-  [#1425](https://github.com/PlebeianApp/market/pull/1425) (fork `felixfelix-bot:ci/pr-1412-unblock`
-  → `PlebeianApp:feat/architecutre`, 7 commits, 128 files) on the same day.
-- #1425 was **closed unmerged**, same timestamp as #1412 (`2026-12-11T14:01:11Z`).
-- #1425's own artifacts confirm the code-level half was never closed: it patched
-  `src/lib/nostr/eventLike.ts` to own the helpers locally and got 5 tests passing, but
-  the build then failed on missing `@sdk/core` NIP-59 exports
-  (`createNip59GiftWrapWithSigner`, `unwrapNip59GiftWrapWithSigner`,
-  `signerSupportsNip44`), recorded in its `PROGRESS.md` as "No build success is claimed yet."
+The PR is closed and abandoned, so a second comment is inert — but the wrong fix
+recipe carries our bot identity and a future reader would act on it. I posted one
+concise self-correction (7893876994) and kept it to the single wrong item rather
+than restating the diagnosis. No new diagnosis was posted, and nothing was
+duplicated from 7893535188.
 
-My comment therefore adds value in two specific ways rather than restating #6424780444:
-the **corrected footprint delta (+2/−1, not +1)** and an explicit **separation of the
-dependency fix from the undeclared `@sdk/core/nostr/*` breakage** so the mechanical
-subset is not mistaken for the whole fix.
+## Auth / access
 
-## Auth / access notes
+`gh` on this node is dead (`401 Bad credentials`; the `felixfelix-bot` token in
+`~/.config/gh/hosts.yml` is invalid, and no `GH_TOKEN`/`GITHUB_TOKEN` is in env).
+OpenBao is down, so `fleet_secret.py` is unavailable. All GitHub reads and both
+writes were executed on **x280**, which holds a live `felixfelix-bot` session.
 
-Local `gh` on this node is dead (`401`; the `felixfelix-bot` token in
-`~/.config/gh/hosts.yml` is invalid, as is the `GH_TOKEN` in the OpenBao-delivered
-`providers.env`). OpenBao itself is down (`Connection refused` on `:8200`), so
-`fleet_secret.py` could not be used. No SSH key on this host is registered with GitHub
-(`Permission denied (publickey)` on `id_ed25519`/`id_fleet`/`tollgate`/`laptop_sync`).
+**For the operator:** the fleet's GitHub credential on dq05 is still expired.
+Any lane needing GitHub writes from this host will fail until it is refreshed.
 
-Reads and the write were executed through **`x280`**, which holds a live
-`felixfelix-bot` session with `repo` scope. Nothing was pushed to any branch; the only
-write to GitHub was one issue comment on a closed PR, posted as the fleet identity.
+## Evidence durability
 
-**Recommendation for the operator:** the fleet's GitHub credential on dq05 is expired.
-Every lane that needs GitHub writes from this host will fail until it is refreshed.
+Committed and pushed to our own evidence branch (`felixfelix-bot` fork), then
+verified by readback rather than assumed:
+
+- Branch `review/pr459-noop-glm-20261128` on `felixfelix-bot/market`
+- Remote sha `fb36fab46f42eda5a72f3e9da9ea66c5195c65ab` == local `HEAD`
+- `artifacts/pr1412_ci/verification-pass.md` reads back from GitHub at **3129
+  bytes**, matching local
 
 ## Files touched
 
 - `artifacts/pr1412_ci/PROGRESS.md` — finding → status → files
 - `artifacts/pr1412_ci/REPORT.md` — this report
-- `artifacts/pr1412_ci/comment.md` — the posted text (byte-identical bar a trailing newline)
-- `artifacts/pr1412_ci/posted_comment_7893535188.md` — copy of the posted body
+- `artifacts/pr1412_ci/verification-pass.md` — claim-by-claim audit table
+- `artifacts/pr1412_ci/correction_comment.md` — text of the posted correction
+- `artifacts/pr1412_ci/minimal-footprint-fix.patch` — tested 1-line fix
 - `artifacts/pr1412_ci/outcome.json` — machine-readable outcome
-- `artifacts/pr1412_ci/raw/check_runs.json` — 8 check runs at head
-- `artifacts/pr1412_ci/raw/annotations.json` — per-check annotations
-- `artifacts/pr1412_ci/raw/logs/{unit-integration,e2e-grep,footprint,prettier}.log` — real job logs
 
-Nothing was written outside this repo except `/tmp` scratch and the single GitHub comment.
-
-## Evidence durability
-
-The evidence and both commits are pushed to the fork, not just local:
-
-- Branch `review/pr459-noop-glm-20261128` on `felixfelix-bot/market`
-- Remote sha `69189496f0ff32f1ff534be93091df2da1b82a4e` == local `HEAD` (verified via
-  `git ls-remote` from x280)
-- `artifacts/pr1412_ci/REPORT.md` on the remote reads back as **8125 bytes**, matching local
-
-This is our own evidence branch, not a branch belonging to the external author. The
-push was routed through x280 (`git bundle` → clone → `git push`) because no credential
-on dq05 can authenticate to GitHub. **No push went to `hkarani`'s branch, to
-`feat/architecutre`, or to `auctions`** — see the verification below.
-
-## Verification that I changed no PR state
-
-Read back after all work:
-
-```
-state=closed merged=false closed_at=2026-12-11T14:00:58Z comments=4
-head=feat/architecutre headsha=9172219ef2
-```
-
-`closed_at` and the head sha are unchanged from before this run; `comments` went 3 → 4,
-which is exactly the one comment I posted. `git ls-remote origin refs/heads/feat/architecutre`
-returns nothing (still deleted, not recreated).
+Scratch worktrees live in `/tmp/wt1412` and `/tmp/wt1412b` (throwaway; not part of
+the evidence). Nothing was written outside this repo except `/tmp` and the two
+GitHub comments.
