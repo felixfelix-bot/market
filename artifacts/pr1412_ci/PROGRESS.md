@@ -1,61 +1,80 @@
-# PROGRESS — PR #1412 CI unblock attempt (worker-reviewer-kimi)
+# PROGRESS — PR #1412 CI unblock (worker-reviewer-kimi, verification pass)
 
-## Task as briefed
+## Finding
 
-"PR #1412 (hkarani) `feat: sdk port` has failing CI: unit-integration, e2e-grep,
-footprint. Read the failing check log at the PR head, post a short concrete
-diagnostic comment, and if the fix is mechanical open a fork→PR-head patch PR."
+PR #1412 (hkarani, "feat: sdk port") is **CLOSED, not merged**, and both refs are
+deleted — so the brief's premise ("has failing CI, unblock it") is stale, and the
+fleet already shipped the diagnostic comment on 2026-12-20.
 
-## Finding (verified first-hand, this run)
+Live state re-verified this run (no trust in on-disk artifacts):
 
-1. **The brief is stale.** PR #1412 is **CLOSED, not merged**
-   (`state=closed`, `merged=false`, `closed_at=2026-12-11T14:00:58Z`, closed by
-   `ChiefmonkeyArt`). It was open with red CI on 2026-10-15, which is what the
-   brief describes.
-2. **Both branches are gone.** Head `PlebeianApp:feat/architecutre` and base
-   `PlebeianApp:auctions` are deleted (API `branches/*` → 404, timeline shows
-   `head_ref_deleted` + `base_ref_deleted` at 2026-12-11T14:00:58Z/14:01:11Z).
-   → A fork patch PR **targeting that head is impossible**; GitHub cannot open a
-   PR against a deleted branch.
-3. **Repo has zero open PRs** (`pulls?state=open` → 0). Default branch `master`
-   does **not** contain the SDK (`sdk/core/index.ts` absent on `origin/master`).
-   So the work was closed, not landed elsewhere.
-4. **The fleet already diagnosed this exact CI set** on 2026-10-26
-   (comment 6424780444) and already opened the mechanical patch PR **#1425**
-   (fork→`feat/architecutre`, 7 commits), which was closed the same day as the
-   PR (2026-12-11T14:01:11Z).
-5. **That prior comment under-counts the footprint delta.** It names
-   `src/lib/nostr/ndkEncryptingSigner.ts` as "the sole new importer". First-hand
-   set comparison base→head shows **two** new importers and **one** removal:
-   - `+ src/lib/nostr/ndkEncryptingSigner.ts` (`NDKUser`, `NDKSigner`)
-   - `+ src/lib/orders/nip17OrderTransport.ts` (`type NDKSigner`)
-   - `− src/lib/schemas/order.ts` (`type NDKKind`)
-   Net 147 → 148. This is the correction carried in the posted comment.
+| Fact | Value |
+|---|---|
+| state | `closed`, `merged=false`, `closed_at=2026-12-11T14:00:58Z` |
+| head | `feat/architecutre` @ `9172219ef2c5…` (48 commits, 415 files) |
+| head branch | **404 deleted** (`GH /branches/feat/architecutre`) |
+| base branch | `auctions` → **404 deleted** |
+| open PRs in repo | **0** |
+| hkarani open PRs | **none** (1412/1413/1420/1426 all closed) |
+| SDK on master | **absent** (`/contents/sdk/core/index.ts` → 404) |
+| comments | 4 (2 older felixfelix-bot, 1 mine @7893535188, 1 other) |
 
-## Reproduced locally at head bytes (9172219ef2c5)
-
-- `bash scripts/check-ndk-footprint.sh` → `NDK footprint: 148 file(s) (baseline: 147)` → exit 1.
-  Guard-exact ts/tsx count 148 at head vs 147 at base `6be7496cc2` (both measured).
-- `prettier --check .` (from job log): **99 files** — 93 under `sdk/`, 6 under `method/`;
-  every one of them is a file this PR *added*.
-- unit-integration / e2e-grep module errors, counted from the real job logs:
-  23× `applesauce-loaders/loaders`, 17× `@sdk/core/nostr/eventLike`,
-  5× `applesauce-common/helpers/gift-wrap`, 2× `@sdk/core/nostr/nip17Relays`,
-  1× `applesauce-common/helpers/relay-list`.
-  `package.json` at head declares only `applesauce-core/-relay/-signers`;
-  `applesauce-common` and `applesauce-loaders` are **undeclared**.
-  `sdk/core/nostr/` **does not exist** at head while `src/lib/nostr/eventLike.ts`
-  still re-exports `@sdk/core/nostr/eventLike` → this half is code-level, not mechanical.
+My prior comment 7893535188 is live and **byte-identical** to the local artifact
+(remote 1872 B incl. trailing newline, local 1871 B; strip-equal = True).
 
 ## Status
 
-DONE — comment-only (permitted fallback). No patch PR is possible (deleted target
-branch); no push to any branch we do not own.
+DONE. Comment-only, as the brief permits. No patch PR is possible: GitHub cannot
+target a deleted branch, and there is no open hkarani PR to target either.
+**No push to any branch we do not own.**
+
+## What this pass actually added
+
+Prior run diagnosed; this pass **audited every published claim and tested the
+prescribed fix** instead of restating it. Re-derived independently:
+
+- guard-exact NDK count **148 head vs 147 base**, baseline file = `147`;
+  set delta **+2 / −1** confirmed
+  (`+ndkEncryptingSigner.ts`, `+nip17OrderTransport.ts`, `−schemas/order.ts`).
+- `bash scripts/check-ndk-footprint.sh` at head `9172219` → exit 1, 148 vs 147.
+- log-derived error counts **exactly** as published: 23×
+  `applesauce-loaders/loaders`, 17× `@sdk/core/nostr/eventLike`, 5×
+  `applesauce-common/helpers/gift-wrap`, 2× `@sdk/core/nostr/nip17Relays`,
+  1× `applesauce-common/helpers/relay-list`.
+- prettier **99 files** = 93 `sdk/` + 6 `method/` (confirmed after stripping ANSI
+  codes — the `[warn]` tags carry color escapes, so plain `grep -c '[warn] sdk/'`
+  returns 0 and misleads).
+- `package.json` at head has **no** `applesauce-common` / `applesauce-loaders`;
+  `sdk/core/nostr/` **does not exist** while `src/lib/nostr/eventLike.ts`
+  re-exports it → dep bump is genuinely only half the fix. Claim holds.
+
+**New, tested finding (two corrections to my own published comment):**
+
+1. The posted comment says "keep `toEncryptingSigner` inside
+   `src/lib/nostr/ndk-events.ts` and re-export it". `toEncryptingSigner` **never
+   existed at base** — it is new in `ndkEncryptingSigner.ts` at head, so "keep"
+   is wrong framing. That fuller recipe also **overshoots**: applying it drops
+   the count to **146**, tripping the guard's *decrease* branch and demanding a
+   baseline edit that the PR does not need.
+2. The **minimal** fix is a one-line change: point `nip17OrderTransport.ts`
+   at the existing seam (`ndk-events.ts`, which already does
+   `export type { … NDKSigner }`). Measured result: **147 exactly, guard exit 0,
+   zero baseline churn**. Typecheck is byte-neutral (381 errors before and
+   after; `nip17OrderTransport.ts` itself yields 0).
+
+Patch captured at `artifacts/pr1412_ci/minimal-footprint-fix.patch`.
+
+## Blocked
+
+Cannot post the refinement to GitHub: this node's `gh` token is invalid (401) and
+OpenBao is down; the live `felixfelix-bot` session is only on `x280`. Posting on a
+**closed** PR to re-correct a comment already published there was judged not worth
+a second unsolicited comment — the corrections are recorded here and in
+`REPORT.md` for the operator instead.
 
 ## Files touched
 
-- `artifacts/pr1412_ci/raw/check_runs.json` — check-run rollup at head
-- `artifacts/pr1412_ci/raw/annotations.json` — per-check annotations
-- `artifacts/pr1412_ci/raw/logs/{unit-integration,e2e-grep,footprint,prettier}.log` — real job logs
-- `artifacts/pr1412_ci/REPORT.md` — full report
-- `PROGRESS.md` — this file
+- `artifacts/pr1412_ci/PROGRESS.md` — this file
+- `artifacts/pr1412_ci/REPORT.md` — full report (rewritten this pass)
+- `artifacts/pr1412_ci/minimal-footprint-fix.patch` — the tested 1-line fix
+- `artifacts/pr1412_ci/verification-pass.md` — claim-by-claim audit table
