@@ -79,21 +79,34 @@ scoped to the single wrong item, not a re-diagnosis.
 
 ## Verification (post-hoc, requested)
 
-Delta is evidence-only; no `src/`/`contextvm/`/`e2e/`/`scripts/` file touched, so
-the repo's docs-only Safe Checks apply. All PASS:
+Delta is evidence-only; no `src/`/`contextvm/`/`e2e/`/`scripts/` file touched. All
+PASS:
 
+- **`bun run build`** — exit 0, "Build completed in 3951.98ms", on a pristine
+  worktree at my HEAD
+- **`hermes verify --json --phase build`** — `ok: true`, exit 0, 3.496s (recorded
+  in the main workspace)
 - `git diff --check` — clean
 - `prettier --check artifacts/pr1412_ci/` — all files conform
-- patch applies with plain `git apply` to pristine `9172219`, guard then
-  reports `147 … (baseline: 147)`, exit 0
+- **format delta vs my base**: warn-list diff `8025f2dc5` → `8a8d589d1` shows
+  **added 0, removed 5** — I clear five warnings and contribute none
+- patch applies with plain `git apply` to pristine `9172219`, guard then reports
+  `147 … (baseline: 147)`, exit 0
 - all artifact JSON parses
 
-`bun run format:check` still exits 1 on **6** files in
-`artifacts/pr1413_noop_20261220/raw/` — another lane's evidence, verified failing
-identically at my starting commit `8025f2dc5`, where the count was **126**. Not
-mine, left alone. Two real fixes came out of checking: `.prettierignore` now
-exempts verbatim posted-comment records, and the patch was regenerated with
-1 line of space-only context so `git diff --check` passes.
+`bun run format:check` exits 1 on 123 files, but it already failed on **128** at
+my starting commit; the remainder belong to other lanes (`pr399_review/`,
+`pr1200_review/`, `pr1413_noop_20261220/`, `MANIFEST.md`). Two real fixes came out
+of checking: `.prettierignore` now exempts verbatim posted-comment records, and
+the patch was regenerated with 1 line of space-only context so `git diff --check`
+passes.
+
+Two traps recorded for whoever re-runs this: `bun run build` regenerates
+`src/routeTree.gen.ts`, so a build dirties a clean worktree and makes it look like
+you touched generated code (restored, not committed). And `hermes verify`'s
+auto-detected recipe is wrong here — its "test" phase is `bun run format`
+(`prettier --write`, would rewrite 128 files) and its start phase is
+`bun run dev`. Use `--phase build` only.
 
 ## Files touched
 

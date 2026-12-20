@@ -130,23 +130,53 @@ duplicated from 7893535188.
 
 This delta is **evidence artifacts only** — no file under `src/`, `contextvm/`,
 `e2e/`, or `scripts/` is touched (`git diff --name-only 8025f2dc5 HEAD` filtered
-to non-`artifacts/pr1412_ci/` paths is empty). So the repo's own Safe Checks for
-docs-only changes apply, not `bun run build`:
+to non-`artifacts/pr1412_ci/` paths is empty). All of the following were run:
 
-| Check               | Command                                    | Result                                                              |
-| ------------------- | ------------------------------------------ | ------------------------------------------------------------------- |
-| Whitespace          | `git diff --check`                         | **PASS** (clean)                                                    |
-| Formatting, my dir  | `prettier --check artifacts/pr1412_ci/`    | **PASS** (all files conform)                                        |
-| Formatting, CI gate | `bun run format:check`                     | **exits 1**, but on 6 pre-existing files outside my dir (see below) |
-| Patch applies       | `git apply` on pristine `9172219` worktree | **PASS** — plain apply, no flags                                    |
-| Guard after patch   | `bash scripts/check-ndk-footprint.sh`      | **PASS** — `147 … (baseline: 147)`, exit 0                          |
-| JSON validity       | `json.load` on all artifacts               | **PASS**                                                            |
+| Check                   | Command                                   | Result                                            |
+| ----------------------- | ----------------------------------------- | ------------------------------------------------- |
+| **Build**               | `bun run build` (pristine worktree @HEAD) | **PASS** — exit 0, "Build completed in 3951.98ms" |
+| **Build (recorded)**    | `hermes verify --json --phase build`      | **PASS** — `ok: true`, exit 0, 3.496s             |
+| Whitespace              | `git diff --check`                        | **PASS** (clean)                                  |
+| Formatting, my dir      | `prettier --check artifacts/pr1412_ci/`   | **PASS**                                          |
+| Format delta vs my base | warn-list diff, `8025f2dc5` → `8a8d589d1` | **PASS — added 0, removed 5**                     |
+| Patch applies           | `git apply` on pristine `9172219`         | **PASS** — plain apply, no flags                  |
+| Guard after patch       | `bash scripts/check-ndk-footprint.sh`     | **PASS** — `147 … (baseline: 147)`, exit 0        |
+| JSON validity           | `json.load` on all artifacts              | **PASS**                                          |
 
-`bun run format:check` residual failure is **pre-existing and not mine**: at my
-starting commit `8025f2dc5` it already failed on **126** unformatted artifact
-files. It now fails on **6**, all in `artifacts/pr1413_noop_20261220/raw/` (a
-different lane's evidence), which I verified fail identically at `8025f2dc5` —
-so I left them alone rather than reformatting another lane's records.
+### The formatting claim, measured not asserted
+
+`bun run format:check` exits 1 in this repo, and it did so **before I touched
+anything**: at my starting commit `8025f2dc5` it already failed on **128** files.
+Rather than call that "pre-existing" from memory, I diffed the warn lists between
+my base and my HEAD in two clean worktrees:
+
+```
+ADDED by my commit:    (none)
+REMOVED by my commit:  artifacts/pr1412_ci/PROGRESS.md
+                       artifacts/pr1412_ci/REPORT.md
+                       artifacts/pr1412_ci/outcome.json
+                       artifacts/pr1412_ci/raw/annotations.json
+                       artifacts/pr1412_ci/raw/check_runs.json
+```
+
+**I contribute zero formatting failures and clear five.** The 123 remaining are
+other lanes' committed artifacts (`pr399_review/`, `pr1200_review/`,
+`pr1413_noop_20261220/`, plus `MANIFEST.md` and generated code) — not mine to
+reformat.
+
+Trap worth knowing: the warn diff first showed `src/routeTree.gen.ts` as _added by
+me_. It was not — `bun run build` regenerates it, so building in a worktree makes
+it dirty. I confirmed it is absent from my commit, then restored it. Same in the
+main checkout: the recorded `hermes verify` build dirtied it there too (126 → 127
+dirty files) and I reverted it to the 126 I inherited.
+
+### `hermes verify` caveat
+
+Its auto-detected recipe is **wrong for this repo**: it maps the test phase to
+`bun run format` (i.e. `prettier --write`, which would rewrite 128 files belonging
+to other lanes) and start to `bun run dev` (a long-running server). I ran
+`--phase build` only. Do not run the full command here without overriding the
+recipe.
 
 Two fixes came out of running these checks:
 
