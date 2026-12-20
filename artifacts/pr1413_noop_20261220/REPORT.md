@@ -149,6 +149,21 @@ Prior run's artifacts left untouched:
 `comment-patch-fallback.md`) and commits `d2023811b`, `08dd711ef`, `eb63c6b85`,
 `0a8656c88` on branch `ci/pr1413-instance-literals-felixfelix` in that worktree.
 
+## Commits made locally — but NOT pushed (no credentials)
+
+Two commits landed on branch `review/pr459-noop-glm-20261128` in
+`/home/c03rad0r/repos/market`:
+
+- `c69ded6cf` — artifacts + root stubs
+- `375ac4c78` — refreshed root PROGRESS/REPORT pointers
+
+`git push c03rad0r HEAD:refs/heads/review/pr459-noop-glm-20261128` was then
+attempted and **failed**: `remote: Invalid username or token. Password
+authentication is not supported for Git operations.` This is the same
+credential failure documented above — it is not a branch-naming or permission
+problem, no remote in this environment accepts a push right now. So the work is
+committed on disk but exists only locally; it is not on any remote.
+
 ## REMAINING steps (for whoever holds write access, if #1413 is ever reopened)
 
 None of these can be done by this worker, and none are needed while the PR is
