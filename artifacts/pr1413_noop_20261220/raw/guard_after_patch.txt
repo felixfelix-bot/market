@@ -1,0 +1,2 @@
+Instance-literal footprint: 71 occurrence(s) (baseline: 71)
+OK

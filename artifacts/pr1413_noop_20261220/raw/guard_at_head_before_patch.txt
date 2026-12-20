@@ -1,0 +1,24 @@
+Instance-literal footprint: 76 occurrence(s) (baseline: 71)
+
+::error::ADR-018 instance-literal footprint increased from 71 to 76.
+New Plebeian-specific literals under src/ are blocked. Read the value from
+the resolved instance config (src/lib/instance-config.ts) instead. New
+frozen software-identity literals (see ADR-018) belong in the baseline with
+an inline comment explaining why they're frozen.
+
+--- /tmp/head1413-pre/scripts/instance-literals-baseline.txt	2026-10-28 13:10:41.000000000 +0100
++++ /home/c03rad0r/.cache/hermes/tmp/tmp.enB79pAWue	2026-12-20 20:47:06.989620535 +0100
+@@ -1,4 +1,5 @@
+ src/components/BugReportModal.tsx|plebian2beta|2
++src/config/storefrontThemes.ts|Plebeian Market|1
+ src/index.html|Plebeian Market|1
+ src/lib/__tests__/appSettings.test.ts|plebeian-market|18
+ src/lib/__tests__/auctionAdmission.test.ts|plebeian.market|1
+@@ -23,5 +24,7 @@
+ src/publish/nip89.ts|plebeian.market|2
+ src/publish/relay-preferences.tsx|plebeian-market|1
+ src/queries/bugReports.tsx|plebian2beta|3
++src/queries/nip05.tsx|plebeian-market|2
++src/queries/vanity.tsx|plebeian-market|2
+ src/routes/products.$productId.tsx|Plebeian Market|2
+ src/routes/setup.tsx|plebeian-market|1
