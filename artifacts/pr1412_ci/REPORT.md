@@ -152,3 +152,30 @@ Every lane that needs GitHub writes from this host will fail until it is refresh
 - `artifacts/pr1412_ci/raw/logs/{unit-integration,e2e-grep,footprint,prettier}.log` — real job logs
 
 Nothing was written outside this repo except `/tmp` scratch and the single GitHub comment.
+
+## Evidence durability
+
+The evidence and both commits are pushed to the fork, not just local:
+
+- Branch `review/pr459-noop-glm-20261128` on `felixfelix-bot/market`
+- Remote sha `69189496f0ff32f1ff534be93091df2da1b82a4e` == local `HEAD` (verified via
+  `git ls-remote` from x280)
+- `artifacts/pr1412_ci/REPORT.md` on the remote reads back as **8125 bytes**, matching local
+
+This is our own evidence branch, not a branch belonging to the external author. The
+push was routed through x280 (`git bundle` → clone → `git push`) because no credential
+on dq05 can authenticate to GitHub. **No push went to `hkarani`'s branch, to
+`feat/architecutre`, or to `auctions`** — see the verification below.
+
+## Verification that I changed no PR state
+
+Read back after all work:
+
+```
+state=closed merged=false closed_at=2026-12-11T14:00:58Z comments=4
+head=feat/architecutre headsha=9172219ef2
+```
+
+`closed_at` and the head sha are unchanged from before this run; `comments` went 3 → 4,
+which is exactly the one comment I posted. `git ls-remote origin refs/heads/feat/architecutre`
+returns nothing (still deleted, not recreated).
